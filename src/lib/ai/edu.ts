@@ -1,5 +1,7 @@
 import { generateWithFallback } from './client'
 import { canMakeRequest, incrementUsage } from './rate-limiter'
+import { findBalancedJson } from './parse'
+import { logWarning } from '@/lib/errorMonitoring'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -107,21 +109,12 @@ function tryParseJson(text: string): { questions?: unknown } | null {
   try {
     return JSON.parse(cleaned) as { questions?: unknown }
   } catch {
-    // Walk forward from each '{' to find the first balanced, parse-able JSON
-    // block.  A greedy /\{[\s\S]*\}/ would start at the FIRST '{' which could
-    // be inside thinking prose (e.g. "here {is} my plan"), causing parse errors.
-    for (let i = 0; i < cleaned.length; i++) {
-      if (cleaned[i] !== '{') continue
-      let depth = 0
-      let j = i
-      for (; j < cleaned.length; j++) {
-        if (cleaned[j] === '{') depth++
-        else if (cleaned[j] === '}') { depth--; if (depth === 0) break }
-      }
-      if (depth === 0) {
-        const candidate = cleaned.slice(i, j + 1)
-        try { return JSON.parse(candidate) as { questions?: unknown } } catch { /* keep walking */ }
-      }
+    // Use the shared balanced JSON finder — walks forward from each '{'
+    // to locate the first parse-able JSON block, avoiding greedy matches
+    // on braces inside thinking prose.
+    const candidate = findBalancedJson(cleaned, 'object')
+    if (candidate) {
+      try { return JSON.parse(candidate) as { questions?: unknown } } catch { /* ignore */ }
     }
     return null
   }
@@ -190,7 +183,7 @@ export async function generateEduChallenges(
   count = 10,
 ): Promise<GeneratedQuestion[] | null> {
   if (!(await canMakeRequest())) {
-    console.warn(`[edu] AI rate limit reached — falling back to DB questions for ${subject}/${ageTier}`)
+    logWarning(`[edu] AI rate limit reached — falling back to DB questions for ${subject}/${ageTier}`)
     return null
   }
 
@@ -202,13 +195,13 @@ export async function generateEduChallenges(
     temperature: SUBJECT_TEMPERATURE[subject],
   })
   if (!raw) {
-    console.warn(`[edu] AI providers returned no text for ${subject}/${ageTier}`)
+    logWarning(`[edu] AI providers returned no text for ${subject}/${ageTier}`)
     return null
   }
 
   const parsed = tryParseJson(raw)
   if (!parsed || !Array.isArray((parsed as { questions: unknown }).questions)) {
-    console.warn(`[edu] AI response could not be parsed as JSON for ${subject}/${ageTier}`)
+    logWarning(`[edu] AI response could not be parsed as JSON for ${subject}/${ageTier}`)
     return null
   }
 
@@ -222,7 +215,7 @@ export async function generateEduChallenges(
   }
 
   if (rejected > 0) {
-    console.warn(`[edu] rejected ${rejected}/${(parsed.questions as unknown[]).length} questions for ${subject}/${ageTier} (failed validation)`)
+    logWarning(`[edu] rejected ${rejected}/${(parsed.questions as unknown[]).length} questions for ${subject}/${ageTier}`, { reason: 'failed validation' })
   }
 
   if (out.length === 0) return null

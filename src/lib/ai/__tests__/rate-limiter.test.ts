@@ -68,9 +68,9 @@ describe('rate-limiter', () => {
       await expect(canMakeRequest()).resolves.toBe(false)
     })
 
-    it('returns false when createClient throws', async () => {
+    it('returns true when createClient throws (transient error, allow retry)', async () => {
       ;(createClient as ReturnType<typeof vi.fn>).mockRejectedValue(new Error('DB down'))
-      await expect(canMakeRequest()).resolves.toBe(false)
+      await expect(canMakeRequest()).resolves.toBe(true)
     })
   })
 

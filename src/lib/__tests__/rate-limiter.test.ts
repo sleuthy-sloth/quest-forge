@@ -45,9 +45,9 @@ describe('canMakeRequest', () => {
     await expect(canMakeRequest()).resolves.toBe(false)
   })
 
-  it('returns false when RPC throws an exception', async () => {
+  it('returns true when RPC throws an exception (transient error, allow retry)', async () => {
     mockRpc.mockRejectedValue(new Error('Network failure'))
-    await expect(canMakeRequest()).resolves.toBe(false)
+    await expect(canMakeRequest()).resolves.toBe(true)
   })
 
   it('passes today date to the RPC', async () => {

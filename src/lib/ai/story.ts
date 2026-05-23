@@ -1,5 +1,6 @@
 import { generateWithFallback } from './client'
 import { canMakeRequest, incrementUsage } from './rate-limiter'
+import { logWarning, logError } from '@/lib/errorMonitoring'
 import classesData from '@/lore/classes.json'
 import bossesData from '@/lore/bosses.json'
 
@@ -68,7 +69,7 @@ export async function generateOpeningNarrative(
 ): Promise<string> {
   const allowed = await canMakeRequest().catch(() => false)
   if (!allowed) {
-    console.warn('[story] Daily AI limit reached — serving fallback')
+    logWarning('[story] Daily AI limit reached — serving fallback')
     return boss.description ?? 'A new chapter begins in the chronicles of Embervale.'
   }
 
@@ -94,7 +95,7 @@ export async function generateOpeningNarrative(
   }
 
   await incrementUsage().catch(err =>
-    console.error('[story] Failed to increment usage counter:', err)
+    logError(err instanceof Error ? err : new Error(String(err)), { context: 'story opening usage counter' })
   )
 
   return text
@@ -130,7 +131,7 @@ export async function generateVictoryNarrative(
 
   const allowed = await canMakeRequest().catch(() => false)
   if (!allowed) {
-    console.warn('[story] Daily AI limit reached — serving fallback')
+    logWarning('[story] Daily AI limit reached — serving fallback')
     return fallback
   }
 
@@ -163,14 +164,14 @@ export async function generateVictoryNarrative(
   // ── 6. Fallback if AI failed ───────────────────────────────────────────
 
   if (!text) {
-    console.warn('[story] AI generation failed — serving fallback')
+    logWarning('[story] AI generation failed — serving fallback')
     return fallback
   }
 
   // ── 7. Track usage ─────────────────────────────────────────────────────
 
   await incrementUsage().catch((err) =>
-    console.error('[story] Failed to increment usage counter:', err),
+    logError(err instanceof Error ? err : new Error(String(err)), { context: 'story victory usage counter' }),
   )
 
   return text

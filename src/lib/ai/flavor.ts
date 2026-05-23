@@ -1,5 +1,6 @@
 import { generateWithFallback } from './client'
 import { canMakeRequest, incrementUsage } from './rate-limiter'
+import { logWarning, logError } from '@/lib/errorMonitoring'
 
 // ── Fallback template bank ────────────────────────────────────────────────────
 // Each entry: keywords to match against (chore title + description, lowercase),
@@ -227,7 +228,7 @@ export async function generateFlavorText(
 
   const allowed = await canMakeRequest().catch(() => false)
   if (!allowed) {
-    console.warn('[flavor] Daily AI limit reached — serving fallback')
+    logWarning('[flavor] Daily AI limit reached — serving fallback')
     return fallback
   }
 
@@ -247,7 +248,7 @@ export async function generateFlavorText(
   }
 
   await incrementUsage().catch(err =>
-    console.error('[flavor] Failed to increment usage counter:', err)
+    logError(err instanceof Error ? err : new Error(String(err)), { context: 'flavor usage counter' })
   )
 
   return text

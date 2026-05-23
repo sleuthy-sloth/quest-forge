@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { logWarning } from '@/lib/errorMonitoring'
 
 /** Daily request budget. Hard limit is 1,500; we stop at 1,400 for safety. */
 const DAILY_LIMIT = 1_400
@@ -26,21 +27,36 @@ export async function canMakeRequest(): Promise<boolean> {
       const isMissingFn =
         msg.includes('function') || error.code === '42883' || error.code === 'PGRST202'
       if (isMissingFn) return true
-      console.warn('[rate-limiter] canMakeRequest error:', error)
+      logWarning('[rate-limiter] canMakeRequest error:', { error: String(error) })
       return false
     }
     const used = data as number
     if (used >= DAILY_LIMIT) {
-      console.warn(`[rate-limiter] daily AI quota reached (${used}/${DAILY_LIMIT})`)
+      logWarning(`[rate-limiter] daily AI quota reached`, { used, limit: DAILY_LIMIT })
       return false
     }
     return true
   } catch (err) {
-    // If we can't read the table, be conservative and deny — but log it,
-    // because a silent deny here would manifest as "AI questions never work"
-    // with no visible cause.
-    console.warn('[rate-limiter] canMakeRequest threw, denying AI request:', err)
-    return false
+    // Distinguish service errors (transient) from quota-exhausted (permanent).
+    // On service errors we allow a short retry (next request, at most 5 min)
+    // instead of a full-day block. On quota exhausted, keep the full block.
+    const msg = String(err).toLowerCase()
+    const isQuotaExhausted =
+      msg.includes('quota') ||
+      msg.includes('exhausted') ||
+      msg.includes('rate limit') ||
+      msg.includes('429') ||
+      msg.includes('too many requests')
+
+    if (isQuotaExhausted) {
+      logWarning('[rate-limiter] Quota exhausted, blocking AI requests:', { error: String(err) })
+      return false
+    }
+
+    // Transient service error — allow retry; the provider's own rate
+    // limiting will protect us.
+    logWarning('[rate-limiter] Transient error, allowing retry:', { error: String(err) })
+    return true
   }
 }
 
@@ -58,7 +74,7 @@ export async function incrementUsage(): Promise<number> {
   const { data, error } = await supabase
     .rpc('increment_api_usage', { p_date: todayDate() })
   if (error) {
-    console.warn('[rate-limiter] incrementUsage error:', error)
+    logWarning('[rate-limiter] incrementUsage error:', { error: String(error) })
     return 0
   }
   return data as number
