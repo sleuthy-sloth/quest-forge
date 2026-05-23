@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useMemo } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Database } from '@/types/database'
 
@@ -70,7 +70,7 @@ export function useChoreManager(
   householdId: string | null,
   userId: string | null,
 ): UseChoreManagerResult {
-  const supabase = createClient()
+  const supabase = useMemo(() => createClient(), [])
 
   const [players, setPlayers] = useState<PlayerInfo[]>([])
   const [loadingPlayers, setLoadingPlayers] = useState(true)
@@ -121,7 +121,7 @@ export function useChoreManager(
     return () => {
       cancelled = true
     }
-  }, [householdId, supabase])
+  }, [householdId])
 
   // ── Create chore ─────────────────────────────────────────────────────
 
@@ -183,7 +183,7 @@ export function useChoreManager(
         error: null,
       }
     },
-    [householdId, userId, supabase],
+    [householdId, userId],
   )
 
   // ── Update chore ─────────────────────────────────────────────────────
@@ -222,7 +222,7 @@ export function useChoreManager(
 
       return { error: null }
     },
-    [householdId, supabase],
+    [householdId],
   )
 
   const clearError = useCallback(() => setSubmitError(null), [])

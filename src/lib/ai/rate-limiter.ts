@@ -37,11 +37,26 @@ export async function canMakeRequest(): Promise<boolean> {
     }
     return true
   } catch (err) {
-    // If we can't read the table, be conservative and deny — but log it,
-    // because a silent deny here would manifest as "AI questions never work"
-    // with no visible cause.
-    logWarning('[rate-limiter] canMakeRequest threw, denying AI request:', { error: String(err) })
-    return false
+    // Distinguish service errors (transient) from quota-exhausted (permanent).
+    // On service errors we allow a short retry (next request, at most 5 min)
+    // instead of a full-day block. On quota exhausted, keep the full block.
+    const msg = String(err).toLowerCase()
+    const isQuotaExhausted =
+      msg.includes('quota') ||
+      msg.includes('exhausted') ||
+      msg.includes('rate limit') ||
+      msg.includes('429') ||
+      msg.includes('too many requests')
+
+    if (isQuotaExhausted) {
+      logWarning('[rate-limiter] Quota exhausted, blocking AI requests:', { error: String(err) })
+      return false
+    }
+
+    // Transient service error — allow retry; the provider's own rate
+    // limiting will protect us.
+    logWarning('[rate-limiter] Transient error, allowing retry:', { error: String(err) })
+    return true
   }
 }
 
