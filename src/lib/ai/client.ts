@@ -1,5 +1,8 @@
 // ── Provider initialization ──────────────────────────────────────────────────
 
+import { findBalancedJson } from './parse'
+import { logWarning } from '@/lib/errorMonitoring'
+
 const openRouterConfig = process.env.OPENROUTER_API_KEY
   ? { apiKey: process.env.OPENROUTER_API_KEY, baseUrl: 'https://openrouter.ai/api/v1' }
   : null
@@ -54,7 +57,7 @@ export function stripThinking(text: string): string {
   // inside thinking prose (e.g. "here's how {this} works").
   let hasValidJson = false
   if (cleaned.includes('{')) {
-    const jsonBlock = extractFirstValidJson(cleaned)
+    const jsonBlock = findBalancedJson(cleaned, 'object')
     if (jsonBlock !== null) {
       hasValidJson = true
       const idx = cleaned.indexOf(jsonBlock)
@@ -86,27 +89,6 @@ export function stripThinking(text: string): string {
     .trim()
 
   return cleaned
-}
-
-/**
- * Walk through `text` and return the first balanced `{…}` substring that is
- * valid JSON.  Returns null if none is found.
- */
-function extractFirstValidJson(text: string): string | null {
-  for (let i = 0; i < text.length; i++) {
-    if (text[i] !== '{') continue
-    let depth = 0
-    let j = i
-    for (; j < text.length; j++) {
-      if (text[j] === '{') depth++
-      else if (text[j] === '}') { depth--; if (depth === 0) break }
-    }
-    if (depth === 0) {
-      const candidate = text.slice(i, j + 1)
-      try { JSON.parse(candidate); return candidate } catch { /* not valid JSON, keep walking */ }
-    }
-  }
-  return null
 }
 
 /**
@@ -157,13 +139,13 @@ async function tryGenerate(model: string, prompt: GenerationPrompt): Promise<str
 
     if (!response.ok) {
       const errBody = await response.text().catch(() => '')
-      console.warn(`[ai] ${model} returned ${response.status}: ${errBody.slice(0, 200)}`)
+      logWarning(`[ai] ${model} returned ${response.status}: ${errBody.slice(0, 200)}`)
       return null
     }
 
     const json = await response.json() as { choices?: Array<{ message?: { content?: string } }>; model?: string }
     if (!json.choices?.length) {
-      console.warn(`[ai] ${model} returned response without choices:`, JSON.stringify(json).slice(0, 500))
+      logWarning(`[ai] ${model} returned response without choices:`, { raw: JSON.stringify(json).slice(0, 500) })
       return null
     }
 
@@ -172,7 +154,7 @@ async function tryGenerate(model: string, prompt: GenerationPrompt): Promise<str
     const actualModel = json.model ?? model
 
     if (!raw) {
-      console.warn(`[ai] ${model} → ${actualModel}: content empty.`)
+      logWarning(`[ai] ${model} → ${actualModel}: content empty.`)
       return null
     }
 
@@ -182,10 +164,10 @@ async function tryGenerate(model: string, prompt: GenerationPrompt): Promise<str
       return text
     }
 
-    console.warn(`[ai] ${model} → ${actualModel}: stripThinking produced empty string (raw length=${raw.length})`)
+    logWarning(`[ai] ${model} → ${actualModel}: stripThinking produced empty string`, { rawLength: raw.length })
     return null
   } catch (err: unknown) {
-    console.warn(`[ai] ${model} failed:`, err)
+    logWarning(`[ai] ${model} failed:`, { error: String(err) })
     return null
   }
 }
@@ -199,14 +181,14 @@ export async function generateWithFallback(
   prompt: GenerationPrompt
 ): Promise<string | null> {
   if (!openRouterConfig) {
-    console.warn('[ai] OPENROUTER_API_KEY not set — cannot generate')
+    logWarning('[ai] OPENROUTER_API_KEY not set — cannot generate')
     return null
   }
 
   const primary = await tryGenerate(PRIMARY_MODEL, prompt)
   if (primary) return primary
 
-  console.warn(`[ai] Primary model (${PRIMARY_MODEL}) failed — trying ${FALLBACK_MODEL}`)
+  logWarning(`[ai] Primary model (${PRIMARY_MODEL}) failed — trying ${FALLBACK_MODEL}`)
   return tryGenerate(FALLBACK_MODEL, prompt)
 }
 
@@ -236,7 +218,7 @@ export async function callOpenRouter(
     const raw = json.choices?.[0]?.message?.content?.trim() ?? null
     return raw ? stripThinking(raw) : null
   } catch (err) {
-    console.warn(`[ai] OpenRouter call failed (model: ${model}):`, err)
+    logWarning(`[ai] OpenRouter call failed (model: ${model}):`, { error: String(err) })
     return null
   }
 }

@@ -4,6 +4,9 @@ import { useState, useCallback, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { Database } from '@/types/database'
 
+type ProfileRow = Database['public']['Tables']['profiles']['Row']
+type ChoreRow = Database['public']['Tables']['chores']['Row']
+
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -99,7 +102,7 @@ export function useChoreManager(
           setPlayers([])
         } else {
           setPlayers(
-            (data ?? []).map((p: any) => ({
+            (data ?? []).map((p) => ({
               id: p.id,
               displayName: p.display_name,
               username: p.username,
@@ -140,8 +143,8 @@ export function useChoreManager(
           description: (data.description ?? '').trim() || undefined,
           xp_reward: data.xpReward,
           gold_reward: data.goldReward,
-          difficulty: data.difficulty as any,
-          recurrence: data.recurrence as any,
+          difficulty: data.difficulty as Database['public']['Enums']['difficulty_type'],
+          recurrence: data.recurrence as Database['public']['Enums']['recurrence_type'],
           assigned_to: data.assignedTo || null,
           quest_flavor_text: (data.questFlavorText ?? '').trim() || undefined,
           is_active: true,
@@ -162,19 +165,20 @@ export function useChoreManager(
       }
 
       setSubmitting(false)
+      const result = row as unknown as ChoreRow
       return {
         data: {
-          id: (row as any).id,
-          title: (row as any).title,
-          description: (row as any).description,
-          xp_reward: (row as any).xp_reward,
-          gold_reward: (row as any).gold_reward,
-          assigned_to: (row as any).assigned_to,
-          recurrence: (row as any).recurrence as Recurrence,
-          difficulty: (row as any).difficulty as Difficulty,
-          quest_flavor_text: (row as any).quest_flavor_text,
-          is_active: (row as any).is_active,
-          created_at: (row as any).created_at,
+          id: result.id,
+          title: result.title,
+          description: result.description,
+          xp_reward: result.xp_reward,
+          gold_reward: result.gold_reward,
+          assigned_to: result.assigned_to,
+          recurrence: result.recurrence as Recurrence,
+          difficulty: result.difficulty as Difficulty,
+          quest_flavor_text: result.quest_flavor_text,
+          is_active: result.is_active,
+          created_at: result.created_at,
         },
         error: null,
       }

@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { createClient } from '@/lib/supabase/client'
 import { playSfx } from '@/lib/audio'
 import { xpForLevel } from '@/lib/xp'
+import type { Database } from '@/types/database'
 
 // ── Types ──────────────────────────────────────────────────────
 

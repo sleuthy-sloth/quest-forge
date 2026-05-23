@@ -8,9 +8,10 @@ A multi-tenant fantasy RPG chore-tracking and educational app. Parents sign up, 
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS (mobile-first responsive design)
 - **Database:** Supabase (PostgreSQL + Auth + Row-Level Security)
-- **AI Engine:** Google Gemini Flash API (story generation, edu-challenge generation, quest flavor text)
-  - Model: `gemini-2.0-flash` (free tier: 1,500 requests/day)
-  - SDK: `@google/generative-ai` npm package
+- **AI Engine:** OpenRouter (story generation, edu-challenge generation, quest flavor text)
+  - Primary model: `google/gemma-4-26b-a4b-it:free` (fast MoE, 3.8B active params)
+  - Fallback: `openrouter/free` (dynamic routing to any available free model)
+  - Client: direct fetch to OpenRouter chat completions API (`lib/ai/client.ts`)
 - **State Management:** React Context + Supabase Realtime subscriptions
 - **Deployment:** Vercel (free tier for hobby, Pro for production)
 - **CI/CD:** GitHub Actions (lint, type-check, build on PR)
@@ -175,7 +176,7 @@ api_usage
   date (date) — the calendar day
   request_count (int, default 0)
   last_updated (timestamptz)
-  — Single row per day, incremented on each Gemini call
+  — Single row per day, incremented on each OpenRouter call
 
 lore_milestones
   id (uuid, PK)
@@ -220,14 +221,20 @@ Exceptions:
 
 ---
 
-## Gemini Flash API Integration
+## OpenRouter API Integration
 
 ### Setup
 ```typescript
-import { GoogleGenerativeAI } from "@google/generative-ai";
+// Direct fetch to OpenRouter chat completions API
+// See: src/lib/ai/client.ts
+const openRouterConfig = process.env.OPENROUTER_API_KEY
+  ? { apiKey: process.env.OPENROUTER_API_KEY, baseUrl: 'https://openrouter.ai/api/v1' }
+  : null;
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
-const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+// Primary model (pinned)
+const PRIMARY_MODEL = 'google/gemma-4-26b-a4b-it:free';
+// Fallback (dynamic routing to any free model)
+const FALLBACK_MODEL = 'openrouter/free';
 ```
 
 ### Usage Points
@@ -236,9 +243,9 @@ const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 3. **Quest Flavor Text** (`/api/chores/flavor`) — Wraps chores in fantasy language. ~1 call per chore creation.
 4. **Boss Description Enhancement** — Expands boss template for weekly narrative.
 
-### Rate Limit Strategy (1,500 free req/day)
+### Rate Limit Strategy
 - Track daily usage in `api_usage` table (single row per day, atomically incremented)
-- Before every Gemini call: check counter. If >= 1,400 (safety margin): serve from cache/fallback
+- Before every OpenRouter call: check counter. If at capacity: serve from cache/fallback
 - Cache ALL generated content in the database. Never regenerate existing content.
 - Edu-challenges: once generated, store in `edu_challenges` table for reuse across all households
 - Story chapters: stored per-household in `story_chapters`
@@ -437,12 +444,13 @@ quest-forge/
 │   │   │   ├── server.ts
 │   │   │   ├── admin.ts        # Service role for child account creation
 │   │   │   └── middleware.ts
-│   │   ├── gemini/
+│   │   ├── ai/
 │   │   │   ├── client.ts
 │   │   │   ├── story.ts
 │   │   │   ├── edu.ts
 │   │   │   ├── flavor.ts
-│   │   │   └── rate-limiter.ts
+│   │   │   ├── rate-limiter.ts
+│   │   │   └── parse.ts
 │   │   ├── sprites/
 │   │   │   ├── compositor.ts
 │   │   │   ├── palette.ts
@@ -490,7 +498,7 @@ quest-forge/
 
 ### Multi-Tenant Story Engine
 - Stories are per-household (personalized to each family's players)
-- Gemini generates chapters referencing each family's player names, classes, and accomplishments
+- OpenRouter generates chapters referencing each family's player names, classes, and accomplishments
 - Story language adapts to player count: solo heroes get "lone Emberbearer" framing, groups get team dynamics
 - NEVER assumes player gender — uses names, class titles ("the Blazewarden"), or they/them
 - Pre-written scaffolds in `chapters.json` provide structure; AI fills in personalization
@@ -508,7 +516,7 @@ quest-forge/
 - TypeScript strict mode
 - Prefer server components; `'use client'` only when needed
 - All DB queries through `lib/supabase/` — ALWAYS include `household_id` in WHERE clauses
-- All Gemini calls through `lib/gemini/` with rate limiting
+- All AI calls through `lib/ai/` with rate limiting
 - Zod for form validation
 - Error boundaries on every route segment
 - Loading skeletons for all async content
@@ -520,7 +528,7 @@ quest-forge/
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
-GEMINI_API_KEY=
+OPENROUTER_API_KEY=
 ```
 
 ## Commands
@@ -554,7 +562,7 @@ npm run fetch-sprites:bosses   # Create boss sprite placeholders
 - PLAYER COUNT VARIES: Households can have 1-6+ players. NEVER hardcode assumptions about player count. Boss HP scales with player count. Story adapts to player count.
 - GENDER NEUTRAL: NEVER assume player gender in story text, UI labels, or notifications. Use player names, class titles, "Emberbearer(s)", or they/them. Say "your child" not "your son/daughter" in parent-facing UI.
 - Children's accounts: username-based login, no real emails. Use generated internal email for Supabase Auth.
-- Gemini rate limit: check `api_usage` table BEFORE every call. Serve fallback if near limit.
+- OpenRouter rate limit: check `api_usage` table BEFORE every call. Serve fallback if near limit.
 - Pixel art: ALWAYS `image-rendering: pixelated`. NEVER fractional scaling.
 - Boss battles are COOPERATIVE — all players in a household fight together.
 - AI is an ENHANCEMENT — the app must work fully without it using cached/seeded content.
