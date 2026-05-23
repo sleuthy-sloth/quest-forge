@@ -6,18 +6,19 @@ import { useAuth } from '@/lib/auth-context'
 import type { Tables } from '@/types/database'
 import { PageHeader, PageDivider } from '@/components/qf'
 import AvatarPreview from '@/components/avatar/AvatarPreview'
+import { xpForLevel } from '@/lib/xp'
 
 type PlayerProfile = Pick<
   Tables<'profiles'>,
   'id' | 'display_name' | 'username' | 'age' | 'level' | 'xp_total' | 'xp_available' | 'gold' | 'created_at' | 'avatar_config' | 'role'
 >
 
-// ── XP maths (from CLAUDE.md: level N costs 50 × N × (N+1) / 2 total XP) ──
-function xpForLevel(n: number) { return 50 * n * (n + 1) / 2 }
+// ── XP maths (uses shared lib/xp.ts for consistency) ──
 function levelProgress(xpTotal: number, level: number) {
-  const prev = xpForLevel(level - 1)
-  const needed = 50 * level // xpForLevel(level) - xpForLevel(level-1)
-  const current = xpTotal - prev
+  const currentFloor = xpForLevel(level)
+  const nextCeiling  = xpForLevel(level + 1)
+  const needed  = nextCeiling - currentFloor
+  const current = xpTotal - currentFloor
   return { current: Math.max(0, current), needed, pct: Math.min(100, (Math.max(0, current) / needed) * 100) }
 }
 
