@@ -15,8 +15,8 @@ export const maxDuration = 60
  * 3. Sets the chapter as unlocked
  * 4. Returns the unlocked chapter data
  */
-export async function POST() {
-  const err = await withApiMiddleware(new Request('http://localhost'), { rateLimit: { maxRequests: 10 }, csrf: false, bodyLimit: false })
+export async function POST(request: Request) {
+  const err = await withApiMiddleware(request, { rateLimit: { maxRequests: 10 }, csrf: true, bodyLimit: false })
   if (err) return err
 
   const supabase = await createClient()
