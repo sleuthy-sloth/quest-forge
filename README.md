@@ -1,20 +1,12 @@
 # Quest Forge
 
-A chore and educational learning app wrapped in a high fantasy RPG. Built entirely with AI agents.
+Turn your real-life chores into fantasy RPG quests. Do the dishes? That's a side quest. Finish that online course? That's a main story mission. Level up your character, earn loot, and progress through a storyline — all by doing things you were going to do anyway.
 
-![React](https://img.shields.io/badge/React-19-61DAFB)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF)
+Built entirely with AI agents. I gave the idea to a coding agent and it built most of this.
 
-## About
+## Tech
 
-Quest Forge turns daily chores and learning goals into RPG quests. Complete real-world tasks, earn experience, level up your character, and progress through a fantasy storyline.
-
-## Tech Stack
-
-- React 19 + Vite 8
-- TailwindCSS 4
-
-## Getting Started
+React 19, Vite 8, TailwindCSS 4.
 
 ```bash
 npm install
@@ -23,4 +15,4 @@ npm run dev
 
 ## License
 
-CC BY-NC 4.0 — see LICENSE
+CC BY-NC 4.0.
