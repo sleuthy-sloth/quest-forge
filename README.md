@@ -23,4 +23,4 @@ npm run dev
 
 ## License
 
-Private — personal use by Steven Koehl.
+CC BY-NC 4.0 — see LICENSE
