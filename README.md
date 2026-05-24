@@ -1,17 +1,51 @@
 # Quest Forge
 
-Turn your real-life chores into fantasy RPG quests. Do the dishes? That's a side quest. Finish that online course? That's a main story mission. Level up your character, earn loot, and progress through a storyline — all by doing things you were going to do anyway.
+> Turn your real life into an RPG. Chores become quests. Goals become storylines. You become the hero.
 
-Built entirely with AI agents. I gave the idea to a coding agent and it built most of this.
+Quest Forge wraps daily tasks and learning goals in a high fantasy RPG framework. Do the dishes? That's a side quest — +50 XP. Finish that online course? That's a main story chapter. Hit the gym three times this week? You just cleared a dungeon.
 
-## Tech
+Built because motivation is easier to find when there's a level-up screen involved.
 
-React 19, Vite 8, TailwindCSS 4.
+---
+
+## How It Works
+
+- **Create a quest** — "Clean the garage" becomes a side quest with XP reward, difficulty rating, and deadline
+- **Complete it** — Mark it done, earn XP and loot
+- **Level up** — Hit XP thresholds to advance your character
+- **Progress the story** — Major real-world goals (finish a course, land a job, hit a fitness milestone) advance the main storyline
+- **Unlock rewards** — In-game items, character upgrades, new areas
+
+The RPG wrapper is cosmetic but intentional — it reframes productivity as progression, which is a surprisingly effective motivation hack.
+
+---
+
+## Background
+
+I built this with AI agents. I gave a coding agent the concept — "gamified habit tracker with fantasy RPG flavor" — and it built the first version. I've been refining it since. It's a proof of concept that works and that I actually use.
+
+---
+
+## Tech Stack
+
+| Layer | Tech |
+|-------|------|
+| Framework | React 19 |
+| Bundler | Vite 8 |
+| Styling | TailwindCSS 4 |
+| State | React hooks |
+| Deployment | GitHub Pages |
+
+---
+
+## Getting Started
 
 ```bash
 npm install
 npm run dev
 ```
+
+---
 
 ## License
 
