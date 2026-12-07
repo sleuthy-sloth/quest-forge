@@ -207,7 +207,7 @@ export default function WordForge({
 
     // Fire persistence via hook
     try {
-      await submitAnswer(current.id, isCorrect)
+      await submitAnswer(current.id, option)
     } catch {
       setSubmissionError(true)
     }

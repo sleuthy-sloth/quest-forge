@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { generateVictoryNarrative } from '@/lib/ai/story'
 import { withApiMiddleware, AI_MAX_BODY_SIZE } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 export const maxDuration = 60
 
@@ -150,7 +151,7 @@ export async function POST(request: Request) {
     .eq('id', chapterId)
 
   if (updateError) {
-    console.error('[story] Failed to persist narrative:', updateError.message)
+    logError(new Error(updateError.message), { context: 'story failed to persist narrative' })
     // Still return the narrative — it was generated successfully
   }
 

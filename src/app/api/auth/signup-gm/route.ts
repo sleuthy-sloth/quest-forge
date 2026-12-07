@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { getAdminClient } from '@/lib/supabase/admin'
 import { seedStoryChaptersForHousehold } from '@/lib/story/seed-chapters'
 import { withApiMiddleware } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 const SignupGmSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -33,7 +34,7 @@ export async function POST(request: Request) {
   try {
     return await handleSignup(request)
   } catch (err) {
-    console.error('[signup-gm] UNEXPECTED CRASH:', err)
+    logError(err instanceof Error ? err : new Error(String(err)), { context: 'signup-gm unexpected crash' })
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'An unexpected server error occurred.' },
       { status: 500 },
@@ -82,7 +83,7 @@ async function handleSignup(request: Request) {
         { status: 409 }
       )
     }
-    console.error('[signup-gm] createUser failed:', authError)
+    logError(authError, { context: 'signup-gm createUser failed', status: authError.status })
     return NextResponse.json({ error: 'Could not create account.' }, { status: 500 })
   }
 
@@ -96,7 +97,7 @@ async function handleSignup(request: Request) {
 
   if (householdError || !households || households.length === 0) {
     await admin.auth.admin.deleteUser(userId).catch(() => {})
-    console.error('[signup-gm] household insert failed:', householdError)
+    logError(householdError ? new Error(householdError.message) : new Error('Household insert returned no rows.'), { context: 'signup-gm household insert failed', code: householdError?.code })
     return NextResponse.json({ error: 'Could not create household.' }, { status: 500 })
   }
 
@@ -117,7 +118,7 @@ async function handleSignup(request: Request) {
 
   if (profileError) {
     await admin.auth.admin.deleteUser(userId).catch(() => {})
-    console.error('[signup-gm] profile insert failed:', profileError)
+    logError(new Error(profileError.message), { context: 'signup-gm profile insert failed', code: profileError.code })
     return NextResponse.json({ error: 'Could not create profile.' }, { status: 500 })
   }
 
@@ -127,7 +128,7 @@ async function handleSignup(request: Request) {
   try {
     await seedStoryChaptersForHousehold(admin, householdId)
   } catch (seedErr) {
-    console.error('[signup-gm] seedStoryChaptersForHousehold failed:', seedErr)
+    logError(seedErr instanceof Error ? seedErr : new Error(String(seedErr)), { context: 'signup-gm seedStoryChaptersForHousehold failed' })
   }
 
   return NextResponse.json({ success: true }, { status: 201 })

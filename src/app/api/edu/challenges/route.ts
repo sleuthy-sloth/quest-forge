@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
+import { logError, logWarning } from '@/lib/errorMonitoring'
 
 const SUBJECTS = ['math', 'reading', 'science', 'history', 'vocabulary', 'logic', 'general_knowledge', 'life_skills'] as const
 const AGE_TIERS = ['junior', 'senior'] as const
@@ -58,12 +59,12 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query.limit(50)
 
     if (error) {
-      console.error('[api/edu/challenges] DB error:', error)
+      logError(new Error(error.message), { context: 'api/edu/challenges DB error', code: error.code })
       return NextResponse.json({ questions: [] })
     }
 
     if (!data || data.length === 0) {
-      console.warn('[api/edu/challenges] No rows for', subj, tier)
+      logWarning('[api/edu/challenges] No rows for subject/tier', { subject: subj, tier })
       return NextResponse.json({ questions: [] })
     }
 
@@ -71,7 +72,7 @@ export async function GET(request: NextRequest) {
     const shuffled = [...data].sort(() => Math.random() - 0.5).slice(0, count)
     return NextResponse.json({ questions: shuffled })
   } catch (err) {
-    console.error('[api/edu/challenges] threw:', err)
+    logError(err instanceof Error ? err : new Error(String(err)), { context: 'api/edu/challenges threw' })
     return NextResponse.json({ questions: [] })
   }
 }

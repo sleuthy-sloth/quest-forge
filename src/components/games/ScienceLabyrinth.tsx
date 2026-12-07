@@ -196,7 +196,7 @@ export default function ScienceLabyrinth({
 
     // Fire persistence via hook
     try {
-      await submitAnswer(current.id, isCorrect)
+      await submitAnswer(current.id, option)
     } catch {
       setSubmissionError(true)
     }

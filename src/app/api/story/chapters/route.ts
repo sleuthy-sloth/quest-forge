@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { withApiMiddleware } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 const ToggleSchema = z.object({
   id: z.string().uuid(),
@@ -39,7 +40,7 @@ export async function GET() {
     .order('sequence_order', { ascending: true, nullsFirst: false })
 
   if (error) {
-    console.error('[api/story/chapters] DB error:', error)
+    logError(new Error(error.message), { context: 'api/story/chapters DB error', code: error.code })
     return NextResponse.json({ chapters: [] })
   }
 
@@ -90,7 +91,7 @@ export async function PATCH(request: NextRequest) {
     .eq('household_id', profile.household_id)
 
   if (error) {
-    console.error('[api/story/chapters] PATCH error:', error)
+    logError(new Error(error.message), { context: 'api/story/chapters PATCH error', code: error.code })
     return NextResponse.json({ error: 'Failed to update chapter.' }, { status: 500 })
   }
 

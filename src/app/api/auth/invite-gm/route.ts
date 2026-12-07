@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { getAdminClient } from '@/lib/supabase/admin'
 import { withApiMiddleware } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 const InviteGmSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
   try {
     return await handleInvite(request)
   } catch (err) {
-    console.error('[invite-gm] UNEXPECTED CRASH:', err)
+    logError(err instanceof Error ? err : new Error(String(err)), { context: 'invite-gm unexpected crash' })
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'An unexpected server error occurred.' },
       { status: 500 },
@@ -102,7 +103,7 @@ async function handleInvite(request: Request) {
         { status: 409 },
       )
     }
-    console.error('[invite-gm] createUser failed:', authError)
+    logError(authError, { context: 'invite-gm createUser failed', status: authError.status })
     return NextResponse.json({ error: 'Could not create account.' }, { status: 500 })
   }
 
@@ -124,7 +125,7 @@ async function handleInvite(request: Request) {
   if (profileError) {
     // Roll back: delete the auth user
     await admin.auth.admin.deleteUser(newUserId).catch(() => {})
-    console.error('[invite-gm] profile insert failed:', profileError)
+    logError(new Error(profileError.message), { context: 'invite-gm profile insert failed', code: profileError.code })
     return NextResponse.json({ error: 'Could not create co-GM profile.' }, { status: 500 })
   }
 

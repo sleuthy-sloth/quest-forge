@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { getAdminClient } from '@/lib/supabase/admin'
 import { withApiMiddleware, sanitizeBody } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 // ── Schemas ───────────────────────────────────────────────────
 const CreateChildSchema = z.object({
@@ -114,7 +115,7 @@ export async function POST(request: Request) {
     if (authError.status === 422 || authError.message.toLowerCase().includes('already registered')) {
       return NextResponse.json({ error: 'That username is already taken.' }, { status: 409 })
     }
-    console.error('[create-child] auth.admin.createUser failed:', authError)
+    logError(authError, { context: 'create-child auth.admin.createUser failed', status: authError.status })
     return NextResponse.json({ error: 'Could not create player account.' }, { status: 500 })
   }
 
@@ -137,7 +138,7 @@ export async function POST(request: Request) {
   if (profileError) {
     // Roll back: delete the auth user so we don't leave an orphan
     await admin.auth.admin.deleteUser(newUserId)
-    console.error('[create-child] profile insert failed:', profileError)
+    logError(new Error(profileError.message), { context: 'create-child profile insert failed', code: profileError.code })
 
     if (profileError.code === '23505') {
       return NextResponse.json({ error: 'That username is already taken.' }, { status: 409 })
@@ -187,7 +188,7 @@ export async function PATCH(request: Request) {
   })
 
   if (resetError) {
-    console.error('[create-child PATCH] password reset failed:', resetError)
+    logError(resetError, { context: 'create-child PATCH password reset failed', status: resetError.status })
     return NextResponse.json({ error: 'Could not reset password.' }, { status: 500 })
   }
 
@@ -230,7 +231,7 @@ export async function DELETE(request: Request) {
   const { error: deleteError } = await admin.auth.admin.deleteUser(playerId)
 
   if (deleteError) {
-    console.error('[create-child DELETE] failed:', deleteError)
+    logError(deleteError, { context: 'create-child DELETE failed', status: deleteError.status })
     return NextResponse.json({ error: 'Could not delete player account.' }, { status: 500 })
   }
 

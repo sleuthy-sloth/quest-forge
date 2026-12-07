@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getAdminClient } from '@/lib/supabase/admin'
 import { seedStoryChaptersForHousehold } from '@/lib/story/seed-chapters'
+import { logError } from '@/lib/errorMonitoring'
 
 /**
  * POST /api/admin/seed-story
@@ -52,7 +53,7 @@ export async function POST() {
     .eq('household_id', profile.household_id)
 
   if (countError) {
-    console.error('[seed-story] count failed:', countError)
+    logError(new Error(countError.message), { context: 'seed-story count failed', code: countError.code })
     return NextResponse.json({ error: 'Could not check existing chapters.' }, { status: 500 })
   }
 
@@ -66,7 +67,7 @@ export async function POST() {
   try {
     await seedStoryChaptersForHousehold(admin, profile.household_id)
   } catch (err) {
-    console.error('[seed-story] seed failed:', err)
+    logError(err instanceof Error ? err : new Error(String(err)), { context: 'seed-story seed failed' })
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'Seed failed.' },
       { status: 500 },

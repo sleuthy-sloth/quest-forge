@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { withApiMiddleware } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 const Schema = z.object({
   itemId: z.string().uuid('itemId must be a valid UUID'),
@@ -43,7 +44,7 @@ export async function POST(req: NextRequest) {
     })
 
   if (error) {
-    console.error('[purchase] rpc error:', error)
+    logError(new Error(error.message), { context: 'purchase rpc error', code: error.code })
     return NextResponse.json({ error: 'Purchase failed. Please try again.' }, { status: 500 })
   }
 

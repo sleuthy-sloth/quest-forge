@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { withApiMiddleware } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 const Schema = z.object({
   completionId: z.string().uuid('completionId must be a valid UUID'),
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
     .select('id')
 
   if (error) {
-    console.error('[reject] delete error:', error)
+    logError(new Error(error.message), { context: 'reject delete error', code: error.code })
     return NextResponse.json({ error: 'Failed to reject completion.' }, { status: 500 })
   }
 

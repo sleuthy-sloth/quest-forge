@@ -3,18 +3,25 @@
 ## Project Overview
 A multi-tenant fantasy RPG chore-tracking and educational app. Parents sign up, create a household, and add their children as players. Completing real-world chores and age-appropriate educational challenges earns XP, advances a persistent narrative, and unlocks rewards from a loot store. The story progresses weekly with new bosses and story arcs. Cooperative boss battles encourage household members to work together.
 
+## Current status (Dec 2026)
+
+- **Live again.** The repo was archived ~Jun 2026 and unarchived Dec 6, 2026. Live deployment: https://quest-forge-sable.vercel.app/ (URL provided by the owner, Dec 6, 2026).
+- **Weekly Sweep fix landed Dec 6, 2026** (commit `edad7de4`): Next.js 16.2.4 → **16.4.5** (security advisories), structured JSON logging via `src/lib/errorMonitoring.ts` (captured as Vercel Logs — no new dependency). CI green: 210 tests.
+- **First-batch improvements landed Dec 6, 2026** (this batch): the GM approval path is unified on the hardened `/api/chores/approve` + `/api/chores/reject` routes (the client-direct `verifyChore` in `useChores` now delegates to them); all API routes log through `errorMonitoring` (no raw `console.*` left in `src/app/api/`); Academy answers are re-checked server-side by the new `/api/edu/submit` route; migrations `026`/`027` add DB triggers that re-derive completion rewards from the parent rows. **Migrations 026/027 are written but NOT yet applied to the live Supabase project** — apply with `supabase db push` (or the Supabase SQL editor) and verify the submit → approve flow still awards the correct XP/gold.
+- **Historical docs.** `MASTER_BUILD_PLAYBOOK.md` and the plans under `docs/superpowers/` are historical build docs from the original March 2026 build — they describe how the app was built, not its current state. This file (CLAUDE.md) is the current reference; correct it here when the stack changes.
+
 ## Tech Stack
-- **Framework:** Next.js 14 (App Router)
+- **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript
-- **Styling:** Tailwind CSS (mobile-first responsive design)
+- **Styling:** Tailwind CSS 3.4 (mobile-first responsive design)
 - **Database:** Supabase (PostgreSQL + Auth + Row-Level Security)
 - **AI Engine:** OpenRouter (story generation, edu-challenge generation, quest flavor text)
   - Primary model: `google/gemma-4-26b-a4b-it:free` (fast MoE, 3.8B active params)
   - Fallback: `openrouter/free` (dynamic routing to any available free model)
   - Client: direct fetch to OpenRouter chat completions API (`lib/ai/client.ts`)
-- **State Management:** React Context + Supabase Realtime subscriptions
+- **State Management:** Zustand stores (`src/store/`) + Supabase Realtime subscriptions
 - **Deployment:** Vercel (free tier for hobby, Pro for production)
-- **CI/CD:** GitHub Actions (lint, type-check, build on PR)
+- **CI/CD:** GitHub Actions (lint, type-check, build, test on PR)
 - **Art:** Pixel art — Liberated Pixel Cup (LPC) sprites for characters, open-source asset packs for UI/items/bosses
 - **Character System:** Layered PNG sprite compositing (LPC Universal Sprite Sheet standard)
 

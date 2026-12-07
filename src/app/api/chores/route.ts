@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { withApiMiddleware, sanitizeBody } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 // ── Zod schemas ──────────────────────────────────────────────────────────────
 
@@ -101,7 +102,7 @@ export async function GET() {
   ])
 
   if (cErr) {
-    console.error('[api/chores] GET error:', cErr)
+    logError(new Error(cErr.message), { context: 'api/chores GET error', code: cErr.code })
     return NextResponse.json({ chores: [], players: [] })
   }
 
@@ -156,7 +157,7 @@ export async function POST(request: NextRequest) {
     .single()
 
   if (error) {
-    console.error('[api/chores] POST error:', error)
+    logError(new Error(error.message), { context: 'api/chores POST error', code: error.code })
     return NextResponse.json({ error: error.message ?? 'Failed to create quest.' }, { status: 500 })
   }
 
@@ -198,7 +199,7 @@ export async function PATCH(request: NextRequest) {
     .single()
 
   if (error) {
-    console.error('[api/chores] PATCH error:', error)
+    logError(new Error(error.message), { context: 'api/chores PATCH error', code: error.code })
     return NextResponse.json({ error: error.message ?? 'Failed to update quest.' }, { status: 500 })
   }
 
@@ -237,7 +238,7 @@ export async function DELETE(request: NextRequest) {
     .eq('household_id', auth.user.household_id)
 
   if (error) {
-    console.error('[api/chores] DELETE error:', error)
+    logError(new Error(error.message), { context: 'api/chores DELETE error', code: error.code })
     return NextResponse.json({ error: error.message ?? 'Failed to deactivate quest.' }, { status: 500 })
   }
 

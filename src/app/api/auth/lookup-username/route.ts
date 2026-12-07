@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getAdminClient } from '@/lib/supabase/admin'
 import { withApiMiddleware } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 /**
  * POST /api/auth/lookup-username
@@ -36,7 +37,7 @@ export async function POST(request: Request) {
   try {
     admin = getAdminClient()
   } catch (err) {
-    console.error('[lookup-username] admin client init failed:', err)
+    logError(err instanceof Error ? err : new Error(String(err)), { context: 'lookup-username admin client init failed' })
     return NextResponse.json({ error: 'Invalid username or password.' }, { status: 500 })
   }
 
@@ -49,7 +50,7 @@ export async function POST(request: Request) {
 
   if (error || !data) {
     // Log the actual error for debugging; surface generic message to user
-    if (error) console.error('[lookup-username] profile query failed:', error.message)
+    if (error) logError(new Error(error.message), { context: 'lookup-username profile query failed', code: error.code })
     return NextResponse.json({ error: 'Invalid username or password.' }, { status: 404 })
   }
 

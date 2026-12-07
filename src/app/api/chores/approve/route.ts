@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { withApiMiddleware } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 const Schema = z.object({
   completionId: z.string().uuid('completionId must be a valid UUID'),
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
     .select('id')
 
   if (updateError) {
-    console.error('[approve] update error:', updateError)
+    logError(new Error(updateError.message), { context: 'approve update error', code: updateError.code })
     return NextResponse.json({ error: 'Failed to approve completion.' }, { status: 500 })
   }
 

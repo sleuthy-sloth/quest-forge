@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { logError } from '@/lib/errorMonitoring'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -53,14 +54,22 @@ export interface UseAcademyResult {
   /**
    * Record an answer and, if correct, award XP.
    *
-   * Inserts a row into edu_completions. The DB trigger
-   * `handle_edu_completed` automatically updates profiles.xp_total /
+   * Takes the *selected answer string*, not a boolean — the server is the
+   * authority on correctness. For DB-backed questions this POSTs to
+   * /api/edu/submit, which re-checks the answer against the stored answer
+   * key and derives `score` + `xp_awarded` from the challenge row
+   * (improvement plan §1.1). The client never sends `correct` or
+   * `xp_awarded`, so neither can be forged from devtools. The DB trigger
+   * `handle_edu_completed` then updates profiles.xp_total /
    * xp_available, deals boss damage, and recalculates the player’s level.
+   *
+   * Fallback (hardcoded, non-UUID) questions have no DB row and are scored
+   * locally for session stats only — no XP is persisted for them.
    *
    * Callers should NOT manually update XP or boss HP — the trigger
    * handles it atomically.
    */
-  submitAnswer: (challengeId: string, correct: boolean) => Promise<void>
+  submitAnswer: (challengeId: string, selectedAnswer: string) => Promise<void>
   /** Reset session counters (does not re-fetch). */
   resetSession: () => void
 }
@@ -300,7 +309,7 @@ export function useAcademy(
 
   const submitAnswer = useCallback(async (
     challengeId: string,
-    correct: boolean,
+    selectedAnswer: string,
   ) => {
     // Guard: prevent rapid double-clicks (ref is instant, state follows)
     if (submittingRef.current) return
@@ -313,42 +322,60 @@ export function useAcademy(
       const challenge = challenges.find(c => c.id === challengeId)
       if (!challenge) return
 
-      const xpToAward = correct ? challenge.xp_reward : 0
+      // Fallback (hardcoded, non-UUID) questions have no DB row: there is
+      // nothing server-side to check against, and no XP is persisted for
+      // them (the insert is skipped). Score them locally for session stats
+      // only — same as before.
+      if (!UUID_RE.test(challengeId)) {
+        const correct = selectedAnswer === challenge.content.correct_answer
+        if (correct) {
+          setSessionCorrect(prev => prev + 1)
+          setSessionXp(prev => prev + challenge.xp_reward)
+        } else {
+          setSessionWrong(prev => prev + 1)
+        }
+        return
+      }
 
-      // Track session stats client-side for UI display
-      if (correct) {
+      // DB-backed question: the server is the authority. POST the selected
+      // answer to /api/edu/submit, which re-checks it against the stored
+      // answer key and derives score + XP from the challenge row
+      // (improvement plan §1.1 — the client no longer sends `correct` or
+      // `xp_awarded`). Session stats come from the server's verdict, not
+      // from a client-side comparison.
+      const res = await fetch('/api/edu/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ challengeId, selectedAnswer }),
+      })
+
+      if (!res.ok) {
+        let message = 'Failed to save answer'
+        try {
+          const data = await res.json() as { error?: string }
+          if (data.error) message = data.error
+        } catch {
+          // Keep the generic message
+        }
+        throw new Error(message)
+      }
+
+      const data = await res.json() as { correct?: boolean; xpAwarded?: number }
+      if (data.correct) {
         setSessionCorrect(prev => prev + 1)
-        setSessionXp(prev => prev + xpToAward)
+        setSessionXp(prev => prev + (data.xpAwarded ?? 0))
       } else {
         setSessionWrong(prev => prev + 1)
       }
-
-      // Skip persistence if the id isn't a UUID — protects against the FK
-      // violation that would silently abort the save.
-      if (!UUID_RE.test(challengeId)) return
-
-      // Insert completion  →  DB trigger awards XP + deals boss damage
-      const { error: insertError } = await supabase.from('edu_completions').insert({
-        household_id: householdId,
-        challenge_id: challengeId,
-        player_id: userId,
-        score: correct ? 1 : 0,
-        completed_at: new Date().toISOString(),
-        xp_awarded: xpToAward,
-      })
-      if (insertError) {
-        console.error('[useAcademy] edu_completions insert failed:', insertError)
-        setError('Failed to save answer')
-        throw new Error('Database insert failed')
-      }
     } catch (err) {
-      console.error('[useAcademy] edu_completions insert threw:', err)
-      setError('Failed to save answer')
+      logError(err instanceof Error ? err : new Error(String(err)), { context: 'useAcademy submitAnswer failed', challengeId })
+      setError(err instanceof Error ? err.message : 'Failed to save answer')
+      throw err
     } finally {
       submittingRef.current = false
       setSubmitting(false)
     }
-  }, [challenges, householdId, userId, supabase])
+  }, [challenges, householdId, userId])
 
   // ── Reset ─────────────────────────────────────────────────────────────────
 

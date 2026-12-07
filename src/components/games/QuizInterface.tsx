@@ -211,7 +211,7 @@ export default function QuizInterface({
       addTimer(setTimeout(() => setFlash(null), 350))
 
       try {
-        await submitAnswer(current.id, true)
+        await submitAnswer(current.id, option)
       } catch {
         setSubmissionError(true)
       }
@@ -240,7 +240,7 @@ export default function QuizInterface({
       addTimer(setTimeout(() => setFlash(null), 350))
 
       try {
-        await submitAnswer(current.id, false)
+        await submitAnswer(current.id, option)
       } catch {
         setSubmissionError(true)
       }

@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getAdminClient } from '@/lib/supabase/admin'
 import { generateEduChallenges, type EduSubject, type AgeTier } from '@/lib/ai/edu'
 import { withApiMiddleware, AI_MAX_BODY_SIZE } from '@/lib/api/middleware'
+import { logError, logWarning } from '@/lib/errorMonitoring'
 
 export const maxDuration = 30
 
@@ -42,9 +43,6 @@ function deriveDifficulty(xpReward: number, ageTier: AgeTier): number {
  * the client falls back to seeded `edu_challenges` rows.
  */
 export async function POST(request: Request) {
-  const t0 = Date.now()
-  console.log('[edu/generate] ▶ handler start')
-
   const err = await withApiMiddleware(request, { rateLimit: { maxRequests: 30 }, csrf: true, bodyLimit: AI_MAX_BODY_SIZE })
   if (err) return err
 
@@ -55,7 +53,6 @@ export async function POST(request: Request) {
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 })
     }
-    console.log(`[edu/generate] ▶ auth OK +${Date.now() - t0}ms`)
 
     // ── Parse body ───────────────────────────────────────────────────────────
     let body: unknown
@@ -73,22 +70,20 @@ export async function POST(request: Request) {
     // Log which AI providers are configured on each request for debuggability
     const hasOpenRouter = !!process.env.OPENROUTER_API_KEY
     if (!hasOpenRouter) {
-      console.warn('[edu/generate] No AI provider configured — returning empty for DB fallback')
+      logWarning('[edu/generate] No AI provider configured — returning empty for DB fallback')
       return NextResponse.json({ questions: [] })
     }
-    console.log(`[edu/generate] ▶ providers: openrouter=${hasOpenRouter} subject=${subject} tier=${age_tier} count=${count} +${Date.now() - t0}ms`)
 
     // ── Generate ─────────────────────────────────────────────────────────────
     // 25s safety net — the AI client itself aborts at 20s, so this only fires
     // if something unexpected stalls between the SDK throw and Promise resolution.
     const timeoutPromise = new Promise<null>((resolve) =>
       setTimeout(() => {
-        console.warn(`[edu/generate] ✗ generation timed out after 25s`)
+        logWarning('[edu/generate] generation timed out after 25s')
         resolve(null)
       }, 25_000),
     )
 
-    console.log(`[edu/generate] ▶ calling generateEduChallenges +${Date.now() - t0}ms`)
 
     let generated: Awaited<ReturnType<typeof generateEduChallenges>> | null
     try {
@@ -97,11 +92,10 @@ export async function POST(request: Request) {
         timeoutPromise,
       ])
     } catch (err) {
-      console.error(`[edu/generate] ✗ generation threw +${Date.now() - t0}ms:`, err)
+      logError(err instanceof Error ? err : new Error(String(err)), { context: 'edu/generate generation threw' })
       generated = null
     }
 
-    console.log(`[edu/generate] ▶ generation done, got ${generated?.length ?? 0} questions +${Date.now() - t0}ms`)
 
     if (!generated || generated.length === 0) {
       return NextResponse.json({ questions: [] })
@@ -112,7 +106,7 @@ export async function POST(request: Request) {
     try {
       admin = getAdminClient()
     } catch (err) {
-      console.error('[edu/generate] ✗ admin client unavailable:', err)
+      logError(err instanceof Error ? err : new Error(String(err)), { context: 'edu/generate admin client unavailable' })
       return NextResponse.json({ questions: [] })
     }
 
@@ -133,16 +127,15 @@ export async function POST(request: Request) {
       .select('id, title, content, xp_reward')
 
     if (insertError || !inserted) {
-      console.error('[edu/generate] ✗ failed to persist AI questions:', insertError)
+      logError(new Error(insertError.message), { context: 'edu/generate failed to persist AI questions', code: insertError.code })
       return NextResponse.json({ questions: [] })
     }
 
-    console.log(`[edu/generate] ✓ persisted ${inserted.length} ${subject}/${age_tier} questions in ${Date.now() - t0}ms`)
     return NextResponse.json({ questions: inserted })
   } catch (err) {
     // Top-level safety net — should never reach here, but if it does we want
     // to see exactly what blew up instead of a mysterious Duration: 0ms.
-    console.error(`[edu/generate] ✗ UNHANDLED ERROR after ${Date.now() - t0}ms:`, err)
+    logError(err instanceof Error ? err : new Error(String(err)), { context: 'edu/generate unhandled error' })
     return NextResponse.json({ questions: [] })
   }
 }

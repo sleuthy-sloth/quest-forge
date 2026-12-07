@@ -206,7 +206,7 @@ export default function MathArena({
 
     // Fire the persistence via hook
     try {
-      await submitAnswer(current.id, correct)
+      await submitAnswer(current.id, option)
     } catch {
       setSubmissionError(true)
     }

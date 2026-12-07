@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { withApiMiddleware } from '@/lib/api/middleware'
+import { logError } from '@/lib/errorMonitoring'
 
 const Schema = z.object({
   password: z
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
 
   const { data: { user }, error: userError } = await supabase.auth.getUser()
   if (userError || !user) {
-    console.error('[update-password] no active session:', userError)
+    logError(new Error(userError?.message ?? 'No active session.'), { context: 'update-password no active session', status: userError?.status })
     return NextResponse.json(
       { error: 'Your recovery session has expired. Request a new recovery link.' },
       { status: 401 }
@@ -53,7 +54,7 @@ export async function POST(request: Request) {
   })
 
   if (updateError) {
-    console.error('[update-password] updateUser failed:', updateError)
+    logError(updateError, { context: 'update-password updateUser failed', status: updateError.status })
     const status =
       typeof updateError.status === 'number' && updateError.status >= 400
         ? updateError.status

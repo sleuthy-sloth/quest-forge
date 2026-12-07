@@ -251,60 +251,45 @@ export function useChores(householdId: string | null): UseChoresResult {
         prev.filter(c => c.completionId !== completionId),
       )
 
+      // Single approval path: delegate to the hardened API routes
+      // (/api/chores/approve + /api/chores/reject), which enforce the GM-role
+      // check, household scoping, Zod validation, and the TOCTOU-safe
+      // affected-row check server-side. This hook no longer writes to
+      // chore_completions directly — the routes are the only writers.
+      // (Improvement plan §1.4 — the client-direct verify path was removed.)
       try {
-        if (approved) {
-          // Look up the completion + chore data to get xp/gold rewards
-          const { data: completion, error: fetchErr } = await supabase
-            .from('chore_completions')
-            .select('id, chores (xp_reward, gold_reward)')
-            .eq('id', completionId)
-            .eq('household_id', householdId ?? '')
-            .eq('verified', false)
-            .single()
-
-          if (fetchErr || !completion) {
-            // Re-insert into pending on failure
-            if (mountedRef.current) fetchPending()
-            return { error: fetchErr?.message ?? 'Completion not found or already verified.', xpAwarded: 0, goldAwarded: 0 }
-          }
-
-          const chore = (completion as any).chores as { xp_reward: number; gold_reward: number } | null
-          const xpAwarded = chore?.xp_reward ?? 0
-          const goldAwarded = chore?.gold_reward ?? 0
-
-          const { error: updateErr } = await supabase
-            .from('chore_completions')
-            .update({
-              verified: true,
-              verified_at: new Date().toISOString(),
-              xp_awarded: xpAwarded,
-              gold_awarded: goldAwarded,
-            })
-            .eq('id', completionId)
-            .eq('household_id', householdId ?? '')
-            .eq('verified', false)
-
-          if (updateErr) {
-            if (mountedRef.current) fetchPending()
-            return { error: updateErr.message, xpAwarded: 0, goldAwarded: 0 }
-          }
-
-          return { error: null, xpAwarded, goldAwarded }
-        } else {
-          // Reject: delete the row
-          const { error: deleteErr } = await supabase
-            .from('chore_completions')
-            .delete()
-            .eq('id', completionId)
-            .eq('household_id', householdId ?? '')
-
-          if (deleteErr) {
-            if (mountedRef.current) fetchPending()
-            return { error: deleteErr.message, xpAwarded: 0, goldAwarded: 0 }
-          }
-
-          return { error: null, xpAwarded: 0, goldAwarded: 0 }
+        const endpoint = approved ? '/api/chores/approve' : '/api/chores/reject'
+        let res: Response
+        try {
+          res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ completionId }),
+          })
+        } catch (err) {
+          // Network failure — re-insert into pending on failure
+          if (mountedRef.current) fetchPending()
+          return { error: err instanceof Error ? err.message : 'Network error.', xpAwarded: 0, goldAwarded: 0 }
         }
+
+        if (!res.ok) {
+          if (mountedRef.current) fetchPending()
+          let message = `Request failed (${res.status}).`
+          try {
+            const data = await res.json() as { error?: string }
+            if (data.error) message = data.error
+          } catch {
+            // Keep the status-based message
+          }
+          return { error: message, xpAwarded: 0, goldAwarded: 0 }
+        }
+
+        if (approved) {
+          const data = await res.json() as { xpAwarded?: number; goldAwarded?: number }
+          return { error: null, xpAwarded: data.xpAwarded ?? 0, goldAwarded: data.goldAwarded ?? 0 }
+        }
+
+        return { error: null, xpAwarded: 0, goldAwarded: 0 }
       } finally {
         setProcessingIds(prev => {
           const next = new Set(prev)
@@ -313,7 +298,7 @@ export function useChores(householdId: string | null): UseChoresResult {
         })
       }
     },
-    [householdId, supabase, fetchPending],
+    [fetchPending],
   )
 
   return {

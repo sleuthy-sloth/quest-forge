@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { generateOpeningNarrative } from '@/lib/ai/story'
 import bossesRaw from '@/lore/bosses.json'
 import { withApiMiddleware } from '@/lib/api/middleware'
+import { logWarning } from '@/lib/errorMonitoring'
 
 export const maxDuration = 60
 
@@ -107,7 +108,7 @@ export async function POST(request: Request) {
       narrative = generated
     }
   } catch (err) {
-    console.warn('[advance-week] AI generation failed, using fallback:', err)
+    logWarning('[advance-week] AI generation failed, using fallback', { error: err instanceof Error ? err.message : String(err) })
     // Use existing narrative_text as fallback
   }
 

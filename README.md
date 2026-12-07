@@ -6,6 +6,8 @@ Quest Forge wraps daily tasks and learning goals in a high fantasy RPG framework
 
 Built because motivation is easier to find when there's a level-up screen involved.
 
+Live: https://quest-forge-sable.vercel.app/
+
 ---
 
 ## How It Works
@@ -30,11 +32,12 @@ I built this with AI agents. I gave a coding agent the concept — "gamified hab
 
 | Layer | Tech |
 |-------|------|
-| Framework | React 19 |
-| Bundler | Vite 8 |
-| Styling | TailwindCSS 4 |
-| State | React hooks |
-| Deployment | GitHub Pages |
+| Framework | Next.js 16 (App Router) + React 19 |
+| Styling | Tailwind CSS 3.4 |
+| State | Zustand + Supabase Realtime |
+| Database / Auth | Supabase (PostgreSQL + Auth + Row-Level Security) |
+| AI | OpenRouter (Gemma free primary, `openrouter/free` fallback) |
+| Deployment | Vercel |
 
 ---
 
