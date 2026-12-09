@@ -13,13 +13,13 @@ import { Coin } from '@/components/qf/Coin'
 import { useNotifications } from '@/hooks/useNotifications'
 
 const NAV_ITEMS = [
-  { href: '/play',         label: 'Home',    icon: '/images/ui/icons/icon_hearthhold.png', sub: 'Hearthhold Center' },
-  { href: '/play/quests',  label: 'Quests',  icon: '/images/ui/icons/icon_class.png', sub: 'Daily Deeds' },
-  { href: '/play/academy', label: 'Academy', icon: '/images/ui/icons/icon_embershard.png', sub: 'Educational Duels' },
-  { href: '/play/story',   label: 'Story',   icon: '/images/ui/icons/icon_regions.png', sub: 'Chronicle Hall' },
-  { href: '/play/world',   label: 'World',   icon: '/images/ui/icons/icon_world.png', sub: 'Embervale Guide' },
-  { href: '/play/loot',    label: 'Loot',    icon: '/images/ui/icons/icon_embershard.png', sub: 'The Emporium' },
-  { href: '/play/profile', label: 'Profile', icon: '/images/ui/icons/icon_characters.png', sub: 'Your Progress' },
+  { href: '/play',         label: 'Home',    icon: '/images/ui/icons/icon_hearthhold.webp', sub: 'Hearthhold Center' },
+  { href: '/play/quests',  label: 'Quests',  icon: '/images/ui/icons/icon_class.webp', sub: 'Daily Deeds' },
+  { href: '/play/academy', label: 'Academy', icon: '/images/ui/icons/icon_embershard.webp', sub: 'Educational Duels' },
+  { href: '/play/story',   label: 'Story',   icon: '/images/ui/icons/icon_regions.webp', sub: 'Chronicle Hall' },
+  { href: '/play/world',   label: 'World',   icon: '/images/ui/icons/icon_world.webp', sub: 'Embervale Guide' },
+  { href: '/play/loot',    label: 'Loot',    icon: '/images/ui/icons/icon_embershard.webp', sub: 'The Emporium' },
+  { href: '/play/profile', label: 'Profile', icon: '/images/ui/icons/icon_characters.webp', sub: 'Your Progress' },
 ]
 
 interface PlayShellProps {
@@ -90,7 +90,7 @@ export function PlayShell({
       <div className="qf-ember-bg pointer-events-none" aria-hidden="true">
         <div style={{ position: 'absolute', inset: 0, opacity: 0.18, zIndex: -1 }}>
           <Image
-            src="/images/backgrounds/dashboard.png"
+            src="/images/backgrounds/dashboard.webp"
             alt=""
             fill
             style={{ objectFit: 'cover' }}

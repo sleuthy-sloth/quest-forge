@@ -89,42 +89,42 @@ const ImageBoss: React.FC<ImageBossProps> = ({ src, size, glowColor, filterId, h
 // ── 1. Grove-Guardian Automaton (Flagship Pixar-Fantasy Boss) ────────────────
 
 const GroveGuardian: ProceduralBossComponent = (props) => (
-  <ImageBoss {...props} src="/images/bosses/groveguardian.png" filterId="img-boss-grove" />
+  <ImageBoss {...props} src="/images/bosses/groveguardian.webp" filterId="img-boss-grove" />
 )
 
 
 // ── 2. Treant (Organic Forest Guardian) ───────────────────────────────────
 
 const ProceduralTreant: ProceduralBossComponent = (props) => (
-  <ImageBoss {...props} src="/images/bosses/thornmaw.png" filterId="img-boss-treant" />
+  <ImageBoss {...props} src="/images/bosses/thornmaw.webp" filterId="img-boss-treant" />
 )
 
 
 // ── 3. Giant (Boulder Construct) ──────────────────────────────────────────
 
 const ProceduralGiant: ProceduralBossComponent = (props) => (
-  <ImageBoss {...props} src="/images/bosses/grulk.png" filterId="img-boss-grulk" />
+  <ImageBoss {...props} src="/images/bosses/grulk.webp" filterId="img-boss-grulk" />
 )
 
 
 // ── 4. Flame (Living Ember) ───────────────────────────────────────────────
 
 const ProceduralFlame: ProceduralBossComponent = (props) => (
-  <ImageBoss {...props} src="/images/bosses/cindra.png" filterId="img-boss-cindra" />
+  <ImageBoss {...props} src="/images/bosses/cindra.webp" filterId="img-boss-cindra" />
 )
 
 
 // ── 5. Hollow King (Ethereal Wraith) ──────────────────────────────────────
 
 const ProceduralHollowKing: ProceduralBossComponent = (props) => (
-  <ImageBoss {...props} src="/images/bosses/hollowking.png" filterId="img-boss-hollow-king" />
+  <ImageBoss {...props} src="/images/bosses/hollowking.webp" filterId="img-boss-hollow-king" />
 )
 
 
 // ── 6. Whispering Swarm (Animated Bee Swarm) ──────────────────────────────
 
 const ProceduralWhisperingSwarm: ProceduralBossComponent = (props) => (
-  <ImageBoss {...props} src="/images/bosses/whisperingswarm.png" filterId="img-boss-swarm" />
+  <ImageBoss {...props} src="/images/bosses/whisperingswarm.webp" filterId="img-boss-swarm" />
 )
 
 

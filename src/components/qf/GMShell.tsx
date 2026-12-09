@@ -153,7 +153,7 @@ export function GMShell({ children, householdName, displayName, weeklyBoss, user
       <div className="qf-ember-bg pointer-events-none" aria-hidden="true">
         <div style={{ position: 'absolute', inset: 0, opacity: 0.18, zIndex: -1 }}>
           <Image
-            src="/images/backgrounds/dashboard.png"
+            src="/images/backgrounds/dashboard.webp"
             alt=""
             fill
             style={{ objectFit: 'cover' }}

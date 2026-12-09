@@ -439,7 +439,7 @@ export default function WordForge({
           screenFlash={screenFlash === 'blue' ? 'green' : screenFlash}
           playerSize={64}
           enemySize={64}
-          backgroundSrc="/images/lore/dustmere.png"
+          backgroundSrc="/images/lore/dustmere.webp"
           atmosphere="dust"
           playerHpPct={Math.max(0, 100 - (sessionWrong * 25))}
         />

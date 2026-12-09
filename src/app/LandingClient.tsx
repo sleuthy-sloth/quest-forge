@@ -31,7 +31,7 @@ export default function LandingPage() {
       <section className="relative h-screen flex flex-col items-center justify-center text-center px-6">
         <div className="absolute inset-0 z-0">
           <Image 
-            src="/images/landing/hero.png" 
+            src="/images/landing/hero.webp" 
             alt="The World of Embervale" 
             fill 
             className="object-cover opacity-60"
@@ -83,19 +83,19 @@ export default function LandingPage() {
               {
                 title: "Daily Deeds",
                 desc: "Every real-world chore is a quest. Brushing teeth, finishing homework, or cleaning your room grants XP and Gold.",
-                icon: "/images/ui/icons/feature_deeds.png",
+                icon: "/images/ui/icons/feature_deeds.webp",
                 color: "rgba(201,168,76,1)"
               },
               {
                 title: "Academy Trials",
                 desc: "Face educational duels in Math, Science, and Lore. Your knowledge is your greatest weapon in the fight against the Hollow.",
-                icon: "/images/ui/icons/feature_academy.png",
+                icon: "/images/ui/icons/feature_academy.webp",
                 color: "rgba(110,181,255,1)"
               },
               {
                 title: "Boss Raids",
                 desc: "Collaborate with your household to defeat procedural bosses. Their strength scales with your group, requiring unity to prevail.",
-                icon: "/images/ui/icons/feature_boss.png",
+                icon: "/images/ui/icons/feature_boss.webp",
                 color: "rgba(224,85,85,1)"
               }
             ].map((f, i) => (
@@ -123,7 +123,7 @@ export default function LandingPage() {
 
       {/* Narrative Section */}
       <section className="relative py-32 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/backgrounds/dashboard.png')] opacity-10 grayscale" />
+        <div className="absolute inset-0 bg-[url('/images/backgrounds/dashboard.webp')] opacity-10 grayscale" />
         <div className="max-w-4xl mx-auto relative z-10 text-center">
           <motion.div
             initial={{ opacity: 0 }}

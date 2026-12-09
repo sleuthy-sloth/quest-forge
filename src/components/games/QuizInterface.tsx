@@ -109,16 +109,16 @@ export default function QuizInterface({
   // Map enemy slugs to thematic backgrounds and atmospheres
   const theme = useMemo(() => {
     switch (enemySlug) {
-      case 'math-arena': return { bg: '/images/lore/underbright.png', atm: 'mist' }
-      case 'science-labyrinth': return { bg: '/images/lore/ashlands.png', atm: 'embers' }
-      case 'word-forge': return { bg: '/images/lore/dustmere.png', atm: 'dust' }
-      case 'reading-tome': return { bg: '/images/lore/underbright.png', atm: 'mist' }
-      case 'history-scroll': return { bg: '/images/lore/ironspine.png', atm: 'dust' }
-      case 'vocab-duel': return { bg: '/images/lore/shattered_coast.png', atm: 'mist' }
-      case 'logic-gate': return { bg: '/images/lore/dustmere.png', atm: 'mist' }
-      case 'general-knowledge': return { bg: '/images/lore/shattered_coast.png', atm: 'mist' }
-      case 'life-skills': return { bg: '/images/lore/heartwood.png', atm: 'dust' }
-      default: return { bg: '/images/lore/heartwood.png', atm: 'dust' }
+      case 'math-arena': return { bg: '/images/lore/underbright.webp', atm: 'mist' }
+      case 'science-labyrinth': return { bg: '/images/lore/ashlands.webp', atm: 'embers' }
+      case 'word-forge': return { bg: '/images/lore/dustmere.webp', atm: 'dust' }
+      case 'reading-tome': return { bg: '/images/lore/underbright.webp', atm: 'mist' }
+      case 'history-scroll': return { bg: '/images/lore/ironspine.webp', atm: 'dust' }
+      case 'vocab-duel': return { bg: '/images/lore/shattered_coast.webp', atm: 'mist' }
+      case 'logic-gate': return { bg: '/images/lore/dustmere.webp', atm: 'mist' }
+      case 'general-knowledge': return { bg: '/images/lore/shattered_coast.webp', atm: 'mist' }
+      case 'life-skills': return { bg: '/images/lore/heartwood.webp', atm: 'dust' }
+      default: return { bg: '/images/lore/heartwood.webp', atm: 'dust' }
     }
   }, [enemySlug])
 

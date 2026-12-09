@@ -92,39 +92,39 @@ const HOME_LOCS = Object.entries(WORLD.home_base.locations)
 type Section = 'world' | 'class' | 'embershard' | 'hearthhold' | 'npcs' | 'regions'
 
 const SECTIONS: { id: Section; label: string; icon: string }[] = [
-  { id: 'world',      label: 'The World',   icon: '/images/ui/icons/icon_world.png' },
-  { id: 'class',      label: 'Your Class',  icon: '/images/ui/icons/icon_class.png' },
-  { id: 'embershard', label: 'Embershard',  icon: '/images/ui/icons/icon_embershard_radiant.png' },
-  { id: 'hearthhold', label: 'Hearthhold',  icon: '/images/ui/icons/icon_hearthhold.png' },
-  { id: 'npcs',       label: 'Characters',  icon: '/images/ui/icons/icon_characters.png' },
-  { id: 'regions',    label: 'Regions',     icon: '/images/ui/icons/icon_regions.png' },
+  { id: 'world',      label: 'The World',   icon: '/images/ui/icons/icon_world.webp' },
+  { id: 'class',      label: 'Your Class',  icon: '/images/ui/icons/icon_class.webp' },
+  { id: 'embershard', label: 'Embershard',  icon: '/images/ui/icons/icon_embershard_radiant.webp' },
+  { id: 'hearthhold', label: 'Hearthhold',  icon: '/images/ui/icons/icon_hearthhold.webp' },
+  { id: 'npcs',       label: 'Characters',  icon: '/images/ui/icons/icon_characters.webp' },
+  { id: 'regions',    label: 'Regions',     icon: '/images/ui/icons/icon_regions.webp' },
 ]
 
 const NPC_IMAGES: Record<string, string> = {
-  'Elder Maren':         '/images/ui/intro_elder.png',
-  'Rook':                '/images/lore/rook.png',
-  'Professor Ignis':     '/images/lore/ignis.png',
-  'Kaya':                '/images/lore/kaya.png',
-  'The Chronicler':      '/images/lore/chronicler.png',
-  'Hollow-Touched Orrin':'/images/lore/orrin.png',
+  'Elder Maren':         '/images/ui/intro_elder.webp',
+  'Rook':                '/images/lore/rook.webp',
+  'Professor Ignis':     '/images/lore/ignis.webp',
+  'Kaya':                '/images/lore/kaya.webp',
+  'The Chronicler':      '/images/lore/chronicler.webp',
+  'Hollow-Touched Orrin':'/images/lore/orrin.webp',
 }
 
 const REGION_IMAGES: Record<string, string> = {
-  forest:      '/images/lore/heartwood.png',
-  coastal:     '/images/lore/shattered_coast.png',
-  mountains:   '/images/lore/ironspine.png',
-  grasslands:  '/images/lore/dustmere.png',
-  wasteland:   '/images/lore/ashlands.png',
-  underground: '/images/lore/underbright.png',
+  forest:      '/images/lore/heartwood.webp',
+  coastal:     '/images/lore/shattered_coast.webp',
+  mountains:   '/images/lore/ironspine.webp',
+  grasslands:  '/images/lore/dustmere.webp',
+  wasteland:   '/images/lore/ashlands.webp',
+  underground: '/images/lore/underbright.webp',
 }
 
 const CLASS_IMAGES: Record<string, string> = {
-  blazewarden:  '/images/lore/blazewarden.png',
-  lorescribe:   '/images/lore/lorescribe.png',
-  shadowstep:   '/images/lore/shadowstep.png',
-  hearthkeeper: '/images/lore/hearthkeeper.png',
-  stormcaller:  '/images/lore/stormcaller.png',
-  ironvow:      '/images/lore/ironvow.png',
+  blazewarden:  '/images/lore/blazewarden.webp',
+  lorescribe:   '/images/lore/lorescribe.webp',
+  shadowstep:   '/images/lore/shadowstep.webp',
+  hearthkeeper: '/images/lore/hearthkeeper.webp',
+  stormcaller:  '/images/lore/stormcaller.webp',
+  ironvow:      '/images/lore/ironvow.webp',
 }
 
 const LOC_ICONS: Record<string, string> = {
@@ -150,7 +150,7 @@ function WorldSection({ householdPlayers = [] }: { householdPlayers?: any[] }) {
         overflow: 'hidden',
       }}>
         <Image
-          src="/images/ui/chronicle_map.png"
+          src="/images/ui/chronicle_map.webp"
           alt="Map of Embervale"
           fill
           style={{ objectFit: 'contain', opacity: 0.9 }}
@@ -234,7 +234,7 @@ function WorldSection({ householdPlayers = [] }: { householdPlayers?: any[] }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 20 }}>
           <div style={{ background: 'rgba(201,168,76,0.06)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 6, padding: '16px 14px', textAlign: 'center' }}>
             <div style={{ marginBottom: 12 }}>
-              <Image src="/images/ui/icons/icon_emberlight.png" alt="" width={48} height={48} style={{ objectFit: 'contain' }} />
+              <Image src="/images/ui/icons/icon_emberlight.webp" alt="" width={48} height={48} style={{ objectFit: 'contain' }} />
             </div>
             <div style={{ fontFamily: 'var(--font-heading)', fontSize: 15, color: '#c9a84c', marginBottom: 6 }}>
               {WORLD.core_force}
@@ -245,7 +245,7 @@ function WorldSection({ householdPlayers = [] }: { householdPlayers?: any[] }) {
           </div>
           <div style={{ background: 'rgba(80,20,20,0.15)', border: '1px solid rgba(196,58,0,0.2)', borderRadius: 6, padding: '16px 14px', textAlign: 'center' }}>
             <div style={{ marginBottom: 12 }}>
-              <Image src="/images/ui/icons/icon_hollow.png" alt="" width={48} height={48} style={{ objectFit: 'contain' }} />
+              <Image src="/images/ui/icons/icon_hollow.webp" alt="" width={48} height={48} style={{ objectFit: 'contain' }} />
             </div>
             <div style={{ fontFamily: 'var(--font-heading)', fontSize: 15, color: '#ff8c42', marginBottom: 6 }}>
               {WORLD.core_threat}
@@ -413,7 +413,7 @@ function EmberShardSection({ level }: { level: number }) {
           <div style={{ position: 'relative', width: 140, height: 140, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at center, rgba(201,168,76,0.15) 0%, transparent 70%)', borderRadius: '50%' }} />
             <Image 
-              src={current.icon || "/images/ui/icons/icon_embershard.png"} 
+              src={current.icon || "/images/ui/icons/icon_embershard.webp"} 
               alt={current.name} 
               width={120} 
               height={120} 
@@ -505,7 +505,7 @@ function HearthholdSection() {
         overflow: 'hidden',
       }}>
         <Image
-          src="/images/lore/heartwood.png"
+          src="/images/lore/heartwood.webp"
           alt="Hearthhold"
           fill
           style={{ objectFit: 'contain', opacity: 0.9 }}
