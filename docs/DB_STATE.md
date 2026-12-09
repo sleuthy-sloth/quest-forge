@@ -46,6 +46,16 @@ SQL is not recorded at all.
   returns `{'error': 'Not your profile'}` when `p_player_id` differs from
   `auth.uid()`. `purchase_loot_item` does not exist live (dropped by 023).
 
+## Applied 2026-12-09
+
+`029_per_household_ai_quota.sql` — per-household daily AI counter
+(`household_api_usage` table + two SECURITY DEFINER RPCs that verify the
+caller's own household). The global 015 counter stays as the circuit
+breaker; the per-household limit lives in `HOUSEHOLD_AI_DAILY_LIMIT`
+(default 100) in `src/lib/ai/rate-limiter.ts`. Wired into the five
+user-triggered AI routes (edu/generate, quests/flavor, story/generate,
+story/advance-week, story/generate-opening).
+
 ## Applied 2026-12-08
 
 `028_close_profiles_self_update.sql` — three non-destructive statements:

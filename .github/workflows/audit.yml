@@ -1,0 +1,27 @@
+name: Dependency audit
+
+# Wave 4: npm audit as a non-blocking report (06-testing-and-ci.md:
+# "npm audit findings below high (report)"). Make it blocking for `high`
+# once the baseline is clean.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1' # Mondays, once a week
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Report production dependency vulnerabilities
+        run: npm audit --omit=dev
