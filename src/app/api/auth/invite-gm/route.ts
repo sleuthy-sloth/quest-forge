@@ -123,8 +123,11 @@ async function handleInvite(request: Request) {
     })
 
   if (profileError) {
-    // Roll back: delete the auth user
-    await admin.auth.admin.deleteUser(newUserId).catch(() => {})
+    // Roll back: delete the auth user (S9: check the result, don't swallow)
+    const { error: rollbackError } = await admin.auth.admin.deleteUser(newUserId)
+    if (rollbackError) {
+      logError(rollbackError, { context: 'invite-gm rollback deleteUser failed — orphaned auth user', userId: newUserId })
+    }
     logError(new Error(profileError.message), { context: 'invite-gm profile insert failed', code: profileError.code })
     return NextResponse.json({ error: 'Could not create co-GM profile.' }, { status: 500 })
   }

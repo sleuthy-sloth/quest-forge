@@ -19,7 +19,7 @@ const CreateChildSchema = z.object({
     .transform(s => s.toLowerCase()),
   password: z
     .string()
-    .min(6, 'Password must be at least 6 characters')
+    .min(8, 'Password must be at least 8 characters')
     .max(72, 'Password must be 72 characters or fewer'),
   age: z
     .number()
@@ -32,7 +32,7 @@ const ResetPasswordSchema = z.object({
   playerId: z.string().uuid('Invalid player ID'),
   newPassword: z
     .string()
-    .min(6, 'Password must be at least 6 characters')
+    .min(8, 'Password must be at least 8 characters')
     .max(72, 'Password must be 72 characters or fewer'),
 })
 
@@ -136,8 +136,13 @@ export async function POST(request: Request) {
     .single()
 
   if (profileError) {
-    // Roll back: delete the auth user so we don't leave an orphan
-    await admin.auth.admin.deleteUser(newUserId)
+    // Roll back: delete the auth user so we don't leave an orphan.
+    // S9: check the rollback result — a failed delete strands an auth user
+    // whose username can never be re-used, and nobody would know.
+    const { error: rollbackError } = await admin.auth.admin.deleteUser(newUserId)
+    if (rollbackError) {
+      logError(rollbackError, { context: 'create-child rollback deleteUser failed — orphaned auth user', userId: newUserId, code: rollbackError.status })
+    }
     logError(new Error(profileError.message), { context: 'create-child profile insert failed', code: profileError.code })
 
     if (profileError.code === '23505') {

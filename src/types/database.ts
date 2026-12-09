@@ -740,6 +740,14 @@ export type Database = {
         Returns: number
       }
       get_my_household_id: { Args: never; Returns: string }
+      household_ai_usage_count: {
+        Args: { p_date: string; p_household_id: string }
+        Returns: number
+      }
+      increment_household_ai_usage: {
+        Args: { p_date: string; p_household_id: string }
+        Returns: number
+      }
       increment_api_usage: {
         Args: { p_date: string }
         Returns: number

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { generateVictoryNarrative } from '@/lib/ai/story'
+import { householdAiQuota, bumpHouseholdAiUsage } from '@/lib/ai/household-quota'
 import { withApiMiddleware, AI_MAX_BODY_SIZE } from '@/lib/api/middleware'
 import { logError } from '@/lib/errorMonitoring'
 
@@ -86,6 +87,11 @@ export async function POST(request: Request) {
 
   const householdId = profile.household_id
 
+  // S8: story generation burns the household's own AI budget first.
+  if (!(await householdAiQuota(householdId))) {
+    return NextResponse.json({ error: 'Your household has used its daily AI allowance. Try again tomorrow.' }, { status: 429 })
+  }
+
   // ── Fetch the story chapter and verify household ─────────────────────
 
   const { data: chapter, error: chapterError } = await supabase
@@ -139,6 +145,7 @@ export async function POST(request: Request) {
       avatarClass: p.avatar_class,
     })),
   )
+  await bumpHouseholdAiUsage(householdId)
 
   // ── Persist ──────────────────────────────────────────────────────────
 

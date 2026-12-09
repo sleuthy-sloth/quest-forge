@@ -222,7 +222,12 @@ export default function LoginPage() {
         return
       }
 
-      const { email } = await lookupRes.json() as { email: string }
+      const { email } = await lookupRes.json() as { email: string | null }
+      if (!email) {
+        // Uniform response: a null email means the username was not found.
+        setServerError('Invalid username or password.')
+        return
+      }
 
       // 2. Sign in with the resolved internal email
       const { error } = await supabase.auth.signInWithPassword({

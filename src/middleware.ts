@@ -14,7 +14,7 @@ const AUTH_ONLY_ROUTES = ['/login', '/signup']
 // API routes that must enforce household-level isolation.
 // These are state-mutating endpoints — any user (even authenticated)
 // must have a valid household-scoped identity.
-const HOUSEHOLD_API_PREFIXES = ['/api/chores', '/api/story', '/api/loot', '/api/gm', '/api/edu']
+const HOUSEHOLD_API_PREFIXES = ['/api/chores', '/api/story', '/api/loot', '/api/gm', '/api/edu', '/api/quests']
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl

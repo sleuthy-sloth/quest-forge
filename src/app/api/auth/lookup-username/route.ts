@@ -48,10 +48,16 @@ export async function POST(request: Request) {
     .eq('role', 'player')
     .single()
 
+  // S5 (docs/reviews/development-plan/02): the response must not reveal
+  // whether a username exists. Known and unknown usernames both return
+  // 200 with the same shape; the email is null when not found, and the
+  // sign-in the client attempts next fails with the generic message.
+  if (error) {
+    logError(new Error(error.message), { context: 'lookup-username profile query failed', code: error.code })
+  }
+
   if (error || !data) {
-    // Log the actual error for debugging; surface generic message to user
-    if (error) logError(new Error(error.message), { context: 'lookup-username profile query failed', code: error.code })
-    return NextResponse.json({ error: 'Invalid username or password.' }, { status: 404 })
+    return NextResponse.json({ email: null })
   }
 
   // Construct the internal email used when the child account was created

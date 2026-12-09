@@ -132,7 +132,7 @@ function ResetForm({ playerId, onDone }: { playerId: string; onDone: () => void 
       <div style={{ flex: 1, minWidth: 180 }}>
         <input
           type="password"
-          placeholder="New password (min 6 chars)..."
+          placeholder="New password (min 8 chars)..."
           value={pw}
           onChange={e => { setPw(e.target.value); setError(null) }}
           disabled={loading}
@@ -192,6 +192,17 @@ function ResetForm({ playerId, onDone }: { playerId: string; onDone: () => void 
 // ── Create player form ────────────────────────────────────────
 interface CreateForm { displayName: string; username: string; password: string; age: string }
 const FORM_EMPTY: CreateForm = { displayName: '', username: '', password: '', age: '' }
+
+// S6: the GM types a child's password, so surface its strength as it is
+// typed. Length classes + character variety; four bands, colour-coded.
+function passwordStrength(pw: string): { label: string; color: string } {
+  const variety = [/[a-z]/, /[A-Z]/, /[0-9]/, /[^a-zA-Z0-9]/].filter(r => r.test(pw)).length
+  const score = (pw.length >= 8 ? 1 : 0) + (pw.length >= 12 ? 1 : 0) + (variety >= 3 ? 1 : 0) + (variety >= 4 ? 1 : 0)
+  if (score <= 1) return { label: 'Weak — add length and mix letters, numbers, and symbols', color: 'rgba(220,100,100,0.85)' }
+  if (score === 2) return { label: 'Fair — longer is stronger', color: 'rgba(201,168,76,0.85)' }
+  if (score === 3) return { label: 'Good', color: 'rgba(60,180,100,0.85)' }
+  return { label: 'Strong', color: 'rgba(60,180,100,1)' }
+}
 
 // ── Main page ─────────────────────────────────────────────────
 export default function PlayersPage() {
@@ -359,7 +370,7 @@ export default function PlayersPage() {
     const errs: Partial<CreateForm> = {}
     if (form.displayName.trim().length < 2) errs.displayName = 'At least 2 characters'
     if (!/^[a-z0-9_]{2,30}$/i.test(form.username.trim())) errs.username = '2–30 letters, numbers, or underscores'
-    if (form.password.length < 6) errs.password = 'At least 6 characters'
+    if (form.password.length < 8) errs.password = 'At least 8 characters'
     const age = parseInt(form.age, 10)
     if (isNaN(age) || age < 4 || age > 17) errs.age = 'Must be between 4 and 17'
     setFormErrors(errs)
@@ -686,7 +697,7 @@ export default function PlayersPage() {
                 {([
                   { label: 'Display Name', key: 'displayName' as const, type: 'text', placeholder: 'e.g. Aria the Bold', auto: 'off' },
                   { label: 'Username', key: 'username' as const, type: 'text', placeholder: 'lowercase, no spaces', auto: 'off' },
-                  { label: 'Password', key: 'password' as const, type: 'password', placeholder: 'Min 6 characters', auto: 'new-password' },
+                  { label: 'Password', key: 'password' as const, type: 'password', placeholder: 'Min 8 characters', auto: 'new-password' },
                   { label: 'Age', key: 'age' as const, type: 'number', placeholder: '4 – 17', auto: 'off' },
                 ] as const).map(f => (
                   <div key={f.key}>
@@ -716,6 +727,11 @@ export default function PlayersPage() {
                     {formErrors[f.key] && (
                       <p style={{ fontFamily: "'Raleway', sans-serif", fontSize: '0.72rem', color: 'rgba(220,100,100,0.8)', marginTop: 3 }}>
                         {formErrors[f.key]}
+                      </p>
+                    )}
+                    {f.key === 'password' && form.password.length > 0 && !formErrors[f.key] && (
+                      <p style={{ fontFamily: "'Raleway', sans-serif", fontSize: '0.72rem', marginTop: 3, color: passwordStrength(form.password).color }}>
+                        {passwordStrength(form.password).label}
                       </p>
                     )}
                   </div>

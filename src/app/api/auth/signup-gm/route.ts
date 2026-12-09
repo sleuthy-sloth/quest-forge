@@ -106,7 +106,10 @@ async function handleSignup(request: Request) {
     .select('id')
 
   if (householdError || !households || households.length === 0) {
-    await admin.auth.admin.deleteUser(userId).catch(() => {})
+    const { error: rollbackError } = await admin.auth.admin.deleteUser(userId)
+    if (rollbackError) {
+      logError(rollbackError, { context: 'signup-gm rollback deleteUser failed — orphaned auth user', userId })
+    }
     logError(householdError ? new Error(householdError.message) : new Error('Household insert returned no rows.'), { context: 'signup-gm household insert failed', code: householdError?.code })
     return NextResponse.json({ error: 'Could not create household.' }, { status: 500 })
   }
@@ -127,7 +130,10 @@ async function handleSignup(request: Request) {
     })
 
   if (profileError) {
-    await admin.auth.admin.deleteUser(userId).catch(() => {})
+    const { error: rollbackError } = await admin.auth.admin.deleteUser(userId)
+    if (rollbackError) {
+      logError(rollbackError, { context: 'signup-gm rollback deleteUser failed — orphaned auth user', userId })
+    }
     logError(new Error(profileError.message), { context: 'signup-gm profile insert failed', code: profileError.code })
     return NextResponse.json({ error: 'Could not create profile.' }, { status: 500 })
   }
