@@ -78,12 +78,12 @@ CREATE POLICY "profiles_update"
 - **Assessment**: for an account that a child types on a shared tablet, six characters is weak, and the password is set by the parent. A parent should not be the only party who knows a child's login if the child wants privacy from a sibling; this is a product decision, not a bug.
 - **Fix**: raise to eight, and show the strength to the GM. Also provide a reset path that is not "the parent sets a new one silently" — the PATCH route already does that, which is fine for this family model.
 
-### S7. The AI endpoints are reachable without a household check at the route level
+### S7. The AI endpoints are reachable without a household check at the route level (downgraded after verification: the flavor route checks its own session)
 
-- **Where**: `src/middleware.ts`, `HOUSEHOLD_API_PREFIXES = ['/api/chores', '/api/story', '/api/loot', '/api/gm', '/api/edu']`. `/api/quests/flavor` and the AI generators under `/api/story/generate` are covered by the prefix; `/api/quests/` is **not** in the list.
-- **Assessment**: `/api/quests/flavor` is an AI call. An unauthenticated caller can reach it (the middleware only gates protected prefixes and household APIs). If that route also does not check the session itself, it is an open proxy to the Gemini/OpenRouter quota, which the app pays for.
-- **Verify**: read `src/app/api/quests/flavor/route.ts` (1.8 KB) for a `getUser()` call. If it is absent, call it without a session.
-- **Fix**: add `/api/quests` to the household prefixes, and make the route check the session itself, because middleware is not a substitute for a check in the handler.
+- **Where**: `src/middleware.ts`, `HOUSEHOLD_API_PREFIXES = ['/api/chores', '/api/story', '/api/loot', '/api/gm', '/api/edu']`. `/api/quests/` is **not** in the list.
+- **Verified**: `src/app/api/quests/flavor/route.ts:28` calls `supabase.auth.getUser()` and returns 401 when there is no user, so the route is **not** an unauthenticated open proxy to the AI quota. The original concern is refuted; the severity drops from Medium to Low.
+- **Residual gap**: middleware and handler checks disagree. The prefix list is the defense-in-depth layer, and right now a new AI route under `/api/quests/` would not inherit the household gate a developer expects from the middleware. Middleware is not a substitute for a check in the handler, and a handler check is not a substitute for the list either — they should agree.
+- **Fix**: add `/api/quests` to `HOUSEHOLD_API_PREFIXES` so the two layers agree, and keep the in-handler `getUser()` in the flavor route.
 
 ### S8. The rate limiter for AI calls is global, not per household
 

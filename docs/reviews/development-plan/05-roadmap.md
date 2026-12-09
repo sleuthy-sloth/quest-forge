@@ -37,7 +37,7 @@ Nothing else is reliable until this is done.
 
 - S5 — child username enumeration via `lookup-username`; uniform response and rate limit.
 - S6 — raise the child password minimum to eight and show strength to the GM.
-- S7 — add `/api/quests` to the household prefixes and check the session in `flavor/route.ts`.
+- S7 — add `/api/quests` to the household prefixes (defense-in-depth only; the flavor route already checks `getUser()` itself and is not an open proxy).
 - S8 — key AI usage on household as well as date.
 - S9 — check the result of the child-account rollback and surface an orphan auth user.
 
