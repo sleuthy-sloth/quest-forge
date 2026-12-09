@@ -438,7 +438,7 @@ CREATE POLICY "story_chapters_delete"
 -- ── story_progress ──────────────────────────────────────────
 CREATE POLICY "story_progress_select"
   ON story_progress FOR SELECT
-  USING (household_id = public.get_my_household_id());
+  USING (true);  -- MUTATION TEST: filter removed on purpose
 
 CREATE POLICY "story_progress_insert"
   ON story_progress FOR INSERT
