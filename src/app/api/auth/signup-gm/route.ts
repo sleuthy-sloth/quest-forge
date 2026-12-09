@@ -43,6 +43,16 @@ export async function POST(request: Request) {
 }
 
 async function handleSignup(request: Request) {
+  // D-1 (docs/reviews/development-plan/08): who may use the hosted app?
+  // Default is invite-only until the isolation test and the child-privacy
+  // work are done. Set SIGNUP_OPEN=true to reopen public sign-up.
+  if (process.env.SIGNUP_OPEN !== 'true') {
+    return NextResponse.json(
+      { error: 'Sign-up is invite-only. Ask a household to add you as a co-GM.' },
+      { status: 403 },
+    )
+  }
+
   let body: unknown
   try { body = await request.json() } catch {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
