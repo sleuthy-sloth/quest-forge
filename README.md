@@ -2,7 +2,7 @@
 
 > Turn your real life into an RPG. Chores become quests. Goals become storylines. You become the hero.
 
-Quest Forge wraps daily tasks and learning goals in a high fantasy RPG framework. Do the dishes? That's a side quest — +50 XP. Finish that online course? That's a main story chapter. Hit the gym three times this week? You just cleared a dungeon.
+Quest Forge wraps daily tasks and learning goals in a high fantasy RPG framework. Do the dishes? That's a side quest — +50 XP. Weekly bosses fall as your family clears their quests. The Academy drills math, reading, science, history, vocabulary, logic, and life skills.
 
 Built because motivation is easier to find when there's a level-up screen involved.
 
@@ -15,8 +15,8 @@ Live: https://quest-forge-sable.vercel.app/
 - **Create a quest** — "Clean the garage" becomes a side quest with XP reward, difficulty rating, and deadline
 - **Complete it** — Mark it done, earn XP and loot
 - **Level up** — Hit XP thresholds to advance your character
-- **Progress the story** — Major real-world goals (finish a course, land a job, hit a fitness milestone) advance the main storyline
-- **Unlock rewards** — In-game items, character upgrades, new areas
+- **Progress the story** — A weekly boss bar fed by the family's completed quests; clear the boss to unlock the next chapter of the saga
+- **Unlock rewards** — Real-world rewards, cosmetics, and power-ups from the loot store, paid in XP and gold
 
 The RPG wrapper is cosmetic but intentional — it reframes productivity as progression, which is a surprisingly effective motivation hack.
 
