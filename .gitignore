@@ -43,6 +43,14 @@ supabase/.temp/
 # Claude Code local settings
 .claude/settings.local.json
 
+# Agent working state (removed from the repo 2026-12-09, see docs/reviews/
+# development-plan/04-repository-hygiene.md; history is intentionally left
+# untouched — D-5)
+.swarm/
+*.db
+*.db-shm
+*.db-wal
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
