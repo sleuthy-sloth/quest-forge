@@ -56,3 +56,6 @@ supabase/.temp/
 next-env.d.ts
 .env.local
 .superpowers/
+
+# Supabase CLI local state
+supabase/.branches/
