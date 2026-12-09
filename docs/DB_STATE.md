@@ -12,8 +12,8 @@ day; the "verified live" findings were the pre-fix state.
 |---|---|---|---|
 | 001–023 | yes | yes | yes |
 | 019b_add_new_subjects | yes | **no** | effectively yes — the live `subject_type` enum already contains `general_knowledge` and `life_skills` |
-| 024_narrative_milestones | yes | no | unknown — not checked for content |
-| 025_fix_story_chapters_content_seq | yes | no | unknown — not checked for content |
+| 024_narrative_milestones | yes | no | **effectively yes** — `lore_milestones` exists live (app code uses it in `NarrativeEditor.tsx`), applied outside the CLI |
+| 025_fix_story_chapters_content_seq | yes | no | **no** until 2026-12-08 — `sequence_order` had no DEFAULT live while `StoryDashboard` depends on it; 025 has now been applied (default verified 0) |
 | 026_enforce_chore_completion_rewards | yes | no | **yes** — `trg_enforce_chore_completion_rewards` + `enforce_chore_completion_rewards()` are live, applied outside the CLI |
 | 027_enforce_edu_completion_rewards | yes | no | **yes** — `trg_enforce_edu_completion_rewards` + `enforce_edu_completion_rewards()` are live, applied outside the CLI |
 

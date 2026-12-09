@@ -1,0 +1,49 @@
+name: Isolation tests
+
+# T1-T4 from docs/reviews/development-plan/06-testing-and-ci.md.
+# Starts a local Supabase, applies every migration to an empty database, and
+# asserts that two households cannot see each other, that players cannot
+# change their own rewards or role, and that the reward triggers derive
+# values server-side.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/isolation.yml'
+
+jobs:
+  isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start local Supabase
+        run: supabase start
+
+      - name: Apply migrations to an empty database
+        run: supabase db reset
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run isolation tests
+        run: |
+          STATUS=$(supabase status -o json)
+          SUPABASE_URL=$(echo "$STATUS" | jq -r .API_URL) \
+          SUPABASE_ANON_KEY=$(echo "$STATUS" | jq -r .ANON_KEY) \
+          SUPABASE_SERVICE_ROLE_KEY=$(echo "$STATUS" | jq -r .SERVICE_ROLE_KEY) \
+          node supabase/tests/isolation.test.mjs
