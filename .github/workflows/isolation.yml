@@ -24,7 +24,9 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Pinned: "latest" requires a release-lookup API call that can hit
+          # the runner's rate limit, and pinning makes runs reproducible.
+          version: 3.5.0
 
       - name: Start local Supabase
         run: supabase start
