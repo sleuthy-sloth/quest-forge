@@ -29,7 +29,13 @@ jobs:
           version: 3.5.0
 
       - name: Start local Supabase
-        run: supabase start
+        run: |
+          # This job and the E2E job can land on the same warm runner VM;
+          # both default to ports 54321-54323 and the second start fails
+          # with "address already in use". Shift this job's ports.
+          sed -i 's/port = 54321/port = 55421/; s/port = 54322/port = 55422/; s/port = 54323/port = 55423/' supabase/config.toml
+          supabase stop >/dev/null 2>&1 || true
+          supabase start
 
       - name: Apply migrations to an empty database
         run: supabase db reset
