@@ -197,7 +197,9 @@ export function useChoreManager(
       setSubmitting(true)
       setSubmitError(null)
 
-      const payload: Record<string, any> = {}
+      // Typed as the generated Update shape: supabase-js 2.120 rejects
+      // loose key/value records with excess-property checks.
+      const payload: Database['public']['Tables']['chores']['Update'] = {}
       if (data.title !== undefined) payload.title = data.title.trim()
       if (data.description !== undefined) payload.description = (data.description ?? '').trim() || undefined
       if (data.xpReward !== undefined) payload.xp_reward = data.xpReward
