@@ -226,33 +226,33 @@
       "defeat_narrative": "The Emberbearers channel Emberlight directly into the Veins, and the surge of pure energy is more than the Veinworm can stomach. It releases its grip and flees into the dark. The Ember Veins pulse strong again."
     },
     {
-      "week": 13, "arc": 4, "name": "Duskrunner, the Phantom Stag", "hp": 500,
+      "week": 13, "arc": 4, "name": "Duskrunner, the Phantom Stag", "victory_image": "/images/bosses/duskrunner.webp", "hp": 500,
       "description": "A Cinderstag drained of its fire, now a skeletal shadow that leads other stags into the Ashlands. Its antlers are bare gray bone.",
       "weakness_flavor": "Consistent chores and learning rekindle its lost flame.",
       "defeat_narrative": "Emberlight flows into Duskrunner's hollow frame. Fire returns to its antlers. It bows once to the Emberbearers, then gallops home to its herd."
     },
     {
-      "week": 14, "arc": 4, "name": "The Dust Devil Choir", "hp": 550,
+      "week": 14, "arc": 4, "name": "The Dust Devil Choir", "victory_image": "/images/bosses/thedustdevilchoir.webp", "hp": 550,
       "description": "Twelve spinning columns of gray dust that sing a droning, numbing song. The grass beneath them dies, and the air smells of nothing.",
       "weakness_flavor": "Active learning and effort disrupt their formation.",
       "defeat_narrative": "The Emberbearers' combined energy sends a shockwave across the plains. The Dust Devils shatter into harmless particles, and the wind carries them away."
     },
     {
-      "week": 15, "arc": 4, "name": "Kael the Branded, Outcast Nomad", "hp": 500,
+      "week": 15, "arc": 4, "name": "Kael the Branded, Outcast Nomad", "victory_image": "/images/bosses/kaelthebranded.webp", "hp": 500,
       "description": "A nomad who carries the Hollow's mark on his skin — gray lines that spread a little each day. He fights because he believes he's already lost.",
       "weakness_flavor": "Cooperation shows him that no one is beyond help.",
       "defeat_narrative": "The Emberbearers don't destroy Kael — they reach him. Their combined Emberlight pushes the gray marks back to his palms, where they crystallize into harmless stones. He falls to his knees, free."
     },
     {
-      "week": 16, "arc": 4, "name": "The Grazefire", "hp": 750,
+      "week": 16, "arc": 4, "name": "The Grazefire", "victory_image": "/images/bosses/thegrazefire.webp", "hp": 750,
       "description": "A wildfire made of anti-Emberlight. It consumes without heat, leaving everything gray and still. The plains burn cold in its wake.",
       "weakness_flavor": "The arc's greatest test. Sustained effort from all Emberbearers all week.",
       "defeat_narrative": "The Emberbearers stand at the fire's edge and pour everything they have into their Embershards. True fire meets false fire. The Grazefire screams — and goes out."
     },
-    { "week": 17, "arc": 5, "name": "Sporecrown, the Fungal Tyrant", "hp": 550, "description": "A massive mushroom entity that releases spores inducing apathy and sleep. The Underbright's tunnels are choked with its growth.", "weakness_flavor": "Active, varied effort clears the spore clouds.", "defeat_narrative": "The Emberbearers' Emberlight scorches the spore clouds and reaches Sporecrown's root system. It withers, and the Underbright breathes again." },
-    { "week": 18, "arc": 5, "name": "The Crystal Mimic", "hp": 500, "description": "A creature that disguises itself as beautiful crystallized Emberlight, luring explorers into its jaws. Nothing underground is what it seems.", "weakness_flavor": "Education and critical thinking see through the disguise.", "defeat_narrative": "The Emberbearers learn to see true light from false. The Mimic, exposed, shatters like glass." },
-    { "week": 19, "arc": 5, "name": "Gloomweaver Prime", "hp": 600, "description": "The largest of the Gloom Weavers — a spider the size of a house that spins webs of pure lethargy across entire cavern systems.", "weakness_flavor": "Daily consistency cuts through the webs.", "defeat_narrative": "Strand by strand, the Emberbearers' sustained effort severs the great web. Gloomweaver Prime, exposed without its trap, flees into the dark." },
-    { "week": 20, "arc": 5, "name": "The Depth Warden", "hp": 750, "description": "A sentient darkness that speaks in complete sentences. It guards the deepest passage and asks questions the Emberbearers must answer with their actions, not words.", "weakness_flavor": "Only a full week of combined effort satisfies its challenge.", "defeat_narrative": "The Depth Warden considers the Emberbearers' deeds, nods once, and parts like a curtain, revealing a passage carved in living light." },
+    { "week": 17, "arc": 5, "name": "Sporecrown, the Fungal Tyrant", "victory_image": "/images/bosses/sporecrown.webp", "hp": 550, "description": "A massive mushroom entity that releases spores inducing apathy and sleep. The Underbright's tunnels are choked with its growth.", "weakness_flavor": "Active, varied effort clears the spore clouds.", "defeat_narrative": "The Emberbearers' Emberlight scorches the spore clouds and reaches Sporecrown's root system. It withers, and the Underbright breathes again." },
+    { "week": 18, "arc": 5, "name": "The Crystal Mimic", "victory_image": "/images/bosses/thecrystalmimic.webp", "hp": 500, "description": "A creature that disguises itself as beautiful crystallized Emberlight, luring explorers into its jaws. Nothing underground is what it seems.", "weakness_flavor": "Education and critical thinking see through the disguise.", "defeat_narrative": "The Emberbearers learn to see true light from false. The Mimic, exposed, shatters like glass." },
+    { "week": 19, "arc": 5, "name": "Gloomweaver Prime", "victory_image": "/images/bosses/gloomweaverprime.webp", "hp": 600, "description": "The largest of the Gloom Weavers — a spider the size of a house that spins webs of pure lethargy across entire cavern systems.", "weakness_flavor": "Daily consistency cuts through the webs.", "defeat_narrative": "Strand by strand, the Emberbearers' sustained effort severs the great web. Gloomweaver Prime, exposed without its trap, flees into the dark." },
+    { "week": 20, "arc": 5, "name": "The Depth Warden", "victory_image": "/images/bosses/thedepthwarden.webp", "hp": 750, "description": "A sentient darkness that speaks in complete sentences. It guards the deepest passage and asks questions the Emberbearers must answer with their actions, not words.", "weakness_flavor": "Only a full week of combined effort satisfies its challenge.", "defeat_narrative": "The Depth Warden considers the Emberbearers' deeds, nods once, and parts like a curtain, revealing a passage carved in living light." },
     { "week": 21, "arc": 6, "name": "The Breach Horde", "hp": 600, "description": "A flood of Ashlings pouring through a crack in the Boss Gate. Hundreds of small creatures overwhelming by numbers.", "weakness_flavor": "Every completed task pushes them back.", "defeat_narrative": "The Emberbearers hold the line. One by one, the Ashlings crumble. The crack seals." },
     { "week": 22, "arc": 6, "name": "Nightshade, the Infiltrator", "hp": 550, "description": "A Hollow creature that has taken the shape of a trusted villager. It sows distrust and turns neighbors against each other.", "weakness_flavor": "Cooperation between all Emberbearers exposes the deception.", "defeat_narrative": "The Emberbearers' combined Emberlight reveals Nightshade's true form. The village rallies, and the creature is driven out." },
     { "week": 23, "arc": 6, "name": "The Siege Engine", "hp": 650, "description": "A massive Hollow construct — a tower of ash and bone that rolls toward Hearthhold's walls, disgorging smaller creatures.", "weakness_flavor": "Sustained effort dismantles it piece by piece.", "defeat_narrative": "The Emberbearers coordinate with the villagers. The Siege Engine collapses under the weight of their combined resistance." },
