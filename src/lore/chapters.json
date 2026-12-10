@@ -840,6 +840,86 @@
       "tone": "Epic conclusion to the shadow arc. Together, more than the sum of their parts.",
       "type": "arc_finale",
       "week": 40
+    },
+    {
+      "chapter": 53,
+      "image": "/images/chapters/general-apathy.webp",
+      "must_include": [
+        "the Four Generals of the Hollow waiting ahead",
+        "General Apathy as a vast, fog-like entity that drains motivation",
+        "in its presence, nothing seeming worth doing",
+        "the Emberbearers feeling their own motivation draining",
+        "the first deed as the hardest one"
+      ],
+      "scaffold": "The path to the endgame is guarded \u2014 not by a wall, but by four generals of the Hollow, and the first of them is already here. General Apathy is a vast, fog-like entity that drains motivation, and in its presence, nothing seems worth doing. The chores feel pointless. The lessons feel empty. Even the light feels like too much effort. The Emberbearers feel their own motivation draining with every step. But they know the secret of Apathy now: the first deed is the hardest one, and once it is done, the second is easier. They take the first step anyway.",
+      "title": "General Apathy",
+      "tone": "Heavy and gray. The hardest enemy is the one that makes you not want to try.",
+      "type": "boss_introduction",
+      "week": 41
+    },
+    {
+      "chapter": 54,
+      "image": "/images/chapters/the-fog-shatters.webp",
+      "must_include": [
+        "the battle as doing the work despite the fog",
+        "every task completed sending a crack through Apathy's fog",
+        "the fog shattering like gray glass",
+        "motivation returning with each completed deed"
+      ],
+      "scaffold": "The battle against General Apathy is fought one deed at a time, in the fog, without feeling like it matters. The Emberbearers do the work anyway \u2014 a chore finished, a lesson learned, a promise kept \u2014 and every task completed sends a crack through Apathy's fog. The cracks spread, thin and bright, until the whole fog shatters like gray glass. Motivation floods back in with the light: the chores mattered all along, the lessons mattered, the trying mattered. Apathy is gone, and the Emberbearers walk on lighter than they have in weeks.",
+      "title": "The Fog Shatters",
+      "tone": "Triumphant and clear. The fog breaks the moment you do the work anyway.",
+      "type": "boss_battle",
+      "week": 41
+    },
+    {
+      "chapter": 55,
+      "image": "/images/chapters/general-ignorance.webp",
+      "must_include": [
+        "General Ignorance as a creature made of closed books and sealed scrolls",
+        "Ignorance thriving where curiosity dies",
+        "the sealed books and scrolls resisting being opened",
+        "every lesson opening a book and pouring light from its pages"
+      ],
+      "scaffold": "Past the shattered fog waits the second general: General Ignorance, a creature made of closed books and sealed scrolls. It thrives where curiosity dies, and it has sealed every book in its reach \u2014 the answers locked away, the questions unasked. The sealed books resist being opened; Ignorance whispers that there is nothing worth knowing. But the Emberbearers are curious, and curiosity is Ignorance's opposite. With every lesson, a sealed book opens. With every question answered, light pours from the pages. Ignorance screams as the light pours out of every book at once \u2014 and the second general falls.",
+      "title": "General Ignorance",
+      "tone": "Curious and bright. Every question asked is a book opened.",
+      "type": "boss_introduction",
+      "week": 42
+    },
+    {
+      "chapter": 56,
+      "image": "/images/chapters/general-discord.webp",
+      "must_include": [
+        "General Discord as a creature amplifying every disagreement",
+        "minor friction turning into bitter conflict",
+        "the Emberbearers refusing to turn on each other",
+        "Discord starved and withering as they hold together"
+      ],
+      "scaffold": "The third general does not fight with fog or seals \u2014 it fights with the Emberbearers themselves. General Discord is a creature that amplifies every disagreement, turning minor friction into bitter conflict. A small annoyance becomes a shouting match; a difference of opinion becomes a feud. Discord feeds on every raised voice. But the Emberbearers have learned this lesson already \u2014 in the hall of mirrors, on the bridge, in every week they held together. They refuse to turn on each other. They listen, they forgive, they stand together. And Discord, starved of the conflict it needs, withers and fades.",
+      "title": "General Discord",
+      "tone": "Tense, then steady. Discord starves when heroes refuse to turn on each other.",
+      "type": "boss_introduction",
+      "week": 43
+    },
+    {
+      "chapter": 57,
+      "image": "/images/chapters/general-decay.webp",
+      "must_include": [
+        "General Decay as the most dangerous of the four",
+        "Decay not attacking, simply waiting, everything slowly falling apart",
+        "the Emberbearers' relentless effort as the opposite of decay",
+        "Decay dissolving into rich soil in their light",
+        "something green beginning to grow",
+        "The Chronicler's arc-ending note",
+        "transition hint to Arc 12: the passage to the World Root opening",
+        "each player gets a heroic named moment"
+      ],
+      "scaffold": "The fourth general is the most dangerous of all \u2014 and it does not attack. General Decay simply waits, and everything around it slowly falls apart: the walls crumble, the light dims, the work undoes itself. It is patient, and patience is its weapon. But the Emberbearers' relentless effort is the opposite of decay. Every deed is a repair, every lesson a renewal, every kept promise a thing held together against the falling apart. In their light, Decay dissolves \u2014 not into ash, but into rich soil. And in that soil, something green begins to grow. The Chronicler appears, writing in golden light: 'The four generals are fallen. Apathy, Ignorance, Discord, Decay \u2014 all answered. Ahead lies the passage to the World Root, where Embervale began. Go and see what you have been fighting for.'",
+      "title": "General Decay",
+      "tone": "Epic conclusion to the generals arc. Decay waits \u2014 but relentless effort is its opposite.",
+      "type": "arc_finale",
+      "week": 44
     }
   ]
 }
