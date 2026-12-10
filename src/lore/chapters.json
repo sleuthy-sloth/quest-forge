@@ -1001,6 +1001,92 @@
       "tone": "Epic conclusion to the Root arc. The deepest truth is a choice \u2014 and the King is waiting.",
       "type": "arc_finale",
       "week": 48
+    },
+    {
+      "chapter": 63,
+      "image": "/images/chapters/the-hollow-kings-gate.webp",
+      "must_include": [
+        "the final passage from the World Root to the Hollow King's domain",
+        "the Hollow King's Gate as the entrance to his domain",
+        "the Gate pushing back against everything the Emberbearers have built",
+        "the weight of the whole year behind the heroes",
+        "the Emberbearers standing together before the last door"
+      ],
+      "scaffold": "The World Root is behind them, the truth is known, and the road ends at one last door: the Hollow King's Gate, the entrance to the Hollow King's domain. It pushes back against everything the Emberbearers have built \u2014 every deed, every lesson, every choice to keep going, all of it pressed against by the Gate's cold weight. The Emberbearers stand together before it, carrying the whole year behind them: the siege, the Forge, the Court, the memories, the shadows, the generals, the Root. One door left. One king left. And they are ready.",
+      "title": "The Hollow King's Gate",
+      "tone": "Heavy and final. One door left, one king left \u2014 and the whole year behind them.",
+      "type": "boss_introduction",
+      "week": 49
+    },
+    {
+      "chapter": 64,
+      "image": "/images/chapters/the-final-passage.webp",
+      "must_include": [
+        "the battle as breaking the Gate, deed by deed",
+        "the Gate resisting with everything the Hollow has left",
+        "the Gate breaking",
+        "the final passage lying ahead",
+        "the Emberbearers stepping through together"
+      ],
+      "scaffold": "The Gate does not open \u2014 it must be broken, deed by deed, and it resists with everything the Hollow has left: every doubt, every abandoned task, every time anyone ever gave up, all of it pressed into the Gate's cold stone. The Emberbearers answer with everything they have built: the deeds, the lessons, the promises, the light. Crack by crack, the Gate gives way \u2014 and then, all at once, it breaks. The final passage lies ahead. The Emberbearers step through it together, and do not look back.",
+      "title": "The Final Passage",
+      "tone": "Triumphant and unstoppable. The last door breaks \u2014 and the heroes walk through it together.",
+      "type": "boss_battle",
+      "week": 49
+    },
+    {
+      "chapter": 65,
+      "image": "/images/chapters/the-hollow-kings-court.webp",
+      "must_include": [
+        "the Hollow King's Court as his inner circle",
+        "all the entropy of a year given form in one terrible chamber",
+        "the Court's cold grandeur and the weight of a year's entropy",
+        "the Court crumbling as the Emberbearers hold their light",
+        "only the King remaining"
+      ],
+      "scaffold": "Beyond the broken Gate lies the Hollow King's Court: his inner circle, all the entropy of a year given form in one terrible chamber. The cold grandeur of it, the weight of a year's worth of giving up, presses down on the Emberbearers from every side. The Court does not attack \u2014 it waits, certain that the heroes will tire, will doubt, will stop. But the Emberbearers hold their light, deed by deed, and the Court cannot hold against it. The chamber crumbles. The inner circle falls. Only the King remains.",
+      "title": "The Hollow King's Court",
+      "tone": "Cold and terrible. A year's entropy in one chamber \u2014 and it crumbles before the light.",
+      "type": "boss_introduction",
+      "week": 50
+    },
+    {
+      "chapter": 66,
+      "image": "/images/chapters/the-hollow-king.webp",
+      "must_include": [
+        "the Hollow King as vast and empty and cold",
+        "the King as every abandoned task, every lesson ignored, every time someone gave up",
+        "the King not hating the Emberbearers, simply not believing they matter",
+        "the first phase falling",
+        "the King reforming, smaller now, and more desperate"
+      ],
+      "scaffold": "At last, the Hollow King himself. He is vast and empty and cold. He is every abandoned task, every lesson ignored, every time someone gave up \u2014 and he does not hate the Emberbearers. He simply does not believe they matter. The first phase of the fight is the hardest the Emberbearers have ever faced, because the King is not wrong about how hard it is to keep going. But the Emberbearers keep going anyway, deed by deed, and the first phase falls. The King reforms \u2014 smaller now, and more desperate.",
+      "title": "The Hollow King",
+      "tone": "Vast and cold. The enemy is not hatred \u2014 it is the belief that none of it matters.",
+      "type": "boss_introduction",
+      "week": 51
+    },
+    {
+      "chapter": 67,
+      "image": "/images/chapters/the-hollow-king-final-form.webp",
+      "must_include": [
+        "the Hollow King stripped of grandeur, just a voice in the dark",
+        "the voice saying 'It would be so much easier to stop'",
+        "the heroes answering with one final week of everything they have",
+        "the Hollow King falling silent \u2014 not destroyed, silenced",
+        "the Emberbearers choosing, again and again, to keep going",
+        "the Hearthstone blazing to life",
+        "Embervale saved",
+        "the Hollow always waiting for the day someone stops trying",
+        "the Emberbearers knowing this now, and being ready",
+        "The Chronicler's final note closing the year",
+        "each player gets a heroic named moment"
+      ],
+      "scaffold": "Stripped of grandeur, the Hollow King is just a voice in the dark: 'It would be so much easier to stop.' The heroes must answer with one final week of everything they have \u2014 every deed, every lesson, every choice to keep going, all of it poured into a single answer. And the answer is: they keep going. The Hollow King falls silent. Not destroyed \u2014 silenced. Because the Emberbearers chose, again and again, to keep going. The Hearthstone blazes to life. Embervale is saved. But the Hollow will always be there, waiting for the day someone stops trying. The Emberbearers know this now. And they are ready. The Chronicler appears one last time, writing in golden light: 'The year is done. The light is tended. And as long as someone chooses to keep going, Embervale endures.'",
+      "title": "The Hollow King (Final Form)",
+      "tone": "The end of the year. The King is not destroyed \u2014 he is silenced by heroes who refuse to stop.",
+      "type": "arc_finale",
+      "week": 52
     }
   ]
 }
