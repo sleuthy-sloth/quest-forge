@@ -222,3 +222,20 @@ describe('POST /api/edu/submit — server-side checking', () => {
     expect(json.error).toBe('Failed to save answer.')
   })
 })
+
+
+// ── One XP per question (migration 029) ────────────────────────────────────
+
+describe('POST /api/edu/submit — repeat answers', () => {
+  it('accepts a repeat correct answer but awards no XP again', async () => {
+    mockInsert.mockResolvedValue({ error: { message: 'duplicate key value', code: '23505' } })
+
+    const req = createRequest({ challengeId: CHALLENGE_ID, selectedAnswer: '21' })
+    const res = await POST(req)
+    const json = await res.json()
+
+    expect(res.status).toBe(200)
+    expect(json.correct).toBe(true)
+    expect(json.xpAwarded).toBe(0)
+  })
+})
