@@ -599,7 +599,7 @@
       "week": 46,
       "arc": 12,
       "name": "The Ember's Question",
-      "victory_image": "/images/bosses/embersquestion.webp",
+      "victory_image": "/images/bosses/theembersquestion.webp",
       "hp": 700,
       "description": "The Emberlight itself poses a question: 'Why do you persist?' The heroes must answer through action.",
       "weakness_flavor": "A philosophical boss \u2014 every task is an answer.",
