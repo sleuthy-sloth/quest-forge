@@ -443,6 +443,86 @@
         "each player gets a heroic named moment"
       ],
       "tone": "Quiet and immense. The deepest dark in the world, answered not with words but with deeds."
+    },
+    {
+      "chapter": 28,
+      "image": "/images/chapters/the-breach-horde.webp",
+      "must_include": [
+        "the return from the Underbright to Hearthhold under attack",
+        "the crack in the Boss Gate",
+        "the Breach Horde as hundreds of small Ashlings overwhelming by numbers",
+        "every completed deed pushing the tide back",
+        "The Chronicler's warning to hold the line"
+      ],
+      "scaffold": "The Emberbearers climb back up from the Underbright to the Heartwood \u2014 and Hearthhold is already under attack. A crack has split the Boss Gate, and through it pours the Breach Horde: hundreds of small Ashlings, flooding in by sheer numbers, overwhelming everything they touch. There is no single monster to face, only a tide. Every completed deed pushes the tide back a step, and the Embershards burn brighter with each one, but the crack keeps feeding the flood. The Chronicler appears, writing in golden light: 'Hold the line. The Gate can be sealed \u2014 but only while you stand in it.'",
+      "title": "The Breach Horde",
+      "tone": "Urgent and outnumbered. Not one monster \u2014 a tide, and the only answer is standing in it.",
+      "type": "boss_introduction",
+      "week": 21
+    },
+    {
+      "chapter": 29,
+      "image": "/images/chapters/hold-the-line.webp",
+      "must_include": [
+        "the battle for the Boss Gate as holding the line",
+        "deeds as stones set back into the wall",
+        "the villagers supporting the Emberbearers from behind",
+        "the Ashlings crumbling one by one",
+        "the crack sealing shut"
+      ],
+      "scaffold": "The fight for the Gate is slow and grinding: every deed is a stone set back into the wall, every finished chore a spark that burns an Ashling to ash. The Emberbearers hold the line shoulder to shoulder while the villagers pass them water, bandages, and courage from behind. One by one the Ashlings crumble, and as the last of them falls, the crack in the Boss Gate seals itself shut with a sound like a held breath let out. Hearthhold stands \u2014 but the wall is cracked, and something out there knows it.",
+      "title": "Hold the Line",
+      "tone": "Slow, stubborn victory. A wall held because nobody stepped back.",
+      "type": "boss_battle",
+      "week": 21
+    },
+    {
+      "chapter": 30,
+      "image": "/images/chapters/nightshade.webp",
+      "must_include": [
+        "Nightshade as a Hollow creature wearing a trusted villager's shape",
+        "distrust spreading between neighbors after the Gate battle",
+        "the creature being exposed only by the Emberbearers' combined Emberlight",
+        "the village rallying to drive it out"
+      ],
+      "scaffold": "With the Gate sealed, Hearthhold should be safe \u2014 but the village is turning on itself. A trusted villager has been saying the wrong things at the wrong times, and neighbors who stood together at the Gate are suddenly quarrelling over nothing. The Emberbearers begin to see it: Nightshade, a Hollow creature wearing a trusted face, sowing distrust one whispered doubt at a time. It cannot be fought with swords \u2014 it is only exposed when the Emberbearers stand together and let their combined Emberlight show what is real. The village must rally, or the Hollow wins without ever raising an army.",
+      "title": "Nightshade, the Infiltrator",
+      "tone": "Quiet dread. The enemy is already inside, and it looks like someone you trust.",
+      "type": "boss_introduction",
+      "week": 22
+    },
+    {
+      "chapter": 31,
+      "image": "/images/chapters/the-siege-engine.webp",
+      "must_include": [
+        "the Siege Engine as a tower of ash and bone taller than Hearthhold's wall",
+        "the Engine rolling toward the village, disgorging smaller creatures",
+        "sustained effort dismantling it piece by piece",
+        "coordination with the villagers who know the wall"
+      ],
+      "scaffold": "On the horizon beyond Hearthhold's wall, something is moving: the Siege Engine, a tower of ash and bone taller than the wall itself, rolling slowly toward the village and disgorging smaller creatures with every step. It cannot be rushed \u2014 it is too big, too heavy, too patient. The Emberbearers must dismantle it piece by piece, deed by deed, coordinating with the villagers who know the wall better than anyone: the smiths, the scouts, the ones who held the Gate. Sustained effort is the only weapon that works against something built to outlast a single charge.",
+      "title": "The Siege Engine",
+      "tone": "Heavy and inevitable. Something too big to rush, taken apart one deed at a time.",
+      "type": "boss_introduction",
+      "week": 23
+    },
+    {
+      "chapter": 32,
+      "image": "/images/chapters/the-traitors-shadow.webp",
+      "must_include": [
+        "the Traitor's Shadow as a dark mirror of everything Hearthhold stands for",
+        "the hardest fight yet, needing every Emberbearer contributing heavily",
+        "the traitor revealed as consumed by fear, not malice",
+        "the offer of redemption",
+        "The Chronicler's arc-ending note",
+        "transition hint to Arc 7: The Ember Forge",
+        "each player gets a heroic named moment"
+      ],
+      "scaffold": "The siege is broken \u2014 but the Emberbearers have learned the worst truth of the arc: someone inside Hearthhold has been feeding the Hollow all along. And the shadow behind the traitor has grown into a creature of its own \u2014 a dark mirror of everything Hearthhold stands for, wearing the village's own doubts like armor. This is the hardest fight yet, and it takes every Emberbearer contributing heavily, no one held back. When the shadow falls, the traitor is revealed \u2014 not a villain, but someone consumed by fear, not malice. The Emberbearers offer a chance at redemption, and the village chooses it. The Chronicler appears, writing in golden light: 'Hearthhold stands. But the Hollow King has seen what fear can do \u2014 and he is forging something from it.' A new path opens: into the Ember Forge, where the King's weapons are made.",
+      "title": "The Traitor's Shadow",
+      "tone": "Epic conclusion to the siege arc. The enemy was fear itself \u2014 and the village answered it with mercy.",
+      "type": "arc_finale",
+      "week": 24
     }
   ]
 }
