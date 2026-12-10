@@ -6,7 +6,7 @@
       "region": "The Heartwood",
       "summary": "The Hollow stirs in the forest near Hearthhold. Something is corrupting the trees.",
       "weeks": [1, 4],
-      "background": null
+      "background": "/images/backgrounds/arc-01.webp"
     },
     {
       "arc_number": 2,
@@ -14,7 +14,7 @@
       "region": "The Shattered Coast",
       "summary": "A distress signal from the island settlement of Driftmere. The sea is turning gray.",
       "weeks": [5, 8],
-      "background": null
+      "background": "/images/backgrounds/arc-02.webp"
     },
     {
       "arc_number": 3,
@@ -22,7 +22,7 @@
       "region": "The Ironspine Mountains",
       "summary": "The Forgekin send word: something is poisoning the Ember Veins beneath the mountains.",
       "weeks": [9, 12],
-      "background": null
+      "background": "/images/backgrounds/arc-03.webp"
     },
     {
       "arc_number": 4,
@@ -30,7 +30,7 @@
       "region": "The Dustmere Plains",
       "summary": "The Cinderstag herds are vanishing. The nomad clans are frightened.",
       "weeks": [13, 16],
-      "background": null
+      "background": "/images/backgrounds/arc-04.webp"
     },
     {
       "arc_number": 5,
@@ -38,7 +38,7 @@
       "region": "The Underbright",
       "summary": "The Emberbearers venture underground to find the source of the Hollow. Fungal horrors, crystal golems, and a sentient darkness await.",
       "weeks": [17, 20],
-      "background": null
+      "background": "/images/backgrounds/arc-05.webp"
     },
     {
       "arc_number": 6,
@@ -46,7 +46,7 @@
       "region": "The Heartwood",
       "summary": "The Hollow attacks home. Defensive battles, tough choices, and a traitor within the village.",
       "weeks": [21, 24],
-      "background": null
+      "background": "/images/backgrounds/arc-06.webp"
     },
     {
       "arc_number": 7,
@@ -54,7 +54,7 @@
       "region": "The Ironspine Mountains",
       "summary": "The Emberbearers learn to reforge their Embershards into more powerful forms. Trials of character.",
       "weeks": [25, 28],
-      "background": null
+      "background": "/images/backgrounds/arc-07.webp"
     },
     {
       "arc_number": 8,
@@ -62,7 +62,7 @@
       "region": "The Ashlands",
       "summary": "The Hollow has a hierarchy. Political intrigue among creatures of darkness. Not all of them want the world to end.",
       "weeks": [29, 32],
-      "background": null
+      "background": "/images/backgrounds/arc-08.webp"
     },
     {
       "arc_number": 9,
@@ -70,7 +70,7 @@
       "region": "Various (historical)",
       "summary": "A journey through Embervale's past. Historical settings and ancient truths.",
       "weeks": [33, 36],
-      "background": null
+      "background": "/images/backgrounds/arc-09.webp"
     },
     {
       "arc_number": 10,
@@ -78,7 +78,7 @@
       "region": "Various",
       "summary": "A challenge that forces the players to work independently before reuniting stronger.",
       "weeks": [37, 40],
-      "background": null
+      "background": "/images/backgrounds/arc-10.webp"
     },
     {
       "arc_number": 11,
@@ -86,7 +86,7 @@
       "region": "The Ashlands",
       "summary": "Four powerful bosses representing Apathy, Ignorance, Discord, and Decay.",
       "weeks": [41, 44],
-      "background": null
+      "background": "/images/backgrounds/arc-11.webp"
     },
     {
       "arc_number": 12,
@@ -94,7 +94,7 @@
       "region": "The Underbright (deepest level)",
       "summary": "Descent to the source of the Emberlight. Revelations about what Embervale truly is.",
       "weeks": [45, 48],
-      "background": null
+      "background": "/images/backgrounds/arc-12.webp"
     },
     {
       "arc_number": 13,
@@ -102,7 +102,7 @@
       "region": "The Ashlands / The World Root",
       "summary": "The final confrontation. A multi-week boss with escalating difficulty.",
       "weeks": [49, 52],
-      "background": null
+      "background": "/images/backgrounds/arc-13.webp"
     }
   ],
   "bosses": [
