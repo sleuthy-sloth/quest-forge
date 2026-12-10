@@ -69,3 +69,13 @@ BEGIN
   RETURN NEW;
 END;
 $$;
+
+
+-- ── folded in from 019b_add_new_subjects.sql ──────────────────
+-- The CLI parses a migration's version from the numeric filename prefix;
+-- "019b" is not parseable and was silently skipped on fresh replay, so
+-- migration 020 failed with "invalid input value for enum subject_type".
+-- These two values must exist before 020 runs.
+
+ALTER TYPE subject_type ADD VALUE IF NOT EXISTS 'general_knowledge';
+ALTER TYPE subject_type ADD VALUE IF NOT EXISTS 'life_skills';

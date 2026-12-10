@@ -9,7 +9,15 @@ Quest Forge is a family progression app built on Next.js and Supabase. Parents r
 
 **Live:** [quest-forge-sable.vercel.app](https://quest-forge-sable.vercel.app/)
 
-![Hearthhold Village](public/images/landing/hero.png)
+![Hearthhold Village](public/images/landing/hero.webp)
+
+---
+
+## Teaser
+
+<video src="https://raw.githubusercontent.com/sleuthy-sloth/quest-forge/main/public/videos/quest-forge-teaser.mp4" poster="https://raw.githubusercontent.com/sleuthy-sloth/quest-forge/main/public/images/landing/hero.webp" controls width="100%"></video>
+
+[Watch the official teaser](public/videos/quest-forge-teaser.mp4) — 50 seconds: the Hollow, the chores, the bosses, and the Emberlight.
 
 ---
 

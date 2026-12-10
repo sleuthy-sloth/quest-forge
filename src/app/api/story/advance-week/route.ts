@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { generateOpeningNarrative } from '@/lib/ai/story'
+import { householdAiQuota, bumpHouseholdAiUsage } from '@/lib/ai/household-quota'
 import bossesRaw from '@/lore/bosses.json'
 import { withApiMiddleware } from '@/lib/api/middleware'
 import { logWarning } from '@/lib/errorMonitoring'
@@ -39,6 +40,11 @@ export async function POST(request: Request) {
   }
 
   const { household_id: householdId } = profile
+
+  // S8: week advancement's AI narration burns the household's own budget.
+  if (!(await householdAiQuota(householdId))) {
+    return NextResponse.json({ error: 'Your household has used its daily AI allowance. Try again tomorrow.' }, { status: 429 })
+  }
 
   // ── Find the next locked chapter ──────────────────────────────────────
   // The next chapter is the one with the lowest week_number where
@@ -106,6 +112,7 @@ export async function POST(request: Request) {
 
     if (generated) {
       narrative = generated
+      await bumpHouseholdAiUsage(householdId)
     }
   } catch (err) {
     logWarning('[advance-week] AI generation failed, using fallback', { error: err instanceof Error ? err.message : String(err) })

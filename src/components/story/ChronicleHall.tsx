@@ -33,10 +33,10 @@ function getNarrator(weekNumber: number): WorldNPC | undefined {
 }
 
 const NARRATOR_IMAGES: Record<string, string> = {
-  'Elder Maren': '/images/ui/intro_elder.png',
-  'Kaya': '/images/lore/kaya.png',
-  'Professor Ignis': '/images/lore/ignis.png',
-  'The Chronicler': '/images/lore/chronicler.png',
+  'Elder Maren': '/images/ui/intro_elder.webp',
+  'Kaya': '/images/lore/kaya.webp',
+  'Professor Ignis': '/images/lore/ignis.webp',
+  'The Chronicler': '/images/lore/chronicler.webp',
 }
 
 // ── Sub-Component: WeekDeeds ──────────────────────────────────────────────────
@@ -271,14 +271,13 @@ export default function ChronicleHall() {
 
       {/* Atmospheric Backgrounds */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[url('/images/ui/paper_texture.png')] opacity-[0.03] mix-blend-overlay" />
         <div className="absolute inset-0 bg-radial-gradient(circle at 50% 50%, rgba(14,10,20,0) 0%, #0e0a14 100%)" />
       </div>
 
       {/* Grand Header */}
       <div className="relative w-full h-[300px] flex-shrink-0 flex items-center justify-center overflow-hidden z-10">
         <Image 
-          src="/images/ui/quests_parchment.png" 
+          src="/images/ui/quests_parchment.webp" 
           alt="Chronicle Hall" 
           fill 
           style={{ objectFit: 'cover', objectPosition: 'center 30%', opacity: 0.25 }} 

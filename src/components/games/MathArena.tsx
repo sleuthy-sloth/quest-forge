@@ -478,7 +478,7 @@ export default function MathArena({
           enemySize={96}
           streak={streak}
           enemyTitle={TEACHER_BY_SLUG['math-arena']?.title}
-          backgroundSrc="/images/lore/underbright.png"
+          backgroundSrc="/images/lore/underbright.webp"
           atmosphere="mist"
           playerHpPct={Math.max(0, 100 - (sessionWrong * 25))}
         />

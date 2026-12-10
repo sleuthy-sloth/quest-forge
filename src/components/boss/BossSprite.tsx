@@ -17,7 +17,7 @@ import {
   type BossPalette,
   type BossSpriteInfo,
 } from '@/lib/sprites/palette'
-import { PROCEDURAL_BOSS_REGISTRY } from '@/lib/sprites/proceduralBosses'
+import { PROCEDURAL_BOSS_REGISTRY, ImageBoss } from '@/lib/sprites/proceduralBosses'
 import {
   PARTICLE_CSS_KEYFRAMES,
   PARTICLE_DEFS,
@@ -34,6 +34,13 @@ export interface BossSpriteConfig {
   particles: string[]
   frame: string
   glow_color: string
+  /**
+   * Wave 6 boss-art overhaul: a per-boss full-bleed painting
+   * (e.g. "/images/bosses/week-05-captain_murk.webp"). When set, it is
+   * rendered with the shared ImageBoss treatment instead of the sheet or
+   * family fallback, so every week's boss looks like its own name.
+   */
+  image?: string
 }
 
 export interface BossSpriteHandle {
@@ -224,8 +231,9 @@ const BossSprite = forwardRef<BossSpriteHandle, { config: BossSpriteConfig; hpPc
     const spriteInfo = BOSS_SPRITE_MANIFEST[config.base_sprite]
     const palette    = BOSS_PALETTES[config.palette] ?? BOSS_PALETTES.hollow_dark
     const isProcedural = spriteInfo?.format === 'procedural'
+    const isImage = !!config.image
 
-    const nativeSize  = spriteInfo?.format === 'folder' || isProcedural ? 256 : (spriteInfo?.cellW ?? 64)
+    const nativeSize  = isImage || spriteInfo?.format === 'folder' || isProcedural ? 256 : (spriteInfo?.cellW ?? 64)
     const displaySize = nativeSize * config.scale
 
     useImperativeHandle(ref, () => ({
@@ -240,7 +248,7 @@ const BossSprite = forwardRef<BossSpriteHandle, { config: BossSpriteConfig; hpPc
       },
 
       defeat() {
-        if (isProcedural) {
+        if (isProcedural || isImage) {
           const flash = flashRef.current
           if (flash) {
             flash.style.opacity = '1'
@@ -289,7 +297,15 @@ const BossSprite = forwardRef<BossSpriteHandle, { config: BossSpriteConfig; hpPc
                 justifyContent: 'center',
               }}
             >
-              {isProcedural ? (() => {
+              {isImage ? (
+                <ImageBoss
+                  palette={palette}
+                  src={config.image!}
+                  size={displaySize}
+                  glowColor={config.glow_color}
+                  hpPct={hpPct}
+                />
+              ) : isProcedural ? (() => {
                 const ProceduralComponent = PROCEDURAL_BOSS_REGISTRY[config.base_sprite]
                 return ProceduralComponent ? (
                   <ProceduralComponent

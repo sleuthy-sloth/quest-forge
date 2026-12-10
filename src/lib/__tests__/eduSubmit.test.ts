@@ -224,7 +224,7 @@ describe('POST /api/edu/submit — server-side checking', () => {
 })
 
 
-// ── One XP per question (migration 029) ────────────────────────────────────
+// ── One XP per question (migration 031) ────────────────────────────────────
 
 describe('POST /api/edu/submit — repeat answers', () => {
   it('accepts a repeat correct answer but awards no XP again', async () => {

@@ -4,6 +4,14 @@ import { logWarning } from '@/lib/errorMonitoring'
 /** Daily request budget. Hard limit is 1,500; we stop at 1,400 for safety. */
 const DAILY_LIMIT = 1_400
 
+/**
+ * Per-household daily budget (S8, docs/reviews/development-plan/02).
+ * The global DAILY_LIMIT stays as the circuit breaker; this stops one
+ * family from consuming everyone's quota. Override with
+ * HOUSEHOLD_AI_DAILY_LIMIT in the environment.
+ */
+export const HOUSEHOLD_AI_DAILY_LIMIT = Number(process.env.HOUSEHOLD_AI_DAILY_LIMIT ?? 100)
+
 function todayDate(): string {
   return new Date().toISOString().slice(0, 10) // 'YYYY-MM-DD'
 }
@@ -92,4 +100,51 @@ export async function getUsageToday(): Promise<number> {
   } catch {
     return 0
   }
+}
+
+/**
+ * S8: per-household check. True if this household has budget left for
+ * another AI request today. Missing RPC (migration 029 not applied yet)
+ * degrades to allowing the request, like the global check does.
+ * Call this BEFORE every user-triggered AI call, alongside canMakeRequest.
+ */
+export async function canHouseholdMakeRequest(householdId: string): Promise<boolean> {
+  try {
+    const supabase = await createClient()
+    const { data, error } = await supabase
+      .rpc('household_ai_usage_count', { p_date: todayDate(), p_household_id: householdId })
+    if (error) {
+      const msg = (error.message ?? '').toLowerCase()
+      const isMissingFn =
+        msg.includes('function') || error.code === '42883' || error.code === 'PGRST202'
+      if (isMissingFn) return true
+      logWarning('[rate-limiter] canHouseholdMakeRequest error:', { error: String(error) })
+      return false
+    }
+    const used = data as number
+    if (used >= HOUSEHOLD_AI_DAILY_LIMIT) {
+      logWarning(`[rate-limiter] household AI quota reached`, { householdId, used, limit: HOUSEHOLD_AI_DAILY_LIMIT })
+      return false
+    }
+    return true
+  } catch (err) {
+    logWarning('[rate-limiter] canHouseholdMakeRequest threw, allowing:', { error: String(err) })
+    return true
+  }
+}
+
+/**
+ * S8: atomically increments this household's daily counter via a DB RPC.
+ * Call this AFTER a successful user-triggered AI response, alongside
+ * incrementUsage. Returns the household's new count.
+ */
+export async function incrementHouseholdUsage(householdId: string): Promise<number> {
+  const supabase = await createClient()
+  const { data, error } = await supabase
+    .rpc('increment_household_ai_usage', { p_date: todayDate(), p_household_id: householdId })
+  if (error) {
+    logWarning('[rate-limiter] incrementHouseholdUsage error:', { error: String(error) })
+    return 0
+  }
+  return data as number
 }

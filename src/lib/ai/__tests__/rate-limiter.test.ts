@@ -19,7 +19,13 @@ vi.mock('@/lib/supabase/server', () => ({
 }))
 
 import { createClient } from '@/lib/supabase/server'
-import { canMakeRequest, incrementUsage, getUsageToday } from '../rate-limiter'
+import {
+  canMakeRequest,
+  incrementUsage,
+  getUsageToday,
+  canHouseholdMakeRequest,
+  incrementHouseholdUsage,
+} from '../rate-limiter'
 
 describe('rate-limiter', () => {
   let mockRpc: ReturnType<typeof vi.fn>
@@ -100,6 +106,50 @@ describe('rate-limiter', () => {
     it('returns 0 when createClient throws', async () => {
       ;(createClient as ReturnType<typeof vi.fn>).mockRejectedValue(new Error('fail'))
       await expect(getUsageToday()).resolves.toBe(0)
+    })
+  })
+
+  // S8: per-household quota (migration 029)
+  describe('canHouseholdMakeRequest', () => {
+    it('returns true when household usage is within limit', async () => {
+      mockRpc.mockResolvedValue({ data: 50, error: null })
+      await expect(canHouseholdMakeRequest('hh-1')).resolves.toBe(true)
+    })
+
+    it('returns false when household usage is at the limit', async () => {
+      mockRpc.mockResolvedValue({ data: 100, error: null })
+      await expect(canHouseholdMakeRequest('hh-1')).resolves.toBe(false)
+    })
+
+    it('passes both date and household id to the RPC', async () => {
+      mockRpc.mockResolvedValue({ data: 0, error: null })
+      await canHouseholdMakeRequest('hh-1')
+      expect(mockRpc).toHaveBeenCalledWith(
+        'household_ai_usage_count',
+        expect.objectContaining({ p_household_id: 'hh-1' }),
+      )
+    })
+
+    it('returns true when the RPC is missing (42883) — degrade, do not block', async () => {
+      mockRpc.mockResolvedValue({ data: null, error: { code: '42883', message: 'function not found' } })
+      await expect(canHouseholdMakeRequest('hh-1')).resolves.toBe(true)
+    })
+
+    it('returns false on generic RPC errors', async () => {
+      mockRpc.mockResolvedValue({ data: null, error: { code: 'PGRST100', message: 'boom' } })
+      await expect(canHouseholdMakeRequest('hh-1')).resolves.toBe(false)
+    })
+  })
+
+  describe('incrementHouseholdUsage', () => {
+    it('returns the household count from RPC on success', async () => {
+      mockRpc.mockResolvedValue({ data: 7, error: null })
+      await expect(incrementHouseholdUsage('hh-1')).resolves.toBe(7)
+    })
+
+    it('returns 0 on RPC error', async () => {
+      mockRpc.mockResolvedValue({ data: null, error: { message: 'error' } })
+      await expect(incrementHouseholdUsage('hh-1')).resolves.toBe(0)
     })
   })
 })

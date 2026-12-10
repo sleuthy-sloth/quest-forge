@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { generateFlavorText } from '@/lib/ai/flavor'
+import { householdAiQuota, bumpHouseholdAiUsage } from '@/lib/ai/household-quota'
 import { withApiMiddleware, AI_MAX_BODY_SIZE } from '@/lib/api/middleware'
 
 export const maxDuration = 60
@@ -32,12 +33,17 @@ export async function POST(request: Request) {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('role')
+    .select('role, household_id')
     .eq('id', user.id)
     .single()
 
   if (!profile || profile.role !== 'gm') {
     return NextResponse.json({ error: 'Forbidden.' }, { status: 403 })
+  }
+
+  // S8: a GM's flavour generation burns the household's own AI budget first.
+  if (!(await householdAiQuota(profile.household_id))) {
+    return NextResponse.json({ error: 'Your household has used its daily AI allowance. Try again tomorrow.' }, { status: 429 })
   }
 
   let body: unknown
@@ -52,5 +58,6 @@ export async function POST(request: Request) {
 
   const { questTitle, questDescription } = result.data
   const flavorText = await generateFlavorText(questTitle, questDescription)
+  await bumpHouseholdAiUsage(profile.household_id)
   return NextResponse.json({ flavorText })
 }

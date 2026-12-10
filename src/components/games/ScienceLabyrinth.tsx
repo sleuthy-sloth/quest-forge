@@ -440,7 +440,7 @@ export default function ScienceLabyrinth({
           screenFlash={screenFlash}
           playerSize={64}
           enemySize={64}
-          backgroundSrc="/images/lore/ashlands.png"
+          backgroundSrc="/images/lore/ashlands.webp"
           atmosphere="embers"
           playerHpPct={Math.max(0, 100 - (sessionWrong * 25))}
         />

@@ -42,7 +42,7 @@ export default async function ScienceLabyrinthPage() {
         {/* Scenic Background */}
         <div style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', opacity: 0.2 }}>
           <Image
-            src="/images/lore/underbright.png"
+            src="/images/lore/underbright.webp"
             alt=""
             fill
             style={{ objectFit: 'cover' }}

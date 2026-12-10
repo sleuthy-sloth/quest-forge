@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { getAdminClient } from '@/lib/supabase/admin'
 import { generateEduChallenges, type EduSubject, type AgeTier } from '@/lib/ai/edu'
+import { householdAiQuota, bumpHouseholdAiUsage } from '@/lib/ai/household-quota'
 import { withApiMiddleware, AI_MAX_BODY_SIZE } from '@/lib/api/middleware'
 import { logError, logWarning } from '@/lib/errorMonitoring'
 
@@ -54,6 +55,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 })
     }
 
+    // ── Household (S8: per-household AI quota) ─────────────────────────────
+    const { data: callerProfile } = await supabase
+      .from('profiles')
+      .select('household_id')
+      .eq('id', user.id)
+      .single()
+    if (!callerProfile?.household_id) {
+      return NextResponse.json({ error: 'No household membership found.' }, { status: 403 })
+    }
+    if (!(await householdAiQuota(callerProfile.household_id))) {
+      return NextResponse.json({ error: 'Your household has used its daily AI allowance. Try again tomorrow.' }, { status: 429 })
+    }
+
     // ── Parse body ───────────────────────────────────────────────────────────
     let body: unknown
     try { body = await request.json() } catch {
@@ -100,6 +114,9 @@ export async function POST(request: Request) {
     if (!generated || generated.length === 0) {
       return NextResponse.json({ questions: [] })
     }
+
+    // S8: count the successful generation against the household's budget.
+    await bumpHouseholdAiUsage(callerProfile.household_id)
 
     // ── Persist ──────────────────────────────────────────────────────────────
     let admin

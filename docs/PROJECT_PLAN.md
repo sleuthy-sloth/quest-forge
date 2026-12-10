@@ -1,5 +1,23 @@
 # Quest Forge: The Emberlight Chronicles — Project Plan
 
+> **Historical build log — read before relying on any step below.**
+>
+> This document is the instruction log for the *original* build (Next.js 14
+> era). It is no longer the current spec: see `CLAUDE.md`,
+> `docs/reviews/development-plan/`, and `docs/DB_STATE.md`. Two specifics it
+> gets wrong today:
+>
+> - **AI provider**: this plan says Gemini Flash throughout. The product now
+>   uses **OpenRouter** (`google/gemma-4-26b-a4b-it:free` primary,
+>   `openrouter/free` fallback — see `src/lib/ai/client.ts`). The 1,500
+>   requests/day Gemini free-tier cost model does not describe what runs;
+>   the deployment-wide circuit breaker is 1,400/day with a per-household
+>   budget on top (`HOUSEHOLD_AI_DAILY_LIMIT`, migration 029).
+> - **Step 6.6** (a Gemini-generated boss after the 52-week pool) was never
+>   implemented. `advance-week` returns "No more chapters to unlock." once
+>   the seeded 52 weeks are done. The story ends at the pool; building
+>   generated bosses past it is a future decision (Wave 6+, cut-list-adjacent).
+
 ## How To Build This (For Someone New to Coding)
 
 This plan assumes you're working primarily in **Claude Code** (command-line AI coding assistant) with help from Claude Pro for planning, Gemini for the in-app AI features, and Perplexity for research. Each phase has quoted instructions you can paste directly into Claude Code.

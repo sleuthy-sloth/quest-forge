@@ -17,7 +17,7 @@ const SLIDES: Slide[] = [
   {
     title: "You're the Game Master",
     subtitle: "Lead your family's legend",
-    image: '/images/walkthrough/gm_1.png',
+    image: '/images/walkthrough/gm_1.webp',
     body: [
       "Quest Forge turns everyday tasks into a fantasy RPG for your family. You build the world; your kids live in it.",
       "As the GM, you manage the story, approve quests, and set the rewards that keep the Emberlight burning.",
@@ -26,7 +26,7 @@ const SLIDES: Slide[] = [
   {
     title: "Issue Quest Decrees",
     subtitle: "Assign the path",
-    image: '/images/walkthrough/gm_2.png',
+    image: '/images/walkthrough/gm_2.webp',
     body: [
       "Create chores with difficulty, XP, and gold rewards. Use our suggestions or create your own custom deeds.",
       "When a kid completes a task, it appears in your Approvals queue. You verify completions before rewards are awarded.",
@@ -35,7 +35,7 @@ const SLIDES: Slide[] = [
   {
     title: "The Weekly Boss",
     subtitle: "A shared challenge",
-    image: '/images/walkthrough/gm_3.png',
+    image: '/images/walkthrough/gm_3.webp',
     body: [
       "Each week, a boss appears. Every approved chore and completed challenge deals damage equal to its XP value.",
       "All household members attack the same boss together. Boss HP scales to your number of players.",
@@ -44,7 +44,7 @@ const SLIDES: Slide[] = [
   {
     title: "Rook's Emporium",
     subtitle: "Loot and legacy",
-    image: '/images/walkthrough/gm_4.png',
+    image: '/images/walkthrough/gm_4.webp',
     body: [
       "Stock the loot store with real-world rewards (screen time, choosing dinner, small cash).",
       "Kids spend their hard-earned XP and gold to claim them. You fulfill the redemptions when they're ready.",
@@ -53,7 +53,7 @@ const SLIDES: Slide[] = [
   {
     title: "The Chronicle Arc",
     subtitle: "The Chronicles of Embervale",
-    image: '/images/walkthrough/gm_5.png',
+    image: '/images/walkthrough/gm_5.webp',
     body: [
       "As your kids earn XP, the story of Embervale unfolds. New chapters unlock automatically.",
       "13 arcs, 52 bosses, and a narrative personalized to your family's heroes.",
@@ -62,7 +62,7 @@ const SLIDES: Slide[] = [
   {
     title: "Success is Effort",
     subtitle: "A world blooming with light",
-    image: '/images/walkthrough/gm_6.png',
+    image: '/images/walkthrough/gm_6.webp',
     body: [
       "Quest Forge is designed to reward process, not just results. Celebrate every small victory as the Light grows stronger.",
       "You can replay this tour anytime from Settings. Now, go forth and build your legend!",

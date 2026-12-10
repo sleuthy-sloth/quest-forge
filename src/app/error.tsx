@@ -26,7 +26,7 @@ export default function Error({
       >
         <div className="relative z-10">
           <div className="relative w-16 h-16 mx-auto mb-6">
-            <Image src="/images/ui/icons/warning_rift.png" alt="Warning" fill className="object-contain pixelated" />
+            <Image src="/images/ui/icons/warning_rift.webp" alt="Warning" fill className="object-contain pixelated" />
           </div>
           <h1 className="text-3xl font-heading text-white mb-4">A Magical Disturbance</h1>
           <p className="text-[#e05555]/70 font-body mb-10 leading-relaxed">

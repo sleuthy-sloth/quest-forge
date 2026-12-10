@@ -27,7 +27,7 @@ const Schema = z.object({
  * hook keeps them session-only, as before, because there is no DB row to
  * check against and no XP is persisted for them.
  *
- * A question pays XP once per player (migration 029). Returns 200 with
+ * A question pays XP once per player (migration 031). Returns 200 with
  * `{ success, correct, xpAwarded }`, or an error status.
  */
 export async function POST(request: Request) {
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
   })
 
   if (insertError) {
-    // Migration 029 allows one correct completion per player and question.
+    // Migration 031 allows one correct completion per player and question.
     // A repeat correct answer is accepted, but it earns no XP.
     if (correct && insertError.code === '23505') {
       return NextResponse.json({ success: true, correct, xpAwarded: 0 })

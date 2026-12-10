@@ -36,7 +36,7 @@ function buildSlides(avatarClass: string | null): Slide[] {
     {
       title: 'Welcome to Embervale',
       subtitle: 'A world sustained by light',
-      image: '/images/walkthrough/player_1.png',
+      image: '/images/walkthrough/player_1.webp',
       body: [
         'Long ago, the Emberlight was kindled — a primordial force that flows through all living things, warming the land and holding back the darkness.',
         'But the Emberlight has been dimming. The Hollow creeps in at the edges, and without heroes to tend the flame, it will go out entirely.',
@@ -46,7 +46,7 @@ function buildSlides(avatarClass: string | null): Slide[] {
     {
       title: 'The Hollow Grows',
       subtitle: 'The world at stake',
-      image: '/images/walkthrough/player_2.png',
+      image: '/images/walkthrough/player_2.webp',
       body: [
         'Embervale is kept alive by the Emberlight — the warmth that flows through every living thing. But the Hollow is spreading: an entropy that feeds on laziness and ignorance.',
         'Hearthhold, your home base, is the last village with a working Hearthstone. Your job is to keep it burning.',
@@ -55,7 +55,7 @@ function buildSlides(avatarClass: string | null): Slide[] {
     {
       title: 'The Quest Board',
       subtitle: 'Real efforts, real rewards',
-      image: '/images/walkthrough/player_3.png',
+      image: '/images/walkthrough/player_3.webp',
       body: [
         'The village square board in Hearthhold bears decrees from Elder Maren and the folk of the village. These are your daily quests.',
         'Complete chores and tasks in the real world to earn XP and gold. Your Game Master will assign these and verify your victories.',
@@ -65,7 +65,7 @@ function buildSlides(avatarClass: string | null): Slide[] {
     {
       title: 'Two Kinds of Power',
       subtitle: 'XP & Gold',
-      image: '/images/walkthrough/player_4.png',
+      image: '/images/walkthrough/player_4.webp',
       body: [
         'XP (⬡) is your life force. It grows forever and powers the story — when your household earns enough, the next chapter unlocks.',
         'Gold (◈) is spendable currency. You earn it on certain chores and spend it at Rook\'s Emporium for real-world rewards.',
@@ -74,7 +74,7 @@ function buildSlides(avatarClass: string | null): Slide[] {
     {
       title: 'Fight Together',
       subtitle: 'The Weekly Boss',
-      image: '/images/walkthrough/player_5.png',
+      image: '/images/walkthrough/player_5.webp',
       body: [
         'Every week a boss threatens Embervale. The harder you work, the more damage you deal — each XP you earn hits the boss for the same amount.',
         'It\'s not one hero\'s fight: everyone in your household attacks the same enemy. Defeat them before the week ends to save the village!',
@@ -83,7 +83,7 @@ function buildSlides(avatarClass: string | null): Slide[] {
     {
       title: 'Co-op Strategy',
       subtitle: 'Strength in numbers',
-      image: '/images/walkthrough/player_6.png',
+      image: '/images/walkthrough/player_6.webp',
       body: [
         'Each hero brings unique strengths to the party. Talk to your fellow Emberbearers to coordinate your efforts.',
         'When one hero completes a quest, the whole village benefits from the light produced.',
@@ -92,7 +92,7 @@ function buildSlides(avatarClass: string | null): Slide[] {
     {
       title: 'Level Up!',
       subtitle: 'Unlock your potential',
-      image: '/images/walkthrough/player_7.png',
+      image: '/images/walkthrough/player_7.webp',
       body: [
         'As you grow in power, you will reach new levels. Each level increases your strength and unlocks new possibilities in Embervale.',
         'Your Embershard will glow brighter, and your legend will be told in the halls of Hearthhold.',
@@ -101,7 +101,7 @@ function buildSlides(avatarClass: string | null): Slide[] {
     {
       title: 'The Road Ahead',
       subtitle: 'The Hollow recedes',
-      image: '/images/walkthrough/player_8.png',
+      image: '/images/walkthrough/player_8.webp',
       body: [
         'The story of Embervale unfolds across 13 arcs and 52 bosses. Your journey is just beginning.',
         'Keep the light alive, protect your home, and become the hero Embervale needs.',

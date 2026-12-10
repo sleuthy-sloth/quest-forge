@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { generateOpeningNarrative } from '@/lib/ai/story'
+import { householdAiQuota, bumpHouseholdAiUsage } from '@/lib/ai/household-quota'
 import bossesRaw from '@/lore/bosses.json'
 import { withApiMiddleware, AI_MAX_BODY_SIZE } from '@/lib/api/middleware'
 
@@ -45,6 +46,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Only GMs can generate intros.' }, { status: 403 })
   }
 
+  // S8: the intro's AI narration burns the household's own budget.
+  if (!(await householdAiQuota(profile.household_id))) {
+    return NextResponse.json({ error: 'Your household has used its daily AI allowance. Try again tomorrow.' }, { status: 429 })
+  }
+
   // Fetch chapter
   const { data: chapter, error: chapterError } = await supabase
     .from('story_chapters')
@@ -70,6 +76,7 @@ export async function POST(request: Request) {
     loreArc?.region ?? 'Embervale',
     loreArc?.name ?? 'The Saga'
   )
+  await bumpHouseholdAiUsage(profile.household_id)
 
   // We don't persist automatically here; the GM can edit/save from the UI
   return NextResponse.json({ narrative })

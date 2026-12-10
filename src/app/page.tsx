@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Quest Forge | Turn Chores into Quests',
     description: 'The ultimate fantasy RPG adventure for households. Turn your daily chores and learning into epic rewards.',
-    images: ['/images/landing/hero.png'],
+    images: ['/images/landing/hero.webp'],
   },
 }
 

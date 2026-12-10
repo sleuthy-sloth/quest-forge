@@ -310,7 +310,7 @@ const BattleArena = forwardRef<BattleArenaHandle, BattleArenaProps>(
               }}
             >
               <Image
-                src={backgroundSrc || "/images/backgrounds/arena.png"}
+                src={backgroundSrc || "/images/backgrounds/arena.webp"}
                 alt=""
                 fill
                 style={{ objectFit: 'cover', opacity: 0.45 }}

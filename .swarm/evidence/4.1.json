@@ -1,8 +1,0 @@
-{
-  "taskId": "4.1",
-  "required_gates": [
-    "reviewer",
-    "test_engineer"
-  ],
-  "gates": {}
-}

@@ -15,7 +15,8 @@
     "fetch-sprites:hair": "node scripts/fetch-sprites.mjs --hair",
     "fetch-sprites:clothing": "node scripts/fetch-sprites.mjs --clothing",
     "fetch-sprites:weapons": "node scripts/fetch-sprites.mjs --weapons",
-    "fetch-sprites:bosses": "node scripts/fetch-sprites.mjs --bosses"
+    "fetch-sprites:bosses": "node scripts/fetch-sprites.mjs --bosses",
+    "check:boss-art": "node scripts/check-boss-art.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.9.0",

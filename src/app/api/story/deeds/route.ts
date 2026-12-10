@@ -3,14 +3,35 @@ import { createClient } from '@/lib/supabase/server'
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
-  const householdId = searchParams.get('household_id')
+  const requestedHousehold = searchParams.get('household_id')
   const week = parseInt(searchParams.get('week') ?? '0')
 
-  if (!householdId) {
-    return NextResponse.json({ error: 'Missing household_id' }, { status: 400 })
+  const supabase = await createClient()
+
+  // Same auth contract as the other routes: 401 for anonymous callers
+  // (the e2e story-progression spec asserts on this).
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) {
+    return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 })
   }
 
-  const supabase = await createClient()
+  // The household is the caller's own; a requested household_id must match.
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('household_id')
+    .eq('id', user.id)
+    .single()
+  if (!profile?.household_id) {
+    return NextResponse.json({ error: 'No household membership found.' }, { status: 403 })
+  }
+  if (requestedHousehold && requestedHousehold !== profile.household_id) {
+    return NextResponse.json({ error: 'Household mismatch.' }, { status: 403 })
+  }
+  const householdId = profile.household_id
+
+  if (week < 0) {
+    return NextResponse.json({ error: 'Invalid week' }, { status: 400 })
+  }
 
   // 1. Get household creation date
   const { data: household } = await supabase
