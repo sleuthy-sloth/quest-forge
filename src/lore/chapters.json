@@ -523,6 +523,84 @@
       "tone": "Epic conclusion to the siege arc. The enemy was fear itself \u2014 and the village answered it with mercy.",
       "type": "arc_finale",
       "week": 24
+    },
+    {
+      "chapter": 33,
+      "image": "/images/chapters/the-anvil-guardian.webp",
+      "must_include": [
+        "the journey into the Ember Forge, where the Hollow King's weapons are made",
+        "the Anvil Guardian as a Forgekin spirit bound to the Forge",
+        "the Guardian testing all who seek to reforge their Embershards",
+        "the Forge cold and dark until proven worthy",
+        "each player presenting their Embershard to the Guardian"
+      ],
+      "scaffold": "The path from Hearthhold leads down, into the mountain's heart \u2014 to the Ember Forge, where the Hollow King's weapons are made and where every Embershard was first hammered into shape. The Forge is cold and dark, its fires banked, and standing before the great anvil is the Anvil Guardian: a Forgekin spirit, bound to the Forge since the first Ember was struck. It does not attack. It waits, and it watches, and it asks each Emberbearer to present their Embershard \u2014 to prove they are worthy of the reforging. The Guardian tests all who seek it, and those who fail are turned away from the Forge forever.",
+      "title": "The Anvil Guardian",
+      "tone": "Solemn and reverent. A test, not a battle \u2014 and the Forge itself is the judge.",
+      "type": "boss_introduction",
+      "week": 25
+    },
+    {
+      "chapter": 34,
+      "image": "/images/chapters/the-forge-ignites.webp",
+      "must_include": [
+        "the battle as proving worth to the Guardian, deed by deed",
+        "the Guardian's tests growing harder with every deed completed",
+        "the Forge igniting as the Guardian steps aside",
+        "the first light of the reforging"
+      ],
+      "scaffold": "The Guardian's test is simple and merciless: every deed is a blow of the hammer, and the Guardian watches each one. The tests grow harder as the Emberbearers prove themselves \u2014 heavier lifts, longer holds, truer work \u2014 but with every completed deed the Forge grows a little warmer, the coals a little brighter. At last the Guardian raises its hammer one final time, brings it down, and steps aside. The Ember Forge ignites. Light floods the mountain's heart for the first time in years, and the reforging can begin.",
+      "title": "The Forge Ignites",
+      "tone": "Earned fire. Worth proven hammer-blow by hammer-blow, until the dark itself catches light.",
+      "type": "boss_battle",
+      "week": 25
+    },
+    {
+      "chapter": 35,
+      "image": "/images/chapters/the-trial-of-flame.webp",
+      "must_include": [
+        "the Trial of Flame as a gauntlet of challenges within the Forge, not a creature",
+        "fire that burns away weakness and leaves only what is strong",
+        "each player facing a flame that tests their own weakness",
+        "the Emberbearers emerging with Embershards glowing brighter than ever"
+      ],
+      "scaffold": "The Forge is lit, but the fire is not kind. The Trial of Flame is not a creature to fight \u2014 it is a gauntlet of challenges within the Forge itself, and the fire burns away weakness wherever it finds it. Each Emberbearer faces a flame that knows their own weakness: the one who rushes must be patient, the one who hides must stand forward, the one who doubts must trust their own hands. The fire takes what is weak and leaves only what is strong. When the Emberbearers emerge, their Embershards are glowing brighter than ever \u2014 and so are they.",
+      "title": "The Trial of Flame",
+      "tone": "Trial by fire, literally. What burns away was never needed; what remains is stronger.",
+      "type": "boss_introduction",
+      "week": 26
+    },
+    {
+      "chapter": 36,
+      "image": "/images/chapters/echo-of-the-first-bearer.webp",
+      "must_include": [
+        "the Echo of the First Bearer as the ghost of the very first Emberbearer",
+        "the Echo testing whether the Emberbearers are worthy successors",
+        "the First Bearer's story, told in echoes and golden motes",
+        "the secret about the Emberlight's origin, whispered only to the worthy"
+      ],
+      "scaffold": "Deep in the Forge, where the first Ember was ever struck, a figure is waiting: the Echo of the First Bearer, the ghost of the very first Emberbearer, still guarding the place where it all began. The Echo does not fight. It tests \u2014 asking whether these new Emberbearers are worthy successors, whether they carry the light the way the first one did. The test is the First Bearer's own story, told in echoes and golden motes: how the Emberlight began, what it cost, and why it must never go out. And when the Emberbearers pass, the Echo leans close and whispers a secret about the Emberlight's origin \u2014 a secret meant only for those worthy to hear it \u2014 and fades into golden motes.",
+      "title": "Echo of the First Bearer",
+      "tone": "Haunted and honoured. The first light passes its secret to the new hands that carry it.",
+      "type": "boss_introduction",
+      "week": 27
+    },
+    {
+      "chapter": 37,
+      "image": "/images/chapters/the-reforging.webp",
+      "must_include": [
+        "the Reforging as the Embershards themselves resisting transformation",
+        "the heroes pouring enough energy into the shards to break through to a new form",
+        "the shards cracking, reforming, and blazing with new power",
+        "The Chronicler's arc-ending note",
+        "transition hint to Arc 8: the Ashen Court and the Hollow Throne",
+        "each player gets a heroic named moment"
+      ],
+      "scaffold": "The Forge is lit, the trials are passed, the secret is kept \u2014 but the hardest part is still ahead. The Embershards themselves resist transformation. They were forged one way, and they do not want to change. The Emberbearers must pour everything into them \u2014 every deed, every lesson, every spark of the light they have carried \u2014 until the shards can no longer hold their old shape. And then, all at once, the Embershards crack, reform, and blaze with new power. The Emberbearers have levelled up their destiny. The Chronicler appears, writing in golden light: 'The Forge is yours now. But the Hollow King did not build it alone \u2014 the Ashen Court is waiting, and the Hollow Throne is empty for a reason.' The road leads on, toward the Court.",
+      "title": "The Reforging",
+      "tone": "Epic conclusion to the Forge arc. Old shapes break so new power can be born.",
+      "type": "arc_finale",
+      "week": 28
     }
   ]
 }
