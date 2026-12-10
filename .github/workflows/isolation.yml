@@ -9,11 +9,11 @@ name: Isolation tests
 on:
   push:
     branches: [main]
+  # No paths filter: main requires the isolation check on every PR, and a
+  # path-filtered job never reports on a dependency-only PR, which blocks
+  # the merge (Dependabot has no admin bypass).
   pull_request:
     branches: [main]
-    paths:
-      - 'supabase/**'
-      - '.github/workflows/isolation.yml'
 
 jobs:
   isolation:

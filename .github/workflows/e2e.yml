@@ -8,13 +8,11 @@ name: E2E
 on:
   push:
     branches: [main]
+  # No paths filter: main requires the playwright check on every PR, and a
+  # path-filtered job never reports on a docs/dependency-only PR, which
+  # blocks the merge (Dependabot has no admin bypass).
   pull_request:
     branches: [main]
-    paths:
-      - 'src/**'
-      - 'e2e/**'
-      - 'supabase/**'
-      - '.github/workflows/e2e.yml'
 
 jobs:
   playwright:
