@@ -360,6 +360,89 @@
         "each player gets a heroic named moment"
       ],
       "tone": "Epic conclusion to the plains arc. The fire that gives no warmth, beaten by the fire that does."
+    },
+    {
+      "week": 17,
+      "chapter": 23,
+      "title": "Sporecrown",
+      "image": "/images/chapters/sporecrown.webp",
+      "type": "boss_introduction",
+      "scaffold": "The Emberbearers descend from the Dustmere Plains into the Underbright \u2014 the tunnel world beneath the earth, lit only by glowing fungi and thin veins of Emberlight. The air is thick and sweet, and wrong. Sporecrown, a massive mushroom entity, has choked the tunnels with its growth, and its spores drift through every passage, carrying apathy and sleep. Where the spores settle, explorers sit down and forget why they came. The Chronicler appears, scratching warnings into the tunnel wall: 'Breathe shallow. Stay awake. The dark below wants you to rest.'",
+      "must_include": [
+        "Sporecrown as a massive mushroom entity",
+        "spores inducing apathy and sleep",
+        "tunnels choked with fungal growth",
+        "the descent from the plains into the Underbright",
+        "The Chronicler's warning to stay awake"
+      ],
+      "tone": "Heavy and drowsy. The dark below the world breathes spores, and staying awake is the first battle."
+    },
+    {
+      "week": 17,
+      "chapter": 24,
+      "title": "The Root Burns Bright",
+      "image": "/images/chapters/the-root-burns-bright.webp",
+      "type": "boss_battle",
+      "scaffold": "The Emberbearers press through the spore clouds toward Sporecrown's root system, and the fight is slow and stubborn: every completed deed is a spark, and the sparks gather in the Embershards until the Emberlight is strong enough to scorch the spores from the air. Active households see the clouds burn away and the roots begin to wither; quieter weeks see the spores thicken and the tunnels close in. When the light finally reaches the roots, Sporecrown withers \u2014 and the Underbright breathes again.",
+      "must_include": [
+        "Emberlight scorching the spore clouds",
+        "steady effort as sparks gathering in the Embershards",
+        "reference to specific player accomplishments",
+        "Sporecrown withering at the roots",
+        "each player gets a named moment",
+        "the Underbright breathing again"
+      ],
+      "tone": "Slow, stubborn victory. A fire that has to be kept lit in the dark."
+    },
+    {
+      "week": 18,
+      "chapter": 25,
+      "title": "The Crystal Mimic",
+      "image": "/images/chapters/the-crystal-mimic.webp",
+      "type": "boss_introduction",
+      "scaffold": "Deeper in the Underbright, the Emberbearers find a cavern that glitters like a treasure vault: every surface crusted with what looks like crystallized Emberlight, beautiful and warm and calling to them. It is a lie. The Crystal Mimic wears the shape of Emberlight to lure explorers into its jaws, and the prettiest light in the cavern is the one with teeth. The Emberbearers must learn to tell true light from false \u2014 and the only light they can trust is the one they carry themselves.",
+      "must_include": [
+        "the cavern glittering with false crystallized Emberlight",
+        "the Mimic as a lure with teeth",
+        "nothing underground is what it seems",
+        "learning to tell true light from false",
+        "trusting the Emberlight they carry"
+      ],
+      "tone": "Glittering and treacherous. The prettiest thing in the dark is the one with teeth."
+    },
+    {
+      "week": 19,
+      "chapter": 26,
+      "title": "Gloomweaver Prime",
+      "image": "/images/chapters/gloomweaver-prime.webp",
+      "type": "boss_introduction",
+      "scaffold": "The tunnels open into a cavern system strung with webs \u2014 not of silk, but of pure lethargy, gray and heavy, sagging between the rocks. Gloomweaver Prime waits at the center: a spider the size of a house, the largest of the Gloom Weavers, patient as stone. Its webs do not catch the body. They catch the will. The Emberbearers feel their steps slow and their purpose blur with every strand they pass, and the only way through is sustained effort \u2014 strand by strand, deed by deed, until the great web begins to fray.",
+      "must_include": [
+        "Gloomweaver Prime as a house-sized spider",
+        "webs of pure lethargy across the cavern system",
+        "the webs catching the will, not the body",
+        "sustained effort severing the web strand by strand"
+      ],
+      "tone": "Patient dread. The trap is already set \u2014 you are already in it."
+    },
+    {
+      "week": 20,
+      "chapter": 27,
+      "title": "The Depth Warden",
+      "image": "/images/chapters/the-depth-warden.webp",
+      "type": "arc_finale",
+      "scaffold": "At the deepest passage of the Underbright, the Emberbearers meet the Depth Warden \u2014 a sentient darkness that speaks in complete sentences, calm and courteous and utterly without mercy. It guards the deepest passage, and it asks questions the Emberbearers must answer with their actions, not words. There is no trick and no shortcut: the week's deeds are the answer. If the Emberbearers have stood steady all arc \u2014 through spores, false light, and the great web \u2014 the Warden considers their deeds, nods once, and parts like a curtain, revealing a passage carved in living light. The Chronicler appears, writing in golden light: 'The Underbright breathes again. But the Hollow King grows impatient. The Emberbearers must not rest long.' A new path opens: back up to the Heartwood, where the Hollow King moves on Hearthhold itself.",
+      "must_include": [
+        "the Depth Warden as a sentient darkness that speaks in complete sentences",
+        "questions answered with actions, not words",
+        "the week's deeds as the answer",
+        "the Warden parting like a curtain",
+        "the passage carved in living light",
+        "The Chronicler's arc-ending note",
+        "transition hint to Arc 6: the Siege of Hearthhold",
+        "each player gets a heroic named moment"
+      ],
+      "tone": "Quiet and immense. The deepest dark in the world, answered not with words but with deeds."
     }
   ]
 }
