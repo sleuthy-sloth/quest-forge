@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import type { Database } from '@/types/database'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
 import { withApiMiddleware, sanitizeBody } from '@/lib/api/middleware'
@@ -188,7 +189,10 @@ export async function PATCH(request: NextRequest) {
   }
 
   const sanitizedUpdates = sanitizeBody(result.data as Record<string, unknown>, ['title', 'description', 'quest_flavor_text'])
-  const { id, ...updates } = sanitizedUpdates as { id: string; [key: string]: unknown }
+  // Cast to the generated Update type: supabase-js 2.120 rejects loose
+  // key/value records with excess-property checks. sanitizeBody has already
+  // whitelisted the keys to chore columns.
+  const { id, ...updates } = sanitizedUpdates as { id: string } & Database['public']['Tables']['chores']['Update']
 
   const { data, error } = await supabase
     .from('chores')
