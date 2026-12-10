@@ -299,6 +299,18 @@ export default function SettingsPage() {
       <PageDivider>About</PageDivider>
       <div className="qf-ornate-panel" style={{ padding: 18, marginBottom: 40 }}>
         <Link
+          href="/dashboard/privacy"
+          style={{
+            display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.6rem 0',
+            borderBottom: '1px solid var(--qf-rule)', fontFamily: 'var(--font-heading), Cinzel, serif',
+            fontSize: 13, color: 'var(--qf-gold-300)', textDecoration: 'none',
+          }}
+        >
+          <span>◆</span>
+          <span>Privacy &amp; Your Children&rsquo;s Data</span>
+          <span style={{ marginLeft: 'auto', fontSize: 11, opacity: 0.45 }}>›</span>
+        </Link>
+        <Link
           href="/dashboard/settings/about"
           style={{
             display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.6rem 0',

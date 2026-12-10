@@ -35,6 +35,7 @@ const NAV = [
   { href: '/dashboard/loot',         label: 'Loot Emporium', sub: 'Rewards' },
   { href: '/dashboard/redemptions',  label: 'Vouchers',      sub: 'Redeemed loot' },
   { href: '/dashboard/story',        label: 'Chronicle',     sub: 'Story arc' },
+  { href: '/dashboard/privacy',      label: 'Privacy',       sub: 'Your children’s data' },
   { href: '/dashboard/settings',     label: 'Settings',      sub: '' },
 ] as const
 
