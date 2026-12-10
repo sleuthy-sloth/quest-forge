@@ -279,6 +279,87 @@
         "each player gets a heroic named moment"
       ],
       "tone": "Epic conclusion to the mountain arc. The earth itself was wounded, and the Emberbearers healed it."
+    },
+    {
+      "week": 13,
+      "chapter": 18,
+      "title": "The Phantom Stag",
+      "image": "/images/chapters/the-phantom-stag.webp",
+      "type": "boss_introduction",
+      "scaffold": "The nomadic clans of the Dustmere send word to Hearthhold: the Cinderstag herds are vanishing. The grass still ripples gold, but the herds walk east in a trance, following a skeletal stag with antlers of bare gray bone. Duskrunner, the Phantom Stag, was once the brightest of the herd \u2014 a Cinderstag drained of its fire, now leading the others toward the Ashlands. The Emberbearers ride out across the plains to find him before the last of the herds is lost.",
+      "must_include": [
+        "Duskrunner, the Phantom Stag",
+        "Cinderstag herds walking east",
+        "nomadic clans' warning",
+        "antlers of bare gray bone",
+        "the pull toward the Ashlands"
+      ],
+      "tone": "Mournful and urgent. A beloved creature turned hollow, and a herd following it into the dark."
+    },
+    {
+      "week": 13,
+      "chapter": 19,
+      "title": "The Stag's Last Light",
+      "image": "/images/chapters/the-stags-last-light.webp",
+      "type": "boss_battle",
+      "scaffold": "The Emberbearers corner Duskrunner at the edge of the Ashlands. He does not charge \u2014 he stands, hollow and waiting, as if he has already accepted the dark. Steady chores and steady learning are the only answer: each completed deed is a spark, and the sparks gather in the Embershards until the light is too bright to ignore. Emberlight flows into Duskrunner's hollow frame. Fire returns to his antlers, gold and alive. He bows once to the Emberbearers, then gallops home to his herd.",
+      "must_include": [
+        "Duskrunner cornered at the Ashlands' edge",
+        "steady effort as sparks",
+        "fire returning to the antlers",
+        "the bow before he gallops home"
+      ],
+      "tone": "Tender triumph. The victory is a rescue, not a kill."
+    },
+    {
+      "week": 14,
+      "chapter": 20,
+      "title": "The Singing Dust",
+      "image": "/images/chapters/the-singing-dust.webp",
+      "type": "boss_introduction",
+      "scaffold": "Twelve columns of gray dust rise over the Dustmere, spinning slowly, singing a droning song that makes the head heavy and the limbs slow. Where they pass, the grass dies and the air smells of nothing at all. The Dust Devil Choir does not chase the Emberbearers \u2014 it waits, humming, while the plains go numb around it. Professor Ignis warns that the song feeds on stillness: only active learning and real effort can break the formation.",
+      "must_include": [
+        "the twelve spinning dust columns",
+        "the numbing drone",
+        "grass dying beneath them",
+        "the air smelling of nothing",
+        "Ignis's warning that stillness feeds the song"
+      ],
+      "tone": "Eerie and drowsy. A threat that lulls you instead of frightening you."
+    },
+    {
+      "week": 15,
+      "chapter": 21,
+      "title": "The Branded Nomad",
+      "image": "/images/chapters/the-branded-nomad.webp",
+      "type": "boss_introduction",
+      "scaffold": "A nomad walks into the Emberbearers' camp at dusk, gray lines crawling across his skin like cracks in dry earth. Kael the Branded carries the Hollow's mark, and it spreads a little each day. He does not beg for help \u2014 he fights the heroes, because he believes he is already lost and wants it over with. Elder Maren's words return: no one is beyond help. The Emberbearers do not destroy Kael. They reach him, and their combined Emberlight pushes the gray marks back to his palms, where they crystallize into harmless stones. He falls to his knees, free.",
+      "must_include": [
+        "Kael the Branded",
+        "gray lines spreading on his skin",
+        "his belief that he is already lost",
+        "the rescue, not the kill",
+        "marks crystallizing into stones in his palms"
+      ],
+      "tone": "Heavy with compassion. The hardest battle is the one you refuse to win by hurting someone."
+    },
+    {
+      "week": 16,
+      "chapter": 22,
+      "title": "The Grazefire",
+      "image": "/images/chapters/the-grazefire.webp",
+      "type": "arc_finale",
+      "scaffold": "The Grazefire comes at night \u2014 a wildfire made of anti-Emberlight, burning cold across the Dustmere Plains. It consumes without heat, leaving everything gray and still. The nomadic clans flee before it; the Cinderstag herds scatter. This is the arc's greatest test, and it asks for everything: sustained effort from every Emberbearer, all week, no shortcuts. The heroes stand at the fire's edge and pour everything they have into their Embershards. True fire meets false fire. The Grazefire screams \u2014 and goes out. The Chronicler appears, writing in golden light: 'The plains remember warmth again. But the Hollow King grows impatient. The Emberbearers must not rest long.' A new path opens: down into the Underbright.",
+      "must_include": [
+        "the Grazefire as cold anti-Emberlight fire",
+        "the plains burning gray",
+        "the arc's greatest test: sustained effort all week",
+        "true fire meeting false fire",
+        "The Chronicler's arc-ending note",
+        "transition hint to Arc 5: the Underbright",
+        "each player gets a heroic named moment"
+      ],
+      "tone": "Epic conclusion to the plains arc. The fire that gives no warmth, beaten by the fire that does."
     }
   ]
 }
