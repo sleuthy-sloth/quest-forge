@@ -760,6 +760,86 @@
       "tone": "Epic conclusion to the memory arc. The deepest truth is a choice \u2014 and the next test is yourselves.",
       "type": "arc_finale",
       "week": 36
+    },
+    {
+      "chapter": 48,
+      "image": "/images/chapters/the-shadow-self.webp",
+      "must_include": [
+        "the Emberbearers facing themselves after the Memory Keeper's Lock",
+        "the Shadow Self as a dark mirror of each Emberbearer, embodying their doubts",
+        "each hero facing their own shadow",
+        "only their companions' efforts can weaken a shadow",
+        "only deeds, not lessons, deal damage this week"
+      ],
+      "scaffold": "The Memory Keeper's Lock is open, and the truth is known \u2014 but knowing is not the end. The path leads to a hall of mirrors, and waiting there is the Shadow Self: a dark mirror of each Emberbearer, embodying their doubts. Each hero must face their own shadow \u2014 the one that says they are not strong enough, not clever enough, not worthy of the light. And the cruelest part: a hero cannot weaken their own shadow. Only their companions' efforts can do that. Only deeds count this week \u2014 no lessons, no study, only the work of hands and hearts, done for each other.",
+      "title": "The Shadow Self",
+      "tone": "Unsettling and intimate. The enemy is your own doubt \u2014 and only your friends can fight it.",
+      "type": "boss_introduction",
+      "week": 37
+    },
+    {
+      "chapter": 49,
+      "image": "/images/chapters/no-one-fights-alone.webp",
+      "must_include": [
+        "the battle as companions weakening each other's shadows through deeds",
+        "each hero's shadow dissolving as their companions' efforts prove they are not alone",
+        "the shadows dissolving together",
+        "the lesson that no one fights alone"
+      ],
+      "scaffold": "The battle against the Shadow Self is fought sideways: each Emberbearer fights not their own shadow, but their companion's. Every deed is a hand reaching across the hall of mirrors \u2014 a chore done for someone else, a burden lifted, a word of courage spoken at the right moment. With each one, a shadow thins, flickers, and dissolves. The shadows cannot stand against heroes who fight for each other. As the last shadow fades, the hall of mirrors goes quiet, and the Emberbearers stand together in the light they made for one another. No one fights alone.",
+      "title": "No One Fights Alone",
+      "tone": "Warm and fierce. Shadows dissolve when heroes fight for each other.",
+      "type": "boss_battle",
+      "week": 37
+    },
+    {
+      "chapter": 50,
+      "image": "/images/chapters/the-mirror-hollow.webp",
+      "must_include": [
+        "the shadows reforming, merged into a single entity",
+        "the Mirror Hollow reflecting every Emberbearer at their worst",
+        "only lessons and knowledge dealing damage this week \u2014 knowledge alone can shatter a mirror",
+        "the mirror shattering as the Emberbearers know themselves better"
+      ],
+      "scaffold": "The shadows are gone \u2014 but they were only the beginning. In the next hall, they reform, merged into a single entity: the Mirror Hollow, reflecting every Emberbearer at their worst, all at once. It knows every doubt, every mistake, every moment they wish they could take back. Deeds cannot touch it \u2014 it is made of reflection, not flesh. Only lessons can shatter a mirror: knowledge, understanding, the hard-won truth about who they are. With every lesson learned, a crack spreads across the Mirror Hollow, until at last it shatters. The Emberbearers stand taller, knowing themselves better than before.",
+      "title": "The Mirror Hollow",
+      "tone": "Sharp and knowing. A mirror only breaks when you truly see yourself.",
+      "type": "boss_introduction",
+      "week": 38
+    },
+    {
+      "chapter": 51,
+      "image": "/images/chapters/the-divide.webp",
+      "must_include": [
+        "the Divide as a chasm separating the Emberbearers",
+        "the heroes working from opposite sides",
+        "building a bridge of light, deed by deed and lesson by lesson",
+        "the bridge meeting in the middle",
+        "the Divide sealing behind them as they cross"
+      ],
+      "scaffold": "Beyond the shattered mirror, the path breaks. The Divide is a chasm that separates the Emberbearers \u2014 one on each side, unable to reach each other, unable to fight together. The only way across is to build it: a bridge of light, raised deed by deed and lesson by lesson, from both sides at once. Each side must trust the other to meet them in the middle. And they do. The bridge meets, the Emberbearers cross to each other, and the Divide seals behind them \u2014 because a gap that has been bridged by trust does not open again.",
+      "title": "The Divide",
+      "tone": "Patient and trusting. A bridge built from both sides, meeting in the middle.",
+      "type": "boss_introduction",
+      "week": 39
+    },
+    {
+      "chapter": 52,
+      "image": "/images/chapters/the-reunions-test.webp",
+      "must_include": [
+        "the Reunion's Test as a challenge needing perfect coordination",
+        "every hero contributing their own strengths",
+        "together, more than the sum of their parts",
+        "the path to the endgame opening",
+        "The Chronicler's arc-ending note",
+        "transition hint to Arc 11: the Four Generals \u2014 Apathy, Ignorance, Discord, and Decay \u2014 waiting ahead",
+        "each player gets a heroic named moment"
+      ],
+      "scaffold": "Reunited, the Emberbearers face one final test of this arc: the Reunion's Test, a challenge that can only be overcome through perfect coordination. No single hero can do it \u2014 every one of them must contribute their own strengths, at the right moment, in the right way. The deeds and the lessons interlock like gears, and together the Emberbearers are more than the sum of their parts. They pass. And as they do, the path ahead opens \u2014 the path to the endgame. The Chronicler appears, writing in golden light: 'You have faced your shadows, your mirrors, and the distance between you \u2014 and you are still together. But ahead wait the Four Generals of the Hollow: Apathy, Ignorance, Discord, and Decay. They are the last wall before the end.'",
+      "title": "The Reunion's Test",
+      "tone": "Epic conclusion to the shadow arc. Together, more than the sum of their parts.",
+      "type": "arc_finale",
+      "week": 40
     }
   ]
 }
