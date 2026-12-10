@@ -43,6 +43,9 @@ export type Database = {
           household_id: string
           id: string
           player_id: string
+          reject_reason: string | null
+          rejected_at: string | null
+          rejected_by: string | null
           verified: boolean
           verified_at: string | null
           xp_awarded: number
@@ -54,6 +57,9 @@ export type Database = {
           household_id: string
           id?: string
           player_id: string
+          reject_reason?: string | null
+          rejected_at?: string | null
+          rejected_by?: string | null
           verified?: boolean
           verified_at?: string | null
           xp_awarded?: number
@@ -65,6 +71,9 @@ export type Database = {
           household_id?: string
           id?: string
           player_id?: string
+          reject_reason?: string | null
+          rejected_at?: string | null
+          rejected_by?: string | null
           verified?: boolean
           verified_at?: string | null
           xp_awarded?: number
@@ -87,6 +96,13 @@ export type Database = {
           {
             foreignKeyName: "chore_completions_player_id_fkey"
             columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "chore_completions_rejected_by_fkey"
+            columns: ["rejected_by"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]

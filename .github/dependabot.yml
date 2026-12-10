@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # Proposes lockfile updates on GitHub's side — this is how the
+  # zod / ws / baseline-browser-mapping advisories from the audit
+  # workflow get fixed without a local npm install.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10

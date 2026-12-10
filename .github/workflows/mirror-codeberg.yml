@@ -44,4 +44,8 @@ jobs:
           CODEBERG_REPO: ${{ vars.CODEBERG_REPO }}
         run: |
           git remote add codeberg "$CODEBERG_REPO"
-          git push --mirror codeberg
+          # Explicit refspecs, not --mirror: on a PR checkout there is no local
+          # main, so --mirror would try to delete Codeberg's main and would push
+          # origin/* remote-tracking refs as branches. No --prune for the same
+          # reason; pruning is a separate decision.
+          git push codeberg 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'

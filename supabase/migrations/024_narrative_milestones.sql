@@ -13,10 +13,16 @@ CREATE TABLE IF NOT EXISTS lore_milestones (
 ALTER TABLE lore_milestones ENABLE ROW LEVEL SECURITY;
 
 -- Policies
+-- DROP IF EXISTS: this migration was applied to the live project outside
+-- the CLI (see docs/DB_STATE.md), so replaying it — Supabase preview
+-- branching, or `db push` against that project — must not fail on
+-- policies that already exist.
+DROP POLICY IF EXISTS "Players can view their own milestones" ON lore_milestones;
 CREATE POLICY "Players can view their own milestones"
   ON lore_milestones FOR SELECT
   USING (auth.uid() = player_id);
 
+DROP POLICY IF EXISTS "GMs can manage all milestones in their household" ON lore_milestones;
 CREATE POLICY "GMs can manage all milestones in their household"
   ON lore_milestones FOR ALL
   USING (

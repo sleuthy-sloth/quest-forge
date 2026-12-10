@@ -191,7 +191,7 @@ export default function LandingPage() {
             <span className="font-heading text-2xl tracking-[0.2em] text-[#c9a84c] uppercase">Quest Forge</span>
           </div>
           <p className="font-body text-sm text-[#b09a6e]/40 max-w-sm">
-            Built with love and the fire of Emberlight, for one family's kitchen table.
+            Built with love and the fire of Emberlight, for one family&rsquo;s kitchen table.
             © 2026 Quest Forge.
           </p>
           <div className="flex gap-8">
