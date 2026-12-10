@@ -7,14 +7,17 @@ import { logError } from '@/lib/errorMonitoring'
 
 const Schema = z.object({
   completionId: z.string().uuid('completionId must be a valid UUID'),
+  reason: z.string().max(500).optional().nullable(),
 })
 
 /**
  * POST /api/chores/reject
  *
- * Rejects a pending chore completion by deleting the row.
- * No audit trail is kept. The player can resubmit the chore.
- * The optional reject reason (if any) is UI-only and is never sent here.
+ * Rejects a pending chore completion by keeping the row and marking it
+ * rejected (rejected_at + reject_reason + rejected_by). The player sees
+ * the reason on the quest card and can resubmit. Rejected rows never award
+ * XP: the handle_chore_verified trigger only fires on the verified
+ * false -> true transition, and the approve path refuses rejected rows.
  *
  * Protected: GM role required.
  */
@@ -49,22 +52,30 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: result.error.issues[0].message }, { status: 400 })
   }
 
-  const { completionId } = result.data
+  const { completionId, reason } = result.data
 
-  const { data: deleted, error } = await supabase
+  // Keep the row: mark it rejected instead of deleting it, so the player
+  // sees why and the rejection is on the record. verified stays false, so
+  // the award trigger (verified false -> true only) does not fire.
+  const { data: rejected, error } = await supabase
     .from('chore_completions')
-    .delete()
+    .update({
+      rejected_at: new Date().toISOString(),
+      reject_reason: reason?.trim() ? reason.trim() : null,
+      rejected_by: user.id,
+    })
     .eq('id', completionId)
     .eq('household_id', profile.household_id)
     .eq('verified', false)
+    .is('rejected_at', null)
     .select('id')
 
   if (error) {
-    logError(new Error(error.message), { context: 'reject delete error', code: error.code })
+    logError(new Error(error.message), { context: 'reject update error', code: error.code })
     return NextResponse.json({ error: 'Failed to reject completion.' }, { status: 500 })
   }
 
-  if (!deleted || deleted.length === 0) {
+  if (!rejected || rejected.length === 0) {
     return NextResponse.json(
       { error: 'Completion not found, already approved, or already rejected.' },
       { status: 404 }

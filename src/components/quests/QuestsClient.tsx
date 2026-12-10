@@ -8,7 +8,7 @@ import AvatarPreview from '@/components/avatar/AvatarPreview'
 
 type Difficulty = 'easy' | 'medium' | 'hard' | 'epic'
 type Recurrence  = 'once' | 'daily' | 'weekly' | 'monthly'
-type QuestState  = 'available' | 'pending' | 'verified'
+type QuestState  = 'available' | 'pending' | 'verified' | 'rejected'
 
 interface Chore {
   id: string
@@ -29,6 +29,8 @@ interface Completion {
   xp_awarded: number
   gold_awarded: number
   completed_at: string
+  rejected_at: string | null
+  reject_reason: string | null
 }
 
 interface QuestCard extends Chore {
@@ -75,7 +77,7 @@ function getPeriodStart(rec: Recurrence): Date {
   }
 }
 
-const STATE_ORDER: Record<QuestState, number> = { pending: 0, available: 1, verified: 2 }
+const STATE_ORDER: Record<QuestState, number> = { pending: 0, rejected: 1, available: 1, verified: 2 }
 
 function buildCards(chores: Chore[], completions: Completion[]): QuestCard[] {
   return chores
@@ -84,7 +86,7 @@ function buildCards(chores: Chore[], completions: Completion[]): QuestCard[] {
       const rel    = completions.find(
         c => c.chore_id === chore.id && new Date(c.completed_at) >= cutoff,
       ) ?? null
-      const state: QuestState = rel ? (rel.verified ? 'verified' : 'pending') : 'available'
+      const state: QuestState = rel ? (rel.verified ? 'verified' : rel.rejected_at ? 'rejected' : 'pending') : 'available'
       return { ...chore, state, completion: rel }
     })
     .sort((a, b) => STATE_ORDER[a.state] - STATE_ORDER[b.state])
@@ -164,9 +166,10 @@ export default function QuestsClient({ userId, householdId, initialAvatarConfig 
         .order('created_at', { ascending: false }),
       supabase
         .from('chore_completions')
-        .select('id, chore_id, verified, xp_awarded, gold_awarded, completed_at')
+        .select('id, chore_id, verified, xp_awarded, gold_awarded, completed_at, rejected_at, reject_reason')
         .eq('household_id', householdId)
-        .eq('player_id', userId),
+        .eq('player_id', userId)
+        .order('completed_at', { ascending: false }),
     ])
     setChores((choreData ?? []) as Chore[])
     setCompletions((completionData ?? []) as Completion[])
@@ -187,7 +190,7 @@ export default function QuestsClient({ userId, householdId, initialAvatarConfig 
         xp_awarded:   chore.xp_reward,
         gold_awarded: chore.gold_reward,
       })
-      .select('id, chore_id, verified, xp_awarded, gold_awarded, completed_at')
+      .select('id, chore_id, verified, xp_awarded, gold_awarded, completed_at, rejected_at, reject_reason')
       .single()
     if (!error && data) {
       setCompletions(prev => [...prev, data as Completion])
@@ -279,6 +282,7 @@ export default function QuestsClient({ userId, householdId, initialAvatarConfig 
               const stateGlow =
                 card.state === 'pending'  ? { border: 'rgba(251,191,36,0.4)',  shadow: '0 0 24px rgba(251,191,36,0.10)', tint: 'rgba(251,191,36,0.025)' } :
                 card.state === 'verified' ? { border: 'rgba(46,184,92,0.35)',  shadow: '0 0 24px rgba(46,184,92,0.09)',  tint: 'rgba(46,184,92,0.025)'  } :
+                card.state === 'rejected' ? { border: 'rgba(230,100,90,0.4)',  shadow: '0 0 24px rgba(230,100,90,0.10)', tint: 'rgba(230,100,90,0.025)' } :
                                             { border: 'rgba(201,168,76,0.15)', shadow: '0 2px 8px rgba(0,0,0,0.45)',     tint: 'transparent' }
 
               return (
@@ -318,6 +322,11 @@ export default function QuestsClient({ userId, householdId, initialAvatarConfig 
                               Verified ✓
                             </span>
                           )}
+                          {card.state === 'rejected' && (
+                            <span style={{ fontFamily: 'var(--font-pixel), monospace', fontSize: '0.36rem', imageRendering: 'pixelated', padding: '2px 6px', borderRadius: 2, background: 'rgba(230,100,90,0.12)', border: '1px solid rgba(230,100,90,0.45)', color: 'rgba(230,100,90,0.9)', flexShrink: 0, whiteSpace: 'nowrap' }}>
+                              Sent Back
+                            </span>
+                          )}
                         </div>
                         <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
                           <span style={{ fontFamily: 'var(--font-pixel), monospace', fontSize: '0.36rem', imageRendering: 'pixelated', padding: '1px 5px', borderRadius: 2, background: diff.bg, border: `1px solid ${diff.border}`, color: diff.color }}>
@@ -338,6 +347,13 @@ export default function QuestsClient({ userId, householdId, initialAvatarConfig 
                       {card.quest_flavor_text && card.quest_flavor_text !== card.description && (
                         <p style={{ fontFamily: 'var(--font-body), serif', fontSize: '0.73rem', color: 'rgba(200,215,255,0.28)', fontStyle: 'italic', marginTop: '0.4rem', lineHeight: 1.55 }}>
                           {card.quest_flavor_text}
+                        </p>
+                      )}
+                      {card.state === 'rejected' && (
+                        <p style={{ fontFamily: 'var(--font-body), serif', fontSize: '0.78rem', color: 'rgba(230,150,140,0.9)', marginTop: '0.5rem', lineHeight: 1.55 }}>
+                          {card.completion?.reject_reason
+                            ? `The Game Master sent this back: “${card.completion.reject_reason}”`
+                            : 'The Game Master sent this back. Give it another go.'}
                         </p>
                       )}
                     </div>
@@ -366,7 +382,7 @@ export default function QuestsClient({ userId, householdId, initialAvatarConfig 
                     </div>
 
                     {/* Action area */}
-                    {card.state === 'available' && (
+                    {(card.state === 'available' || card.state === 'rejected') && (
                       <button
                         className="complete-btn"
                         onClick={() => handleComplete(card)}

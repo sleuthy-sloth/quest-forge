@@ -53,18 +53,20 @@ export async function POST(request: Request) {
   const { completionId } = result.data
 
   // Fetch completion + parent chore rewards in one query.
-  // The .eq('verified', false) guard prevents double-approval.
+  // The .eq('verified', false) guard prevents double-approval, and
+  // .is('rejected_at', null) keeps rejected rows out of the approve path.
   const { data: completion, error: fetchError } = await supabase
     .from('chore_completions')
     .select('id, chores!chore_id(xp_reward, gold_reward)')
     .eq('id', completionId)
     .eq('household_id', profile.household_id)
     .eq('verified', false)
+    .is('rejected_at', null)
     .single()
 
   if (fetchError || !completion) {
     return NextResponse.json(
-      { error: 'Completion not found or already approved.' },
+      { error: 'Completion not found, already approved, or already rejected.' },
       { status: 404 }
     )
   }
@@ -78,6 +80,7 @@ export async function POST(request: Request) {
   // The handle_chore_verified trigger fires here and awards xp/gold/boss damage.
   // .eq('verified', false) closes the TOCTOU window: two concurrent approvals
   // for the same row both pass the SELECT, but only the first UPDATE matches.
+  // .is('rejected_at', null) keeps rejected rows unapprovable.
   const { data: updated, error: updateError } = await supabase
     .from('chore_completions')
     .update({
@@ -89,6 +92,7 @@ export async function POST(request: Request) {
     .eq('id', completionId)
     .eq('household_id', profile.household_id)
     .eq('verified', false)
+    .is('rejected_at', null)
     .select('id')
 
   if (updateError) {
@@ -98,7 +102,7 @@ export async function POST(request: Request) {
 
   if (!updated || updated.length === 0) {
     return NextResponse.json(
-      { error: 'Completion not found or already approved.' },
+      { error: 'Completion not found, already approved, or already rejected.' },
       { status: 409 }
     )
   }

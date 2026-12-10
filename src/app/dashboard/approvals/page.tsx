@@ -89,6 +89,7 @@ export default function ApprovalQueuePage() {
       `)
       .eq('household_id', hid)
       .eq('verified', false)
+      .is('rejected_at', null)
       .order('completed_at', { ascending: true })
 
     if (error) {
@@ -213,7 +214,7 @@ export default function ApprovalQueuePage() {
     const res = await fetch('/api/chores/reject', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ completionId: id }),
+      body: JSON.stringify({ completionId: id, reason: rejectReasons[id]?.trim() || null }),
     })
 
     if (!res.ok) {
@@ -226,11 +227,20 @@ export default function ApprovalQueuePage() {
     setRejectReasons(r => { const next = { ...r }; delete next[id]; return next })
   }
 
+  // Totals for the batch-approve label + completion toast. Approve re-derives
+  // rewards from the parent chore, so xp_reward is what each grant will be.
+  const batchTotalXp = pending.reduce((s, p) => s + (p.chores?.xp_reward ?? 0), 0)
+  const batchTotalGold = pending.reduce((s, p) => s + (p.chores?.gold_reward ?? 0), 0)
+
   // ── Batch approve all ──
   async function batchApproveAll() {
     if (!householdId) return
     const ids = pending.map(p => p.id)
     if (ids.length === 0) return
+
+    // Capture totals now: pending shrinks as items are approved.
+    const totalXp = batchTotalXp
+    const totalGold = batchTotalGold
 
     setBatchProgress({ current: 0, total: ids.length })
     let errors = 0
@@ -246,7 +256,7 @@ export default function ApprovalQueuePage() {
     setBatchProgress(null)
 
     if (errors === 0) {
-      addToast('All quests approved!', 'success')
+      addToast(`All quests approved! +${totalXp} XP, +${totalGold} GP awarded.`, 'success')
     } else {
       addToast(`Done. ${errors} approval${errors > 1 ? 's' : ''} failed.`, 'error')
     }
@@ -398,7 +408,7 @@ export default function ApprovalQueuePage() {
             >
               {batchProgress
                 ? `Approving ${batchProgress.current} of ${batchProgress.total}…`
-                : 'Batch Approve All'}
+                : `Batch Approve All · +${batchTotalXp} XP`}
             </button>
           </div>
         }
@@ -569,7 +579,7 @@ export default function ApprovalQueuePage() {
                         <input
                           className="aq-reject-input"
                           type="text"
-                          placeholder="Reason for rejection (optional, not saved)"
+                          placeholder="Reason for rejection (optional — the player will see it)"
                           value={rejectReasons[item.id] ?? ''}
                           onChange={e =>
                             setRejectReasons(r => ({ ...r, [item.id]: e.target.value }))

@@ -52,7 +52,7 @@ export interface UseChoresResult {
     goldReward: number,
   ) => Promise<{ data: SubmitChoreResult | null; error: string | null }>
   /**
-   * GM-facing: approve (verified=true) or reject (delete) a completion.
+   * GM-facing: approve (verified=true) or reject (rejected_at + reason) a completion.
    *
    * - Approve sets verified=true, xp_awarded, gold_awarded.
    *   The DB trigger `handle_chore_verified` fires on the UPDATE and
@@ -104,6 +104,7 @@ export function useChores(householdId: string | null): UseChoresResult {
         )
         .eq('household_id', householdId)
         .eq('verified', false)
+        .is('rejected_at', null)
         .order('completed_at', { ascending: false })
 
       if (fetchError) {
@@ -174,8 +175,10 @@ export function useChores(householdId: string | null): UseChoresResult {
         },
         (payload) => {
           if (!mountedRef.current) return
-          // Optimistically remove verified completions
-          if ((payload.new as any).verified && !(payload.old as any).verified) {
+          // Optimistically remove verified completions — and rejected ones,
+          // which are now kept as rows (rejected_at set) instead of deleted.
+          if (((payload.new as any).verified && !(payload.old as any).verified) ||
+            (payload.new as any).rejected_at) {
             setPendingCompletions(prev =>
               prev.filter(c => c.completionId !== (payload.new as any).id),
             )
@@ -238,6 +241,7 @@ export function useChores(householdId: string | null): UseChoresResult {
     async (
       completionId: string,
       approved: boolean,
+      reason?: string | null,
     ): Promise<{ error: string | null; xpAwarded: number; goldAwarded: number }> => {
       // Prevent double-click on this specific row
       setProcessingIds(prev => {
@@ -264,7 +268,11 @@ export function useChores(householdId: string | null): UseChoresResult {
           res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ completionId }),
+            body: JSON.stringify(
+              approved
+                ? { completionId }
+                : { completionId, reason: reason?.trim() || null },
+            ),
           })
         } catch (err) {
           // Network failure — re-insert into pending on failure
