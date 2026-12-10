@@ -31,9 +31,12 @@ jobs:
       - name: Start local Supabase
         run: |
           # This job and the E2E job can land on the same warm runner VM;
-          # both default to ports 54321-54323 and the second start fails
-          # with "address already in use". Shift this job's ports.
-          sed -i 's/port = 54321/port = 55421/; s/port = 54322/port = 55422/; s/port = 54323/port = 55423/' supabase/config.toml
+          # both default to ports 54321-54324 and the second start fails
+          # with "address already in use" (the inbucket mail port 54324
+          # was the one that collided). Shift every port this stack
+          # binds, and rename the project so container names don't
+          # collide with the E2E job's stack either.
+          sed -i 's/port = 54321/port = 55421/; s/port = 54322/port = 55422/; s/port = 54323/port = 55423/; s/port = 54324/port = 55424/; s/project_id = "quest-forge"/project_id = "quest-forge-isolation"/' supabase/config.toml
           supabase stop >/dev/null 2>&1 || true
           supabase start
 
@@ -42,7 +45,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies

@@ -15,13 +15,16 @@ on:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - name: Report production dependency vulnerabilities
+        # Step-level (not job-level) so the job/check stays green while
+        # findings remain: job-level continue-on-error still reports the
+        # check-run as failed. Dependabot proposes the fixes.
+        continue-on-error: true
         run: npm audit --omit=dev
