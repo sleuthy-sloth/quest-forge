@@ -83,7 +83,13 @@ export async function POST(request: Request) {
     .eq('id', profile!.household_id)
     .single()
 
-  const settings = { ...(household?.settings ?? {}), ai_story_enabled: result.data.enabled }
+  const currentSettings = household?.settings
+  const settings = {
+    ...(currentSettings && typeof currentSettings === 'object' && !Array.isArray(currentSettings)
+      ? currentSettings
+      : {}),
+    ai_story_enabled: result.data.enabled,
+  }
   const { error: updateError } = await admin
     .from('households')
     .update({ settings })
