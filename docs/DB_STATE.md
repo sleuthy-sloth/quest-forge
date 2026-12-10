@@ -70,11 +70,41 @@ story/advance-week, story/generate-opening).
 3. `CREATE OR REPLACE FUNCTION purchase_reward` — live definition reproduced
    from `pg_get_functiondef` with an identity guard added.
 
+## Applied by 2026-12-10 (verified live via the Management API)
+
+Migrations 028–032 are all applied and now tracked in
+`supabase_migrations.schema_migrations` (028 close_profiles_self_update,
+029 per_household_ai_quota, 030 per_week_boss_art, 031
+one_xp_per_academy_question, 032 rejection_reasons). The tracked history no
+longer understates the database for these.
+
+- **032 rejection_reasons** — verified live 2026-12-10: `chore_completions`
+  has `rejected_at timestamptz` / `reject_reason text` / `rejected_by uuid`,
+  all nullable, with FK `chore_completions_rejected_by_fkey` →
+  `profiles(id) ON DELETE SET NULL`, and the three column comments match the
+  migration file verbatim. Still to verify in the running app (manual,
+  needs real GM/child accounts): reject with a reason, the reason shows on
+  the player's quest card, the approval queue excludes the rejected row,
+  and approve of the same row is refused.
+- **030 per_week_boss_art** — applied live: 104 of 106 `story_chapters`
+  rows carry a `boss_sprite_config.image` path (52 distinct paths under
+  `/images/bosses/`). 51 of the 52 paths exist in `public/images/bosses/`
+  on main; the last one (`theembersquestion.webp`) only existed as the
+  alias `embersquestion.webp` and is renamed to the DB's name in this PR.
+  Boss art for most chapters is still placeholder-to-be-generated (see the
+  generation kit added in the boss-art overhaul commits).
+- **024 narrative_milestones** — applied outside the CLI, intentionally
+  left that way: the live `lore_milestones` table predates CLI tracking and
+  the repo's 024 edit (idempotency fix, #47) only makes the file safe to
+  replay. An empty-database replay of every recorded migration runs in CI
+  on each PR (the isolation job's `db reset`), which is the practical
+  proof the replay works; the "Supabase Preview" check stays skipped until
+  a preview-branch integration is configured.
+
 ## Follow-ups this record creates
 
 - Audit which other ad-hoc SQL exists on the project but in no migration file
   (the 019b-style gap). Compare `pg_proc`/`pg_trigger`/`pg_policies` against
   the repo before trusting a fresh-clone migration replay (T6).
-- Decide whether 024/025 should be applied or retired.
 - The recorded migration list can never be reconciled for 026/027 without
   inserting fake records; `docs/DB_STATE.md` is the source of truth instead.
