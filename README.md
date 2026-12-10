@@ -15,9 +15,12 @@ Quest Forge is a family progression app built on Next.js and Supabase. Parents r
 
 ## Teaser
 
-<video src="https://raw.githubusercontent.com/sleuthy-sloth/quest-forge/main/public/videos/quest-forge-teaser.mp4" poster="https://raw.githubusercontent.com/sleuthy-sloth/quest-forge/main/public/images/landing/hero.webp" controls width="100%"></video>
+<video poster="https://raw.githubusercontent.com/sleuthy-sloth/quest-forge/main/public/images/landing/hero.webp" controls width="100%">
+  <source src="https://raw.githubusercontent.com/sleuthy-sloth/quest-forge/main/public/videos/quest-forge-teaser.mp4" type="video/mp4; codecs=hevc">
+  <source src="https://raw.githubusercontent.com/sleuthy-sloth/quest-forge/main/public/videos/quest-forge-teaser-h264.mp4" type="video/mp4; codecs=avc1.42E01E">
+</video>
 
-[Watch the official teaser](public/videos/quest-forge-teaser.mp4) — 50 seconds: the Hollow, the chores, the bosses, and the Emberlight.
+[Watch the official teaser](public/videos/quest-forge-teaser.mp4) — 50 seconds: the Hollow, the chores, the bosses, and the Emberlight. (Also available as [H.264](public/videos/quest-forge-teaser-h264.mp4) for browsers that don't play HEVC.)
 
 ---
 
