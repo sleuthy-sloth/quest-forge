@@ -681,6 +681,85 @@
       "tone": "Epic conclusion to the Court arc. Power offered, power refused \u2014 and a door opening deeper.",
       "type": "arc_finale",
       "week": 32
+    },
+    {
+      "chapter": 43,
+      "image": "/images/chapters/the-first-forgetting.webp",
+      "must_include": [
+        "the door behind the Hollow Throne leading down into Embervale's oldest memories",
+        "the First Forgetting as a manifestation of Embervale's oldest wound",
+        "the first time Embervale's people stopped tending the Emberlight",
+        "the wound as a fading, graying memory that resists being seen",
+        "the Emberbearers choosing to witness what others turned away from"
+      ],
+      "scaffold": "The door behind the Hollow Throne leads down \u2014 not into a dungeon, but into memory itself. Below the Court lies Embervale's oldest wound, and waiting there is the First Forgetting: a manifestation of the first time Embervale's people stopped tending the Emberlight. It is a graying, fading thing, a memory that resists being seen at all, because forgetting is easier than remembering what was lost. The Emberbearers could turn back. Instead they step forward, and choose to witness what everyone else turned away from.",
+      "title": "The First Forgetting",
+      "tone": "Gray and fading. The hardest thing to fight is the thing everyone chose to forget.",
+      "type": "boss_introduction",
+      "week": 33
+    },
+    {
+      "chapter": 44,
+      "image": "/images/chapters/the-memory-heals.webp",
+      "must_include": [
+        "the battle as witnessing and understanding, not fighting",
+        "deeds as acts of remembering \u2014 tending the light the way it was once tended",
+        "the First Forgetting being seen clearly for the first time",
+        "the memory healing as it is understood"
+      ],
+      "scaffold": "The First Forgetting cannot be fought \u2014 it can only be witnessed. Every deed is an act of remembering: a chore done the way the light was once tended, a promise kept the way it was once kept, a small kindness that says 'we have not forgotten.' As the Emberbearers witness the wound \u2014 the day the tending stopped, the reasons, the regret \u2014 the First Forgetting is seen clearly for the first time. And being seen, it heals. The gray fades, the memory warms, and the Emberlight burns a little brighter for having been remembered.",
+      "title": "The Memory Heals",
+      "tone": "Gentle and brave. Healing comes from witnessing, not from fighting.",
+      "type": "boss_battle",
+      "week": 33
+    },
+    {
+      "chapter": 45,
+      "image": "/images/chapters/the-broken-era.webp",
+      "must_include": [
+        "the Broken Era as an echo of a past war",
+        "Emberbearers of the past fighting each other instead of the Hollow",
+        "the warring echoes still replaying their old argument",
+        "the Emberbearers working together as the answer the echoes never found"
+      ],
+      "scaffold": "Deeper in the memory, the Emberbearers find the Broken Era: an echo of a past war, when Emberbearers fought each other instead of the Hollow. The warring echoes are still there, replaying their old argument \u2014 who was right, who failed first, who deserved the light more. The Emberbearers cannot settle the argument; no one ever could. But they can show the echoes something the old war never had: heroes working together, each deed building on the last, no one fighting alone. The warring echoes watch, and fall silent, at peace at last.",
+      "title": "The Broken Era",
+      "tone": "Sorrowful and hopeful. An old war ends not by winning, but by working together.",
+      "type": "boss_introduction",
+      "week": 34
+    },
+    {
+      "chapter": 46,
+      "image": "/images/chapters/the-unremembered.webp",
+      "must_include": [
+        "the Unremembered as heroes who were forgotten",
+        "their stories lost and their sacrifices uncelebrated",
+        "their anger and sorrow at being forgotten",
+        "the Emberbearers learning the Unremembered's names",
+        "the ghosts smiling and dissolving into warm light, remembered at last"
+      ],
+      "scaffold": "Further down, the memory grows crowded with ghosts: the Unremembered \u2014 heroes who were forgotten, their stories lost, their sacrifices uncelebrated. They are angry and sorrowful, and they have every right to be. No one remembers their names. The Emberbearers do the only thing that can help: they listen, they learn the names, and they say them aloud. Each name is a deed, each deed a remembering. And remembered at last, the ghosts smile \u2014 and dissolve into warm light, carried home by the very people who refused to forget them.",
+      "title": "The Unremembered",
+      "tone": "Sorrowful, then warm. Every hero deserves a name spoken aloud.",
+      "type": "boss_introduction",
+      "week": 35
+    },
+    {
+      "chapter": 47,
+      "image": "/images/chapters/the-memory-keepers-lock.webp",
+      "must_include": [
+        "the Memory Keeper's Lock as a puzzle-boss guarding the deepest truth about Embervale's origin",
+        "the lock opening only through understanding, not force",
+        "the truth that Embervale was built on a choice \u2014 the choice to keep trying",
+        "The Chronicler's arc-ending note",
+        "transition hint to Arc 10: the Emberbearers must now face themselves \u2014 their own shadows, mirrors, and doubts",
+        "each player gets a heroic named moment"
+      ],
+      "scaffold": "At the bottom of the memory waits the Memory Keeper's Lock: a puzzle-boss guarding the deepest truth about Embervale's origin. It cannot be forced, broken, or tricked \u2014 it can only be opened through understanding. The Emberbearers must put together everything they have witnessed: the Forgetting, the Broken Era, the Unremembered. And when they do, the lock opens. Behind it is the truth: Embervale was not built on a victory, or a treasure, or a spell. It was built on a choice \u2014 the choice to keep trying. The Chronicler appears, writing in golden light: 'You know now what Embervale is made of. But knowing is not the end \u2014 next, you must face the ones who carry that choice. Yourselves.' The path leads on, toward the shadows the Emberbearers carry within.",
+      "title": "The Memory Keeper's Lock",
+      "tone": "Epic conclusion to the memory arc. The deepest truth is a choice \u2014 and the next test is yourselves.",
+      "type": "arc_finale",
+      "week": 36
     }
   ]
 }
