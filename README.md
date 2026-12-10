@@ -93,7 +93,7 @@ Key design choices:
 
 ## Getting started
 
-Requirements: Node.js 20 or later, and a Supabase project.
+Requirements: Node.js 22 or later, and a Supabase project.
 
 ```bash
 git clone https://github.com/sleuthy-sloth/quest-forge.git
