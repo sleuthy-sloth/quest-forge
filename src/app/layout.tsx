@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Press_Start_2P, Cinzel, Crimson_Text } from 'next/font/google'
 import { AuthProvider } from '@/lib/auth-context'
+import { MotionConfig } from 'framer-motion'
 import { Toaster } from 'sonner'
 import ToastListener from '@/components/ui/ToastListener'
 import AudioInit from '@/components/ui/AudioInit'
@@ -76,7 +77,7 @@ export default function RootLayout({
           />
           <ToastListener />
           <AudioInit />
-          {children}
+          <MotionConfig reducedMotion="user">{children}</MotionConfig>
         </AuthProvider>
       </body>
     </html>

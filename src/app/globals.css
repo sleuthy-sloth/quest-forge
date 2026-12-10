@@ -803,3 +803,22 @@ canvas.pixel,
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--qf-rule-strong), transparent);
 }
+
+/* ── Touch targets: 48px minimum on touch devices ───────────────────────── */
+@media (pointer: coarse) {
+  .px-btn {
+    min-height: 48px;
+  }
+}
+
+/* ── Reduced motion: respect the OS setting ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -209,7 +209,7 @@ export default function QuestsClient({ userId, householdId, initialAvatarConfig 
         }
         .quest-card { animation: quest-in 0.25s ease both; }
         .complete-btn {
-          width: 100%; padding: 0.9rem 1rem; border-radius: 2px;
+          width: 100%; min-height: 48px; padding: 0.9rem 1rem; border-radius: 2px;
           font-family: var(--font-pixel, 'Press Start 2P', monospace);
           font-size: 0.48rem; letter-spacing: 0.14em; text-transform: uppercase;
           image-rendering: pixelated; cursor: pointer; transition: all 0.15s;
@@ -330,14 +330,14 @@ export default function QuestsClient({ userId, householdId, initialAvatarConfig 
                       </div>
                     </div>
 
-                    {/* Flavor text */}
+                    {/* Plain task first, flavor second */}
                     <div style={{ marginLeft: '1.6rem', marginBottom: '0.8rem', paddingLeft: '0.75rem', borderLeft: '1px solid rgba(201,168,76,0.1)' }}>
-                      <p style={{ fontFamily: 'var(--font-body), serif', fontSize: '0.83rem', color: 'rgba(240,230,200,0.72)', fontStyle: 'italic', lineHeight: 1.65 }}>
-                        {card.quest_flavor_text || card.title}
+                      <p style={{ fontFamily: 'var(--font-body), serif', fontSize: '0.83rem', color: 'rgba(240,230,200,0.85)', lineHeight: 1.65 }}>
+                        {card.description || card.title}
                       </p>
-                      {card.description && (
-                        <p style={{ fontFamily: 'var(--font-body), serif', fontSize: '0.73rem', color: 'rgba(200,215,255,0.28)', marginTop: '0.4rem', lineHeight: 1.55 }}>
-                          {card.description}
+                      {card.quest_flavor_text && card.quest_flavor_text !== card.description && (
+                        <p style={{ fontFamily: 'var(--font-body), serif', fontSize: '0.73rem', color: 'rgba(200,215,255,0.28)', fontStyle: 'italic', marginTop: '0.4rem', lineHeight: 1.55 }}>
+                          {card.quest_flavor_text}
                         </p>
                       )}
                     </div>
