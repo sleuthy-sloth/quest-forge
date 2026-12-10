@@ -72,11 +72,26 @@ story/advance-week, story/generate-opening).
 
 ## Applied by 2026-12-10 (verified live via the Management API)
 
-Migrations 028–032 are all applied and now tracked in
+Migrations 028–033 are all applied and now tracked in
 `supabase_migrations.schema_migrations` (028 close_profiles_self_update,
 029 per_household_ai_quota, 030 per_week_boss_art, 031
-one_xp_per_academy_question, 032 rejection_reasons). The tracked history no
-longer understates the database for these.
+one_xp_per_academy_question, 032 rejection_reasons, 033 xp_ledger). The
+tracked history no longer understates the database for these.
+
+- **033 xp_ledger** — applied live 2026-12-10 (via the Management API
+  migration endpoint) and reconciled against the balances per the
+  migration's own checks: 9 backfilled rows (8 academy + 1 chore), zero
+  missing ledger rows for verified chores / XP-earning Academy answers /
+  priced redemptions, and every profile's `xp_total`, `xp_available` and
+  `gold` matches its ledger sums exactly. RLS carries only the
+  household-scoped SELECT policy; no write policies by design. All three
+  award functions (`handle_chore_verified`, `handle_edu_completed`,
+  `purchase_reward`) write ledger rows live, triggers still attached.
+  Known header caveats hold: pre-023 redemptions with NULL costs cannot
+  be reconstructed (none exist yet — gold sums match), backfilled chore
+  rows have `created_by` NULL. The GM clawback/reversal writer is still
+  unimplemented and must go through a SECURITY DEFINER function, never a
+  browser-client insert.
 
 - **032 rejection_reasons** — verified live 2026-12-10: `chore_completions`
   has `rejected_at timestamptz` / `reject_reason text` / `rejected_by uuid`,
