@@ -11,7 +11,7 @@
       "color_primary": "#D4440F",
       "color_secondary": "#FF8C42",
       "icon": "sword",
-      "portrait": null
+      "portrait": "/images/lore/blazewarden.webp"
     },
     {
       "id": "lorescribe",
@@ -24,7 +24,7 @@
       "color_primary": "#2E5A88",
       "color_secondary": "#7EC8E3",
       "icon": "book-open",
-      "portrait": null
+      "portrait": "/images/lore/lorescribe.webp"
     },
     {
       "id": "shadowstep",
@@ -37,7 +37,7 @@
       "color_primary": "#3D2C5E",
       "color_secondary": "#9B72CF",
       "icon": "eye-off",
-      "portrait": null
+      "portrait": "/images/lore/shadowstep.webp"
     },
     {
       "id": "hearthkeeper",
@@ -50,7 +50,7 @@
       "color_primary": "#B8860B",
       "color_secondary": "#FFD700",
       "icon": "flame",
-      "portrait": null
+      "portrait": "/images/lore/hearthkeeper.webp"
     },
     {
       "id": "stormcaller",
@@ -63,7 +63,7 @@
       "color_primary": "#1B4D3E",
       "color_secondary": "#45B69C",
       "icon": "zap",
-      "portrait": null
+      "portrait": "/images/lore/stormcaller.webp"
     },
     {
       "id": "ironvow",
@@ -76,7 +76,7 @@
       "color_primary": "#4A4A4A",
       "color_secondary": "#C0C0C0",
       "icon": "shield",
-      "portrait": null
+      "portrait": "/images/lore/ironvow.webp"
     }
   ]
 }
