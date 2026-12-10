@@ -601,6 +601,86 @@
       "tone": "Epic conclusion to the Forge arc. Old shapes break so new power can be born.",
       "type": "arc_finale",
       "week": 28
+    },
+    {
+      "chapter": 38,
+      "image": "/images/chapters/lord-cinder.webp",
+      "must_include": [
+        "the road from the Ember Forge to the Ashen Court",
+        "Lord Cinder as a Hollow noble who remembers what it was like to have light",
+        "Cinder fighting because he is told to, not because he wants to",
+        "the Court's cold grandeur and empty halls",
+        "the Emberbearers seeing the sadness under Cinder's armor"
+      ],
+      "scaffold": "The road from the Ember Forge leads to a place the Chronicler has never written about gladly: the Ashen Court, where the Hollow keeps its nobles and its bargains. The halls are cold and grand, and waiting in the first of them is Lord Cinder \u2014 a Hollow noble who remembers what it was like to have light. He raises his weapon because he is told to, not because he wants to, and the Emberbearers can see it: the sadness under his armor, the memory of a light he once carried. The Court watches to see what the Emberbearers will do with an enemy who does not want to be one.",
+      "title": "Lord Cinder, the Reluctant",
+      "tone": "Cold grandeur, warm sadness. An enemy who does not want to be one.",
+      "type": "boss_introduction",
+      "week": 29
+    },
+    {
+      "chapter": 39,
+      "image": "/images/chapters/the-light-he-remembers.webp",
+      "must_include": [
+        "the battle as Cinder testing whether the Emberbearers' light is real",
+        "deeds reminding Cinder of the light he once carried",
+        "Cinder lowering his weapon",
+        "Cinder walking into the dark by choice, not defeat"
+      ],
+      "scaffold": "The fight with Lord Cinder is not a fight at all \u2014 it is a test, and Cinder is testing whether the Emberbearers' light is real. Every deed is a reminder of the light he once carried: a chore done kindly, a promise kept, a hand offered without being asked. With each one, Cinder's weapon lowers a little further, until at last he sets it down entirely. 'Not all of us chose this,' he whispers \u2014 and walks into the dark. But this time, he walks by choice, and the dark does not own him anymore.",
+      "title": "The Light He Remembers",
+      "tone": "A victory won by reminding, not defeating. The light he remembers sets him free.",
+      "type": "boss_battle",
+      "week": 29
+    },
+    {
+      "chapter": 40,
+      "image": "/images/chapters/the-court-jester.webp",
+      "must_include": [
+        "the Court Jester as a Hollow creature using humor as a weapon",
+        "mocking and belittling that makes everything seem pointless and absurd",
+        "the Emberbearers refusing to be shaken",
+        "the Jester's laughter dying in the silence"
+      ],
+      "scaffold": "Deeper in the Court, the halls grow stranger \u2014 and waiting in the next one is the Court Jester, a Hollow creature that uses humor as a weapon. It mocks, it belittles, it turns every deed into a joke and every promise into something pointless and absurd. The Emberbearers feel it: the creeping sense that none of it matters, that the chores and the light and the trying are all a joke. But they refuse to be shaken. They keep doing the work, deed by deed, and in the silence that follows, even the Jester looks uncertain \u2014 its laughter dying, with nothing left to mock.",
+      "title": "The Court Jester",
+      "tone": "Mocking and absurd. The joke only works if you laugh \u2014 and the Emberbearers don't.",
+      "type": "boss_introduction",
+      "week": 30
+    },
+    {
+      "chapter": 41,
+      "image": "/images/chapters/the-ashen-duchess.webp",
+      "must_include": [
+        "the Ashen Duchess as a sophisticated Hollow leader offering deals and bargains",
+        "everything she offers costing more than it seems",
+        "the Emberbearers reading the fine print, literally and figuratively",
+        "her deals unraveling and her power evaporating"
+      ],
+      "scaffold": "At the top of the Court's winding stairs sits the Ashen Duchess, the most sophisticated Hollow leader the Emberbearers have faced. She does not threaten \u2014 she offers. Deals and bargains, each one polished and tempting: the chores done for you, the light handed to you, the hard parts skipped entirely. But everything she offers costs more than it seems, and the Emberbearers have learned to read the fine print \u2014 literally and figuratively. They pick her deals apart, clause by clause, until the bargains unravel and her power evaporates like smoke. The Duchess bows, outplayed, and the way to the Throne stands open.",
+      "title": "The Ashen Duchess",
+      "tone": "Polished and dangerous. Every bargain has fine print \u2014 and the Emberbearers read it all.",
+      "type": "boss_introduction",
+      "week": 31
+    },
+    {
+      "chapter": 42,
+      "image": "/images/chapters/the-hollow-throne.webp",
+      "must_include": [
+        "the Hollow Throne as the seat of power in the Ashen Court, empty but alive",
+        "the throne whispering that power belongs to whoever sits in it",
+        "the Emberbearers refusing to sit",
+        "the throne cracking and crumbling, unable to corrupt them",
+        "a door behind the throne leading deeper",
+        "The Chronicler's arc-ending note",
+        "transition hint to Arc 9: the door leading deeper, toward Embervale's oldest memories",
+        "each player gets a heroic named moment"
+      ],
+      "scaffold": "At the heart of the Ashen Court stands the Hollow Throne: the seat of power, empty \u2014 but the emptiness is alive, whispering that power belongs to whoever sits in it. It offers the Emberbearers everything: the Court, the Forge, the whole of Embervale, if only one of them will sit. The throne does not understand that the Emberbearers have already chosen. No one sits. The throne, unable to corrupt them, cracks and crumbles into ash. And behind it, where the Throne once stood, there is a door \u2014 leading deeper, down toward Embervale's oldest memories, waiting to be remembered. The Chronicler appears, writing in golden light: 'The Court is empty. But the door is open \u2014 and what waits below has been waiting a very long time.'",
+      "title": "The Hollow Throne",
+      "tone": "Epic conclusion to the Court arc. Power offered, power refused \u2014 and a door opening deeper.",
+      "type": "arc_finale",
+      "week": 32
     }
   ]
 }
