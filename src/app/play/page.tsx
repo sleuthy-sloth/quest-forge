@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import classesData from '@/lore/classes.json'
 import { signOut } from '@/app/actions/auth'
@@ -149,10 +150,14 @@ export default async function PlayerHomePage() {
   startOfDay.setHours(0, 0, 0, 0)
   const { data: doneToday } = await supabase
     .from('chore_completions')
-    .select('chore_id')
+    .select('chore_id, rejected_at, reject_reason')
     .eq('player_id', user.id)
     .gte('completed_at', startOfDay.toISOString())
-  const doneIds = new Set((doneToday ?? []).map((r) => r.chore_id))
+  // A rejected completion is not done — the deed needs redoing.
+  const doneIds = new Set((doneToday ?? []).filter((r) => !r.rejected_at).map((r) => r.chore_id))
+  const rejectedReasons = new Map(
+    (doneToday ?? []).filter((r) => r.rejected_at).map((r) => [r.chore_id, r.reject_reason as string | null]),
+  )
 
   const todaysQuests = (chores ?? []).map((q) => ({
     id: q.id,
@@ -161,6 +166,69 @@ export default async function PlayerHomePage() {
     done: doneIds.has(q.id),
   }))
   const doneCount = todaysQuests.filter((q) => q.done).length
+
+  // ── Primary next action: one card, one job ───────────────────────────
+  // Priority: a sent-back deed (redo it) → the next unfinished deed →
+  // this week's boss → the next Academy duel → everything done.
+  const rejectedQuest = todaysQuests.find((q) => rejectedReasons.has(q.id))
+  const nextQuest = todaysQuests.find((q) => !q.done)
+  const remainingCount = todaysQuests.filter((q) => !q.done).length
+  const rejectedReason = rejectedQuest ? rejectedReasons.get(rejectedQuest.id) : null
+  const nextAction = rejectedQuest
+    ? {
+        kind: 'redo' as const,
+        kicker: 'SENT BACK — TRY AGAIN',
+        title: rejectedQuest.title,
+        sub: rejectedReason
+          ? `The Game Master sent this back: “${rejectedReason}”`
+          : 'The Game Master sent this one back. Give it another go.',
+        cta: 'Go to the Quest Board',
+        href: '/play/quests',
+      }
+    : nextQuest
+      ? {
+          kind: 'deed' as const,
+          kicker: 'NEXT DEED',
+          title: nextQuest.title,
+          sub: `${remainingCount} ${remainingCount === 1 ? 'deed' : 'deeds'} left today · +${nextQuest.xp} XP when the Game Master approves it`,
+          cta: 'Go to the Quest Board',
+          href: '/play/quests',
+        }
+      : boss && boss.boss_name
+        ? {
+            kind: 'boss' as const,
+            kicker: 'THE REALM NEEDS YOU',
+            title: `Face ${boss.boss_name}`,
+            sub: `Week ${boss.week_number ?? 1} · ${bossHpPct}% of its health left`,
+            cta: 'Enter the Boss Arena',
+            href: '/play/boss',
+          }
+        : currentTeacher
+          ? {
+              kind: 'duel' as const,
+              kicker: 'ACADEMY DUEL',
+              title: `Duel ${currentTeacher.name}`,
+              sub: `${currentTeacher.subject} · three wins to move on`,
+              cta: 'Duel now',
+              href: `/play/academy/${currentTeacher.slug}`,
+            }
+          : todaysQuests.length === 0
+            ? {
+                kind: 'empty' as const,
+                kicker: 'NO DEEDS TODAY',
+                title: 'Nothing posted yet.',
+                sub: 'The Game Master hasn’t posted any deeds today. Check back later — or practice in the Academy.',
+                cta: 'Practice in the Academy',
+                href: '/play/academy',
+              }
+            : {
+                kind: 'clear' as const,
+                kicker: 'ALL CLEAR',
+                title: 'Every deed is done. The realm is at peace.',
+                sub: 'New deeds arrive when the Game Master posts them.',
+                cta: 'Practice in the Academy',
+                href: '/play/academy',
+              }
 
   return (
     <>
@@ -192,6 +260,47 @@ export default async function PlayerHomePage() {
         }
       `}</style>
       <div style={{ padding: '12px 18px 24px' }}>
+        {/* ── Primary next action: one card, one job ── */}
+        <div
+          className="qf-ornate-panel"
+          style={{
+            padding: '18px 20px',
+            marginBottom: 16,
+            background:
+              nextAction.kind === 'redo'
+                ? 'linear-gradient(180deg, rgba(196,58,0,0.12) 0%, rgba(15,17,24,0.8) 100%), var(--qf-bg-card-alt)'
+                : 'linear-gradient(180deg, rgba(232,160,32,0.10) 0%, rgba(15,17,24,0.8) 100%), var(--qf-bg-card-alt)',
+            border: `1px solid ${nextAction.kind === 'redo' ? 'var(--qf-ember-deep)' : 'var(--qf-rule-strong)'}`,
+          }}
+        >
+          <span className="qf-corner-tl" /><span className="qf-corner-tr" />
+          <span className="qf-corner-bl" /><span className="qf-corner-br" />
+          <div
+            className="font-pixel"
+            style={{ fontSize: 9, color: 'var(--qf-ember-bright)', letterSpacing: '0.18em' }}
+          >
+            {nextAction.kicker}
+          </div>
+          <div
+            className="font-heading"
+            style={{ fontSize: 22, color: 'var(--qf-parchment)', fontWeight: 700, lineHeight: 1.2, marginTop: 6 }}
+          >
+            {nextAction.title}
+          </div>
+          <div
+            style={{ fontSize: 13, color: 'var(--qf-parchment-dim)', fontStyle: 'italic', margin: '6px 0 14px', lineHeight: 1.5 }}
+          >
+            {nextAction.sub}
+          </div>
+          <Link
+            href={nextAction.href}
+            className="px-btn"
+            style={{ minHeight: 48, padding: '0.7rem 1.2rem', textDecoration: 'none' }}
+          >
+            {nextAction.cta} →
+          </Link>
+        </div>
+
         <div className="dashboard-grid">
 
           {/* ── Left column (hero + boss + purse) ── */}
