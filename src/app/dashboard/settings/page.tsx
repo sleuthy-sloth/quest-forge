@@ -11,6 +11,8 @@ export default function SettingsPage() {
   const [user, setUser] = useState<any>(null)
   const [profile, setProfile] = useState<any>(null)
   const [gmList, setGmList] = useState<any[]>([])
+  const [aiStoryEnabled, setAiStoryEnabled] = useState<boolean | null>(null)
+  const [aiSaving, setAiSaving] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -33,6 +35,14 @@ export default function SettingsPage() {
         return
       }
       setProfile(profile)
+
+      const aiRes = await fetch('/api/gm/ai-story')
+      if (aiRes.ok) {
+        const aiJson = await aiRes.json()
+        setAiStoryEnabled(aiJson.enabled !== false)
+      } else {
+        setAiStoryEnabled(true)
+      }
 
       const { data: gms } = await supabase
         .from('profiles')
@@ -179,6 +189,42 @@ export default function SettingsPage() {
           </p>
           <InviteGmForm />
         </div>
+      </div>
+
+      {/* AI Storyteller */}
+      <PageDivider>AI Storyteller</PageDivider>
+      <div className="qf-ornate-panel" style={{ padding: 18, marginBottom: 18 }}>
+        <div className="font-pixel" style={{ fontSize: 7, color: 'var(--qf-parchment-muted)', letterSpacing: '0.14em', marginBottom: 12 }}>
+          WEEKLY CHAPTER NARRATION
+        </div>
+        <p style={{ fontFamily: 'var(--font-heading), Cinzel, serif', fontSize: 12, color: 'var(--qf-parchment-dim)', fontStyle: 'italic', marginBottom: 14 }}>
+          When on, each week&apos;s chapter is written by an AI storyteller. It sees your children&apos;s first names, their classes, and what they accomplished that week — and nothing else leaves the household. When off, chapters use the written fallback text instead, and no names go anywhere.
+        </p>
+        <button
+          onClick={async () => {
+            if (aiStoryEnabled === null || aiSaving) return
+            const next = !aiStoryEnabled
+            setAiSaving(true)
+            const res = await fetch('/api/gm/ai-story', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ enabled: next }),
+            })
+            if (res.ok) setAiStoryEnabled(next)
+            else alert('Failed to save setting.')
+            setAiSaving(false)
+          }}
+          disabled={aiStoryEnabled === null || aiSaving}
+          className="font-pixel"
+          style={{
+            background: aiStoryEnabled ? 'rgba(46,184,92,0.08)' : 'rgba(255,255,255,0.04)',
+            border: `1px solid ${aiStoryEnabled ? 'rgba(46,184,92,0.4)' : 'rgba(255,255,255,0.15)'}`,
+            borderRadius: 2, color: aiStoryEnabled ? 'rgba(80,210,130,0.9)' : 'var(--qf-parchment-dim)',
+            fontSize: 7, padding: '0.6rem 1rem', cursor: 'pointer', minHeight: 48,
+          }}
+        >
+          {aiStoryEnabled === null ? 'LOADING…' : aiStoryEnabled ? 'AI STORYTELLER: ON' : 'AI STORYTELLER: OFF'}
+        </button>
       </div>
 
       {/* Danger Zone */}

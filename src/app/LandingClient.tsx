@@ -145,7 +145,7 @@ export default function LandingPage() {
               },
               {
                 title: "What the Story Knows",
-                desc: "Each week's chapter is written by an AI storyteller. It sees your children's first names, their classes, and what they accomplished that week — and nothing else leaves the household.",
+                desc: "Each week's chapter is written by an AI storyteller. It sees your children's first names, their classes, and what they accomplished that week — and nothing else leaves the household. You can turn the storyteller off in Settings; chapters then use the written fallback text instead.",
               },
             ].map((f, i) => (
               <div

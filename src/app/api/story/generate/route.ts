@@ -87,8 +87,17 @@ export async function POST(request: Request) {
 
   const householdId = profile.household_id
 
+  // AI storyteller opt-out: households.settings.ai_story_enabled, default on.
+  const { data: household } = await supabase
+    .from('households')
+    .select('settings')
+    .eq('id', householdId)
+    .single()
+  const aiEnabled = (household?.settings as { ai_story_enabled?: boolean } | null)?.ai_story_enabled !== false
+
   // S8: story generation burns the household's own AI budget first.
-  if (!(await householdAiQuota(householdId))) {
+  // Skipped when the storyteller is off — no AI call is made at all.
+  if (aiEnabled && !(await householdAiQuota(householdId))) {
     return NextResponse.json({ error: 'Your household has used its daily AI allowance. Try again tomorrow.' }, { status: 429 })
   }
 
@@ -144,8 +153,9 @@ export async function POST(request: Request) {
       displayName: p.display_name,
       avatarClass: p.avatar_class,
     })),
+    { aiEnabled },
   )
-  await bumpHouseholdAiUsage(householdId)
+  if (aiEnabled) await bumpHouseholdAiUsage(householdId)
 
   // ── Persist ──────────────────────────────────────────────────────────
 

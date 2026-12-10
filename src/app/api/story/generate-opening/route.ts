@@ -46,8 +46,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Only GMs can generate intros.' }, { status: 403 })
   }
 
+  // AI storyteller opt-out: households.settings.ai_story_enabled, default on.
+  const { data: household } = await supabase
+    .from('households')
+    .select('settings')
+    .eq('id', profile.household_id)
+    .single()
+  const aiEnabled = (household?.settings as { ai_story_enabled?: boolean } | null)?.ai_story_enabled !== false
+
   // S8: the intro's AI narration burns the household's own budget.
-  if (!(await householdAiQuota(profile.household_id))) {
+  // Skipped when the storyteller is off — no AI call is made at all.
+  if (aiEnabled && !(await householdAiQuota(profile.household_id))) {
     return NextResponse.json({ error: 'Your household has used its daily AI allowance. Try again tomorrow.' }, { status: 429 })
   }
 
@@ -74,9 +83,10 @@ export async function POST(request: Request) {
       weekNumber: chapter.week_number,
     },
     loreArc?.region ?? 'Embervale',
-    loreArc?.name ?? 'The Saga'
+    loreArc?.name ?? 'The Saga',
+    { aiEnabled },
   )
-  await bumpHouseholdAiUsage(profile.household_id)
+  if (aiEnabled) await bumpHouseholdAiUsage(profile.household_id)
 
   // We don't persist automatically here; the GM can edit/save from the UI
   return NextResponse.json({ narrative })

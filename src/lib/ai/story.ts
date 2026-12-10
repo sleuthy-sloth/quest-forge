@@ -65,8 +65,14 @@ Tone and style:
 export async function generateOpeningNarrative(
   boss: BossData,
   region: string,
-  arcName: string
+  arcName: string,
+  opts?: { aiEnabled?: boolean },
 ): Promise<string> {
+  // Opted out: no AI call, no child data leaves the household.
+  if (opts?.aiEnabled === false) {
+    return boss.description ?? 'A new chapter begins in the chronicles of Embervale.'
+  }
+
   const allowed = await canMakeRequest().catch(() => false)
   if (!allowed) {
     logWarning('[story] Daily AI limit reached — serving fallback')
@@ -107,6 +113,7 @@ export async function generateOpeningNarrative(
 export async function generateVictoryNarrative(
   boss: BossData,
   players: PlayerData[],
+  opts?: { aiEnabled?: boolean },
 ): Promise<string> {
   // ── 1. Enrich player data with class metadata ──────────────────────────
 
@@ -126,6 +133,12 @@ export async function generateVictoryNarrative(
 
   const fallback =
     FALLBACK_SCRIPTS[boss.weekNumber] ?? GENERIC_FALLBACK
+
+  // Opted out: serve the written fallback, no AI call, no child data out.
+  if (opts?.aiEnabled === false) {
+    logWarning('[story] AI storyteller disabled for household — serving fallback')
+    return fallback
+  }
 
   // ── 3. Rate-limit check ────────────────────────────────────────────────
 
