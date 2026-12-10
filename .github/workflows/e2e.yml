@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with:
           # Pinned: "latest" requires a release-lookup API call that can hit
           # the runner's rate limit, and pinning makes runs reproducible.
