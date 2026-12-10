@@ -920,6 +920,87 @@
       "tone": "Epic conclusion to the generals arc. Decay waits \u2014 but relentless effort is its opposite.",
       "type": "arc_finale",
       "week": 44
+    },
+    {
+      "chapter": 58,
+      "image": "/images/chapters/the-root-warden.webp",
+      "must_include": [
+        "the passage to the World Root opening after the Four Generals fall",
+        "the Root Warden as guardian of the passage, ancient and immense",
+        "the Warden testing resolve, not strength",
+        "the Emberbearers standing their ground before something far older than them",
+        "the Warden watching, waiting, judging"
+      ],
+      "scaffold": "The four generals are fallen, and the passage to the World Root stands open \u2014 but it is guarded. The Root Warden is ancient and immense, older than Hearthhold, older than the Court, older than the Forge itself, and it tests resolve, not strength. It does not strike. It watches, and it waits, and it judges whether the Emberbearers standing before it are truly worthy of the Root. The Emberbearers stand their ground, small and bright against something far older than they are, and do not step back.",
+      "title": "The Root Warden",
+      "tone": "Ancient and immense. A test of resolve, not strength.",
+      "type": "boss_introduction",
+      "week": 45
+    },
+    {
+      "chapter": 59,
+      "image": "/images/chapters/the-deepest-gate.webp",
+      "must_include": [
+        "the battle as proving resolve, deed by deed",
+        "the Warden's tests growing deeper with every deed completed",
+        "the Root Warden recognizing the Emberbearers as true Emberbearers",
+        "the deepest gate opening"
+      ],
+      "scaffold": "The Root Warden's test is resolve itself: every deed is proof that the Emberbearers will not stop, will not turn back, will not give up. The tests grow deeper as they prove themselves \u2014 longer holds, heavier lifts, truer work \u2014 and with every completed deed the Warden leans a little closer, watching a little more carefully. At last the Warden lowers its great head, and speaks for the first time: it recognizes the Emberbearers as true Emberbearers. And the deepest gate opens.",
+      "title": "The Deepest Gate",
+      "tone": "Earned passage. Resolve proven deed by deed, until the oldest door opens.",
+      "type": "boss_battle",
+      "week": 45
+    },
+    {
+      "chapter": 60,
+      "image": "/images/chapters/the-embers-question.webp",
+      "must_include": [
+        "the Emberlight itself posing a question",
+        "the question: 'Why do you persist?'",
+        "the heroes answering through action, not words",
+        "every deed as part of the answer",
+        "the Emberlight accepting the answer"
+      ],
+      "scaffold": "Beyond the deepest gate, the Emberlight itself is waiting \u2014 and it has a question. 'Why do you persist?' The light does not want words. It wants an answer in action: every deed, every lesson, every promise kept, every time the Emberbearers chose to keep going when stopping would have been easier. The Emberbearers answer the only way they know how \u2014 by doing the work, deed by deed, until the question is answered in full. And the Emberlight accepts their answer. Not words \u2014 deeds.",
+      "title": "The Ember's Question",
+      "tone": "Quiet and profound. The light asks why \u2014 and the answer is everything they have done.",
+      "type": "boss_introduction",
+      "week": 46
+    },
+    {
+      "chapter": 61,
+      "image": "/images/chapters/the-source-guardian.webp",
+      "must_include": [
+        "the Source Guardian as the final test before the World Root",
+        "a being of pure Emberlight that must be matched, not defeated",
+        "the Emberbearers rising to meet the Guardian as equals",
+        "the Guardian nodding and becoming part of their Embershards"
+      ],
+      "scaffold": "One test remains before the World Root: the Source Guardian, a being of pure Emberlight. It cannot be defeated \u2014 it can only be matched. The Emberbearers must rise to meet it as equals, deed for deed, light for light, until their Embershards burn as bright as the Guardian itself. And when they do, the Guardian nods \u2014 and becomes part of their Embershards, its light joining theirs. The Emberbearers carry the Source now, and the Root is just ahead.",
+      "title": "The Source Guardian",
+      "tone": "Luminous and equal. A test you do not beat \u2014 you match.",
+      "type": "boss_introduction",
+      "week": 47
+    },
+    {
+      "chapter": 62,
+      "image": "/images/chapters/the-revelation.webp",
+      "must_include": [
+        "the Revelation at the World Root",
+        "Embervale's deepest truth: the world exists because someone chose to tend it",
+        "the Hollow as what happens when that choice is abandoned",
+        "understanding as the greatest weapon",
+        "the Emberbearers knowing what they fight for \u2014 not just their world, but the choice to care",
+        "The Chronicler's arc-ending note",
+        "transition hint to Arc 13: the Hollow King's Gate and the final passage",
+        "each player gets a heroic named moment"
+      ],
+      "scaffold": "At the World Root, the Emberbearers learn Embervale's deepest truth: the world exists because someone chose to tend it. The Hollow is what happens when that choice is abandoned \u2014 not a monster, not a curse, but the slow dark of giving up. Understanding is the greatest weapon. The Emberbearers now know what they fight for \u2014 not just their world, but the choice to care, made again and again, every week, every deed. The Chronicler appears, writing in golden light: 'You know now. The Root is tended because someone tends it \u2014 and that someone is you. But the Hollow has a king, and he is waiting at the end of the final passage. Go and answer him.' The road leads on, toward the Hollow King's Gate.",
+      "title": "The Revelation",
+      "tone": "Epic conclusion to the Root arc. The deepest truth is a choice \u2014 and the King is waiting.",
+      "type": "arc_finale",
+      "week": 48
     }
   ]
 }
