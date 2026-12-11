@@ -178,22 +178,23 @@ export default function QuestsClient({ userId, householdId, initialAvatarConfig 
 
   useEffect(() => { loadData() }, [loadData])
 
-  // Mark a quest complete
+  // Mark a quest complete — through the server route (migration 034 revoked
+  // client INSERT on chore_completions; the route derives the rewards).
   async function handleComplete(chore: Chore) {
     setCompleting(prev => { const n = new Set(prev); n.add(chore.id); return n })
-    const { data, error } = await supabase
-      .from('chore_completions')
-      .insert({
-        chore_id:     chore.id,
-        player_id:    userId,
-        household_id: householdId,
-        xp_awarded:   chore.xp_reward,
-        gold_awarded: chore.gold_reward,
+    try {
+      const res = await fetch('/api/chores/complete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ choreId: chore.id }),
       })
-      .select('id, chore_id, verified, xp_awarded, gold_awarded, completed_at, rejected_at, reject_reason')
-      .single()
-    if (!error && data) {
-      setCompletions(prev => [...prev, data as Completion])
+      if (res.ok) {
+        const data = await res.json() as Completion
+        setCompletions(prev => [...prev, data])
+      }
+    } catch {
+      // Silently keep the previous behaviour: without a saved row the card
+      // simply stays available and the player can try again.
     }
     setCompleting(prev => { const n = new Set(prev); n.delete(chore.id); return n })
   }

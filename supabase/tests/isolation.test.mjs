@@ -190,18 +190,21 @@ async function makeHousehold(tag) {
   return { hh, gm, player, chore, quest, reward, chapter, inventory: invRow, completion: compRow }
 }
 
-// Global edu challenge, shared by both households.
-async function makeChallenge() {
+// Global edu challenges, shared by both households. Migration 034: the
+// answer key lives in the server-only correct_answer COLUMN, not in the
+// public content jsonb — so the fixtures write it there too.
+async function makeChallenge(tag) {
   const { data, error } = await admin
     .from('edu_challenges')
     .insert({
-      title: `Challenge ${runId}`,
+      title: `Challenge ${tag} ${runId}`,
       subject: 'math',
       age_tier: 'junior',
       difficulty: 1,
       xp_reward: 5,
       challenge_type: 'quiz',
-      content: { question: '1+1?', correct_answer: '2' },
+      correct_answer: '2',
+      content: { question: '1+1?', explanation: 'one plus one is two' },
     })
     .select('id, xp_reward')
     .single()
@@ -224,7 +227,8 @@ async function signIn(user) {
 
 const A = await makeHousehold('a')
 const B = await makeHousehold('b')
-const challenge = await makeChallenge()
+const challenge = await makeChallenge('c1') // used by the T4/new cases below
+const challenge2 = await makeChallenge('c2') // spare, keeps 031 unique-index cases independent
 
 const playerA = await signIn(A.player)
 const gmA = await signIn(A.gm)
@@ -478,10 +482,11 @@ await t('T3 deal_boss_damage not callable by a player', async () => {
   assert.ok(error, 'rpc should be permission denied')
 })
 
-// T4: reward integrity — the client cannot choose the number.
-let forgedCompletionId
-await t('T4 forged chore XP is overwritten to the chore value (026)', async () => {
-  const { data, error } = await playerA
+// T4: reward integrity — migration 034 revoked client INSERT on the
+// completion tables, so the server routes (admin client) are the only
+// writers. A direct insert is now a permission error, not a capped one.
+await t('T4 direct chore completion insert is refused (034)', async () => {
+  const { error } = await playerA
     .from('chore_completions')
     .insert({
       household_id: A.hh.id,
@@ -490,33 +495,27 @@ await t('T4 forged chore XP is overwritten to the chore value (026)', async () =
       xp_awarded: 9999,
       gold_awarded: 9999,
     })
-    .select('id, xp_awarded, gold_awarded')
-    .single()
-  assert.ifError(error)
-  forgedCompletionId = data.id
-  assert.equal(data.xp_awarded, A.chore.xp_reward)
-  assert.equal(data.gold_awarded, A.chore.gold_reward)
+  assert.ok(error, 'direct chore insert should be refused (permission denied)')
 })
 
 await t('T4 GM approval awards the stored (derived) XP', async () => {
+  // The fixture chore completion (unverified, rewards derived by 026) is
+  // the one being approved — via the user client, as the GM.
+  const { data: before } = await admin.from('profiles').select('xp_total').eq('id', A.player.id).single()
   const { data, error } = await gmA
     .from('chore_completions')
     .update({ verified: true, verified_at: new Date().toISOString() })
-    .eq('id', forgedCompletionId)
+    .eq('id', A.completion.id)
     .eq('verified', false)
     .select('id')
   assert.ifError(error)
   assert.equal(data.length, 1)
-  const { data: profile } = await admin
-    .from('profiles')
-    .select('xp_total')
-    .eq('id', A.player.id)
-    .single()
-  assert.equal(profile.xp_total, A.chore.xp_reward)
+  const { data: after } = await admin.from('profiles').select('xp_total').eq('id', A.player.id).single()
+  assert.equal(after.xp_total - before.xp_total, A.chore.xp_reward)
 })
 
-await t('T4 edu insert with score=1 is capped at challenge xp (027)', async () => {
-  const { data, error } = await playerA
+await t('T4 direct edu completion insert is refused (034)', async () => {
+  const { error } = await playerA
     .from('edu_completions')
     .insert({
       household_id: A.hh.id,
@@ -525,26 +524,131 @@ await t('T4 edu insert with score=1 is capped at challenge xp (027)', async () =
       score: 1,
       xp_awarded: 9999,
     })
-    .select('xp_awarded')
-    .single()
-  assert.ifError(error)
-  assert.equal(data.xp_awarded, challenge.xp_reward)
+  assert.ok(error, 'direct edu insert should be refused (permission denied)')
 })
 
-await t('T4 edu insert with score=0 awards zero XP (027)', async () => {
+// ── migration 034 cases ──────────────────────────────────────────────────────
+
+// (a) C1: the self branch is gone from profiles_insert. A player trying to
+// make themselves GM of another household is refused outright.
+await t('034a player cannot self-insert a GM profile into another household', async () => {
+  const { error } = await playerA
+    .from('profiles')
+    .insert({
+      id: A.player.id,
+      household_id: B.hh.id,
+      display_name: 'Evil GM',
+      username: `evil_gm_${runId}`,
+      role: 'gm',
+    })
+  assert.ok(error, 'self-insert into a foreign household must be refused')
+})
+
+// (b) H2: the answer key is unreadable and absent from content.
+await t('034b authenticated cannot SELECT correct_answer', async () => {
+  const { error } = await playerA.from('edu_challenges').select('correct_answer').limit(1)
+  assert.ok(error, 'SELECT correct_answer should be permission denied')
+})
+
+await t('034b content no longer carries the answer key (explanation kept)', async () => {
   const { data, error } = await playerA
+    .from('edu_challenges')
+    .select('id, content')
+    .eq('id', challenge.id)
+    .single()
+  assert.ifError(error)
+  const content = data?.content ?? {}
+  assert.equal('correct_answer' in content, false, 'content must not expose the key')
+  assert.equal(typeof content.explanation, 'string', 'explanation must survive the strip')
+})
+
+// (c) H3: free/pending redemptions can no longer be inserted client-side.
+await t('034c direct redemption insert is refused (034)', async () => {
+  const { error } = await playerA
+    .from('redemptions')
+    .insert({
+      household_id: A.hh.id,
+      player_id: A.player.id,
+      reward_id: A.reward.id,
+    })
+  assert.ok(error, 'direct redemption insert should be refused (permission denied)')
+})
+
+// (d) M1: a player cannot repoint their inventory row to another household.
+await t('034d inventory household repoint is refused (034)', async () => {
+  const { error, data } = await playerA
+    .from('inventory')
+    .update({ household_id: B.hh.id })
+    .eq('id', A.inventory.id)
+    .select('id')
+  assert.ok(error || (data ?? []).length === 0, 'repoint must violate WITH CHECK')
+})
+
+// (e) M2: a second purchase of the same reward succeeds — no unique
+// violation, two redemptions, two ledger spends.
+await t('034e second purchase of the same reward succeeds (034)', async () => {
+  // Fund the player so both purchases clear the balance check.
+  const { error: fundErr } = await admin
+    .from('profiles')
+    .update({ gold: 100, xp_available: 100 })
+    .eq('id', A.player.id)
+  assert.ifError(fundErr)
+
+  const first = await playerA.rpc('purchase_reward', {
+    p_player_id: A.player.id,
+    p_reward_id: A.reward.id,
+  })
+  assert.ifError(first.error)
+  assert.equal(first.data?.error, undefined)
+
+  const second = await playerA.rpc('purchase_reward', {
+    p_player_id: A.player.id,
+    p_reward_id: A.reward.id,
+  })
+  assert.ifError(second.error)
+  assert.equal(second.data?.error, undefined, 'second purchase must not 23505')
+
+  assert.notEqual(first.data?.redemptionId, second.data?.redemptionId)
+
+  const { data: rows } = await admin
+    .from('redemptions')
+    .select('id')
+    .eq('player_id', A.player.id)
+    .eq('reward_id', A.reward.id)
+  assert.ok((rows ?? []).length >= 3, `expected the fixture + 2 purchases, got ${(rows ?? []).length}`)
+})
+
+// (f) the server path still works end to end: the grading logic the route
+// uses (admin-client insert of a server-derived completion) still pays XP
+// through the trigger and writes its ledger row.
+await t('034f server grading path awards XP and writes a ledger row', async () => {
+  const { data: before } = await admin.from('profiles').select('xp_total').eq('id', A.player.id).single()
+
+  const { data: row, error } = await admin
     .from('edu_completions')
     .insert({
       household_id: A.hh.id,
-      challenge_id: challenge.id,
+      challenge_id: challenge2.id,
       player_id: A.player.id,
-      score: 0,
-      xp_awarded: 9999,
+      score: 1,
+      completed_at: new Date().toISOString(),
+      xp_awarded: challenge2.xp_reward,
     })
-    .select('xp_awarded')
+    .select('id')
     .single()
   assert.ifError(error)
-  assert.equal(data.xp_awarded, 0)
+
+  const { data: after } = await admin.from('profiles').select('xp_total').eq('id', A.player.id).single()
+  assert.equal(after.xp_total - before.xp_total, challenge2.xp_reward)
+
+  const { data: ledger } = await admin
+    .from('xp_ledger')
+    .select('id, xp')
+    .eq('source_type', 'academy')
+    .eq('source_id', row.id)
+    .maybeSingle()
+  assert.ok(ledger, 'xp_ledger row must exist for the academy award')
+  assert.equal(ledger.xp, challenge2.xp_reward)
 })
 
 console.log(`\n${passed} passed, ${failed} failed`)

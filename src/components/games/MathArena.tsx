@@ -201,21 +201,24 @@ export default function MathArena({
     if (feedback !== null) return // debounce
 
     const current = questions[questionIndex]
-    const correct = option === current.content.correct_answer
     const newAnswers = [...answers, option]
 
-    // Fire the persistence via hook
+    // Migration 034: the answer key is server-only, so the verdict comes
+    // from /api/edu/submit (via useAcademy), not from a local comparison.
+    let verdict: { correct: boolean; xpAwarded: number } | null = null
     try {
-      await submitAnswer(current.id, option)
+      verdict = await submitAnswer(current.id, option)
     } catch {
-      setSubmissionError(true)
+      // Defensive: submitAnswer resolves to null on failure instead of throwing
     }
+    if (!verdict) setSubmissionError(true)
+    const correct = verdict?.correct ?? false
 
     if (correct) {
       const newScore = score + 1
       setScore(newScore)
       setStreak(s => Math.min(s + 1, 10))
-      setXpEarned(prev => prev + current.xp_reward)
+      setXpEarned(prev => prev + (verdict?.xpAwarded ?? current.xp_reward))
       setAnswers(newAnswers)
       setFeedback('correct')
       setScreenFlash('green')
@@ -412,7 +415,7 @@ export default function MathArena({
                       {wasCorrect ? '✓' : '✗'}
                     </span>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#b09a6e' }}>
-                      {q.content.question} = {q.content.correct_answer}
+                      {q.content.question}{q.content.correct_answer ? ` = ${q.content.correct_answer}` : ''}
                     </span>
                   </div>
                   {!wasCorrect && playerAnswer && (
