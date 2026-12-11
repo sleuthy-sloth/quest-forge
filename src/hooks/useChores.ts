@@ -217,22 +217,33 @@ export function useChores(householdId: string | null): UseChoresResult {
       xpReward: number,
       goldReward: number,
     ): Promise<{ data: SubmitChoreResult | null; error: string | null }> => {
-      const { data, error: insertError } = await supabase
-        .from('chore_completions')
-        .insert({
-          chore_id: choreId,
-          player_id: playerId,
-          household_id: hhId,
-          xp_awarded: xpReward,
-          gold_awarded: goldReward,
+      // Migration 034 revoked client INSERT on chore_completions — the
+      // server route is the only writer and derives the rewards from the
+      // chore row itself. (hhId / playerId / the reward args stay in the
+      // signature for compatibility; the server ignores client values.)
+      try {
+        const res = await fetch('/api/chores/complete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ choreId }),
         })
-        .select('id, chore_id, player_id, household_id, completed_at, verified, xp_awarded, gold_awarded')
-        .single()
-
-      if (insertError) return { data: null, error: insertError.message }
-      return { data: data as SubmitChoreResult, error: null }
+        if (!res.ok) {
+          let message = `Request failed (${res.status}).`
+          try {
+            const data = await res.json() as { error?: string }
+            if (data.error) message = data.error
+          } catch {
+            // Keep the status-based message
+          }
+          return { data: null, error: message }
+        }
+        const data = (await res.json()) as SubmitChoreResult
+        return { data, error: null }
+      } catch (err) {
+        return { data: null, error: err instanceof Error ? err.message : 'Network error.' }
+      }
     },
-    [supabase],
+    [],
   )
 
   // ── Verify / reject chore (GM-facing) ────────────────────────────────────

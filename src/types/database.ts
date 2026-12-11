@@ -184,6 +184,9 @@ export type Database = {
           age_tier: Database["public"]["Enums"]["age_tier_type"]
           challenge_type: Database["public"]["Enums"]["challenge_type"]
           content: Json
+          // Migration 034: server-only answer key (no SELECT grant for any
+          // client role; stripped from content).
+          correct_answer: string | null
           difficulty: number
           id: string
           is_active: boolean
@@ -195,6 +198,7 @@ export type Database = {
           age_tier: Database["public"]["Enums"]["age_tier_type"]
           challenge_type: Database["public"]["Enums"]["challenge_type"]
           content?: Json
+          correct_answer?: string | null
           difficulty: number
           id?: string
           is_active?: boolean
@@ -206,6 +210,7 @@ export type Database = {
           age_tier?: Database["public"]["Enums"]["age_tier_type"]
           challenge_type?: Database["public"]["Enums"]["challenge_type"]
           content?: Json
+          correct_answer?: string | null
           difficulty?: number
           id?: string
           is_active?: boolean
@@ -771,6 +776,12 @@ export type Database = {
       is_gm: { Args: { hid: string }; Returns: boolean }
       purchase_reward: {
         Args: { p_player_id: string; p_reward_id: string }
+        Returns: Json
+      }
+      // Migration 034: GM reset helper — deletes one player's xp_ledger
+      // rows after the GM reset paths zero their balances.
+      reset_player_ledger: {
+        Args: { p_player_id: string }
         Returns: Json
       }
     }

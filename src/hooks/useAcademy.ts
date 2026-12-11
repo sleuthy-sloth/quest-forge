@@ -18,10 +18,19 @@ export interface EduChallenge {
   content: {
     question: string
     options: string[]
-    correct_answer: string
+    // Migration 034: DB rows no longer carry the key — the server reveals it
+    // through /api/edu/submit AFTER an answer is graded, and submitAnswer
+    // patches it back in. Optional for that reason.
+    correct_answer?: string
     explanation?: string
     type?: string
   }
+}
+
+/** What an answer graded to. Verdicts are server-derived (034). */
+export interface SubmitVerdict {
+  correct: boolean
+  xpAwarded: number
 }
 
 export type QuestionSource = 'ai' | 'db' | 'fallback'
@@ -52,24 +61,31 @@ export interface UseAcademyResult {
   /** Fetch a fresh 10-challenge session (5 DB immediately + 5 AI/DB in background). */
   fetchChallenges: (subject?: string) => Promise<void>
   /**
-   * Record an answer and, if correct, award XP.
+   * Record an answer and return the server's verdict.
    *
-   * Takes the *selected answer string*, not a boolean — the server is the
-   * authority on correctness. For DB-backed questions this POSTs to
-   * /api/edu/submit, which re-checks the answer against the stored answer
-   * key and derives `score` + `xp_awarded` from the challenge row
+   * Takes the *selected answer string* — the server is the authority on
+   * correctness. For DB-backed questions this POSTs to /api/edu/submit,
+   * which re-checks the answer against the stored `correct_answer` column
+   * and derives `score` + `xp_awarded` from the challenge row
    * (improvement plan §1.1). The client never sends `correct` or
-   * `xp_awarded`, so neither can be forged from devtools. The DB trigger
+   * `xp_awarded`, so neither can be forged from devtools. The response
+   * also carries the correct answer string (only after grading), which is
+   * patched back into the challenge's content so the game can highlight
+   * the right option and fill its review screens. The DB trigger
    * `handle_edu_completed` then updates profiles.xp_total /
-   * xp_available, deals boss damage, and recalculates the player’s level.
+   * xp_available, deals boss damage, and recalculates the player's level.
    *
    * Fallback (hardcoded, non-UUID) questions have no DB row and are scored
-   * locally for session stats only — no XP is persisted for them.
+   * locally for session stats only — no XP is persisted for them. They
+   * already carry the key in content.
+   *
+   * Returns the verdict, or null when the answer could not be graded
+   * (network/server error — callers show their save-error state).
    *
    * Callers should NOT manually update XP or boss HP — the trigger
    * handles it atomically.
    */
-  submitAnswer: (challengeId: string, selectedAnswer: string) => Promise<void>
+  submitAnswer: (challengeId: string, selectedAnswer: string) => Promise<SubmitVerdict | null>
   /** Reset session counters (does not re-fetch). */
   resetSession: () => void
 }
@@ -310,22 +326,22 @@ export function useAcademy(
   const submitAnswer = useCallback(async (
     challengeId: string,
     selectedAnswer: string,
-  ) => {
+  ): Promise<SubmitVerdict | null> => {
     // Guard: prevent rapid double-clicks (ref is instant, state follows)
-    if (submittingRef.current) return
-    if (!householdId || !userId) return
+    if (submittingRef.current) return null
+    if (!householdId || !userId) return null
 
     submittingRef.current = true
     setSubmitting(true)
 
     try {
       const challenge = challenges.find(c => c.id === challengeId)
-      if (!challenge) return
+      if (!challenge) return null
 
       // Fallback (hardcoded, non-UUID) questions have no DB row: there is
       // nothing server-side to check against, and no XP is persisted for
       // them (the insert is skipped). Score them locally for session stats
-      // only — same as before.
+      // only — the key is already in their content.
       if (!UUID_RE.test(challengeId)) {
         const correct = selectedAnswer === challenge.content.correct_answer
         if (correct) {
@@ -334,15 +350,15 @@ export function useAcademy(
         } else {
           setSessionWrong(prev => prev + 1)
         }
-        return
+        return { correct, xpAwarded: correct ? challenge.xp_reward : 0 }
       }
 
       // DB-backed question: the server is the authority. POST the selected
       // answer to /api/edu/submit, which re-checks it against the stored
-      // answer key and derives score + XP from the challenge row
-      // (improvement plan §1.1 — the client no longer sends `correct` or
-      // `xp_awarded`). Session stats come from the server's verdict, not
-      // from a client-side comparison.
+      // correct_answer column and derives score + XP from the challenge
+      // row (migration 034 — the client no longer sees the key at all).
+      // Session stats come from the server's verdict, not from a
+      // client-side comparison.
       const res = await fetch('/api/edu/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -360,17 +376,37 @@ export function useAcademy(
         throw new Error(message)
       }
 
-      const data = await res.json() as { correct?: boolean; xpAwarded?: number }
+      const data = await res.json() as {
+        correct?: boolean
+        xpAwarded?: number
+        correctAnswer?: string
+      }
+
+      // Patch the graded answer key back into the challenge so the game's
+      // highlight + review screens keep working. The key only exists
+      // client-side after an answer has been graded.
+      if (typeof data.correctAnswer === 'string') {
+        setChallenges(prev =>
+          prev.map(c =>
+            c.id === challengeId
+              ? { ...c, content: { ...c.content, correct_answer: data.correctAnswer as string } }
+              : c,
+          ),
+        )
+      }
+
       if (data.correct) {
         setSessionCorrect(prev => prev + 1)
         setSessionXp(prev => prev + (data.xpAwarded ?? 0))
       } else {
         setSessionWrong(prev => prev + 1)
       }
+
+      return { correct: !!data.correct, xpAwarded: data.xpAwarded ?? 0 }
     } catch (err) {
       logError(err instanceof Error ? err : new Error(String(err)), { context: 'useAcademy submitAnswer failed', challengeId })
       setError(err instanceof Error ? err.message : 'Failed to save answer')
-      throw err
+      return null
     } finally {
       submittingRef.current = false
       setSubmitting(false)

@@ -41,6 +41,9 @@ const PLAYER_TABLES = [
   'player_inventory',
   'story_progress',
   'lore_milestones',
+  // Append-only XP/gold audit ledger (migration 033) — included so the
+  // reported counts match everything the child actually owns.
+  'xp_ledger',
 ] as const
 
 /**

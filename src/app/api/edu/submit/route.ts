@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
+import { getAdminClient } from '@/lib/supabase/admin'
 import { withApiMiddleware } from '@/lib/api/middleware'
 import { logError } from '@/lib/errorMonitoring'
 
@@ -18,17 +19,25 @@ const Schema = z.object({
  * directly into `edu_completions` — both values were client-supplied and
  * forgeable from devtools. This route takes only the challenge id and the
  * selected answer string, loads the challenge row server-side, re-checks
- * the answer against the stored `content.correct_answer`, and derives
- * `score` + `xp_awarded` from the challenge's own `xp_reward`. The
- * authenticated user's id (not a client-supplied player id) is the
+ * the answer against the stored `correct_answer` COLUMN (migration 034
+ * moved the key out of `content` into a column no client role can SELECT),
+ * and derives `score` + `xp_awarded` from the challenge's own `xp_reward`.
+ * The authenticated user's id (not a client-supplied player id) is the
  * `player_id`, and their profile's household is the `household_id`.
+ *
+ * The challenge read and the completion insert both go through the
+ * service-role admin client: 034 revoked `correct_answer` from every
+ * client role, and revoked INSERT on `edu_completions` entirely.
  *
  * Fallback (hardcoded, non-UUID) questions never reach this route — the
  * hook keeps them session-only, as before, because there is no DB row to
  * check against and no XP is persisted for them.
  *
  * A question pays XP once per player (migration 031). Returns 200 with
- * `{ success, correct, xpAwarded }`, or an error status.
+ * `{ success, correct, xpAwarded, correctAnswer }` — correctAnswer is only
+ * sent AFTER grading (the answer has already been given, so it is safe),
+ * and the game uses it to highlight the right option and fill the review
+ * screens. Or an error status.
  */
 export async function POST(request: Request) {
   const err = await withApiMiddleware(request, { rateLimit: { maxRequests: 60 }, csrf: true })
@@ -65,9 +74,12 @@ export async function POST(request: Request) {
   const { challengeId, selectedAnswer } = result.data
 
   // ── Load the challenge — the server is the authority on the answer ───
-  const { data: challenge, error: challengeError } = await supabase
+  // Admin client: 034 moved the answer key to the `correct_answer` column
+  // and revoked SELECT on it from every client role.
+  const admin = getAdminClient()
+  const { data: challenge, error: challengeError } = await admin
     .from('edu_challenges')
-    .select('id, xp_reward, content')
+    .select('id, xp_reward, correct_answer')
     .eq('id', challengeId)
     .eq('is_active', true)
     .single()
@@ -76,8 +88,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Challenge not found.' }, { status: 404 })
   }
 
-  const content = challenge.content as { correct_answer?: unknown } | null
-  const correctAnswer = content?.correct_answer
+  const correctAnswer = challenge.correct_answer
   if (typeof correctAnswer !== 'string') {
     logError(new Error('Challenge has no answer key.'), { context: 'edu/submit missing correct_answer', challengeId })
     return NextResponse.json({ error: 'Challenge has no answer key.' }, { status: 500 })
@@ -87,8 +98,9 @@ export async function POST(request: Request) {
   const correct = selectedAnswer === correctAnswer
   const xpAwarded = correct ? challenge.xp_reward : 0
 
-  // ── Persist — server-derived score + XP only ─────────────────────────
-  const { error: insertError } = await supabase.from('edu_completions').insert({
+  // ── Persist — server-derived score + XP only, admin client (034 revoked
+  // INSERT on edu_completions for client roles) ─────────────────────────
+  const { error: insertError } = await admin.from('edu_completions').insert({
     household_id: profile.household_id,
     challenge_id: challengeId,
     player_id: user.id,
@@ -101,11 +113,11 @@ export async function POST(request: Request) {
     // Migration 031 allows one correct completion per player and question.
     // A repeat correct answer is accepted, but it earns no XP.
     if (correct && insertError.code === '23505') {
-      return NextResponse.json({ success: true, correct, xpAwarded: 0 })
+      return NextResponse.json({ success: true, correct, xpAwarded: 0, correctAnswer })
     }
     logError(new Error(insertError.message), { context: 'edu/submit insert failed', challengeId, code: insertError.code })
     return NextResponse.json({ error: 'Failed to save answer.' }, { status: 500 })
   }
 
-  return NextResponse.json({ success: true, correct, xpAwarded })
+  return NextResponse.json({ success: true, correct, xpAwarded, correctAnswer })
 }

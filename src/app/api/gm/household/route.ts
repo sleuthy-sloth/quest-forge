@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   const err = await withApiMiddleware(request, { rateLimit: { maxRequests: 10 }, csrf: true })
   if (err) return err
 
-  const { error, status, profile } = await verifyGm()
+  const { error, status, profile, supabase } = await verifyGm()
   if (error) return NextResponse.json({ error }, { status: status! })
 
   let body: any
@@ -56,6 +56,10 @@ export async function POST(request: Request) {
     await admin.from('chore_completions').delete().eq('player_id', playerId)
     await admin.from('edu_completions').delete().eq('player_id', playerId)
     await admin.from('redemptions').delete().eq('player_id', playerId)
+    // Ledger (migration 034): reset_player_ledger deletes the xp_ledger
+    // rows so the Adventure Log matches the zeroed balances. Called with
+    // the GM's own session — the function re-checks is_gm inside.
+    await supabase!.rpc('reset_player_ledger', { p_player_id: playerId })
     await admin.from('profiles')
       .update({ 
         xp_total: 0, 
@@ -112,6 +116,11 @@ export async function POST(request: Request) {
       await admin.from('chore_completions').delete().in('player_id', playerIds)
       await admin.from('edu_completions').delete().in('player_id', playerIds)
       await admin.from('redemptions').delete().in('player_id', playerIds)
+      // Ledger (migration 034): same helper as reset_player, per player —
+      // the Adventure Log must match the zeroed balances.
+      for (const pid of playerIds) {
+        await supabase!.rpc('reset_player_ledger', { p_player_id: pid })
+      }
       await admin.from('profiles')
         .update({ 
           xp_total: 0, 

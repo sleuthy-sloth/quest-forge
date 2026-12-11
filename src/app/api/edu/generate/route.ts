@@ -127,6 +127,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ questions: [] })
     }
 
+    // Migration 034: the answer key lives in the server-only correct_answer
+    // COLUMN, never in the public content jsonb (which any authenticated
+    // user can read). Grading happens in /api/edu/submit against the column.
     const rows = generated.map((q) => ({
       title: q.title,
       subject: subject as EduSubject,
@@ -134,7 +137,12 @@ export async function POST(request: Request) {
       difficulty: deriveDifficulty(q.xp_reward, age_tier as AgeTier),
       xp_reward: q.xp_reward,
       challenge_type: 'ai_generated' as const,
-      content: q.content,
+      correct_answer: q.content.correct_answer,
+      content: {
+        question: q.content.question,
+        options: q.content.options,
+        explanation: q.content.explanation,
+      },
       is_active: true,
     }))
 

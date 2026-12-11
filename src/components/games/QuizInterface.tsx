@@ -199,7 +199,17 @@ export default function QuizInterface({
     if (feedback !== null || submitting) return
 
     const current = challenges[questionIndex]
-    const isCorrect = option === current.content.correct_answer
+
+    // Migration 034: the answer key is server-only, so the verdict comes
+    // from /api/edu/submit (via useAcademy), not from a local comparison.
+    let verdict: { correct: boolean; xpAwarded: number } | null = null
+    try {
+      verdict = await submitAnswer(current.id, option)
+    } catch {
+      // Defensive: submitAnswer resolves to null on failure instead of throwing
+    }
+    if (!verdict) setSubmissionError(true)
+    const isCorrect = verdict?.correct ?? false
 
     if (isCorrect) {
       setStreak(s => Math.min(s + 1, 10))
@@ -209,12 +219,6 @@ export default function QuizInterface({
       arenaRef.current?.triggerPlayerAttack()
 
       addTimer(setTimeout(() => setFlash(null), 350))
-
-      try {
-        await submitAnswer(current.id, option)
-      } catch {
-        setSubmissionError(true)
-      }
 
       addTimer(setTimeout(() => {
         if (questionIndex >= 9) {
@@ -238,12 +242,6 @@ export default function QuizInterface({
       arenaRef.current?.triggerEnemyAttack()
 
       addTimer(setTimeout(() => setFlash(null), 350))
-
-      try {
-        await submitAnswer(current.id, option)
-      } catch {
-        setSubmissionError(true)
-      }
 
       addTimer(setTimeout(() => {
         // Lose condition: 4 misses = 0 HP
@@ -500,15 +498,17 @@ export default function QuizInterface({
                     <div style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: '#b09a6e' }}>
                       {i + 1}. {q.content.question}
                     </div>
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-pixel)',
-                        fontSize: 7,
-                        color: '#7a6a44',
-                      }}
-                    >
-                      Answer: {q.content.correct_answer}
-                    </div>
+                    {q.content.correct_answer && (
+                      <div
+                        style={{
+                          fontFamily: 'var(--font-pixel)',
+                          fontSize: 7,
+                          color: '#7a6a44',
+                        }}
+                      >
+                        Answer: {q.content.correct_answer}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

@@ -50,12 +50,8 @@ async function safeSelect(
  *
  * Returns one child's data as a JSON download: profile, chore completions
  * (including rejection reasons), Academy completions, redemptions,
- * purchases, inventory, story progress, and lore milestones.
- *
- * No new migration is required: every table read here already exists.
- * There is no xp_ledger table in the repo (no migration creates one), so
- * no ledger section is included — the child's XP totals live on the
- * profile record, and per-completion XP is on each completion row.
+ * purchases, inventory, story progress, lore milestones, and the
+ * append-only xp_ledger (migration 033).
  *
  * Protected: GM role required, and the child must belong to the GM's
  * household.
@@ -142,6 +138,17 @@ export async function GET(
   const loreMilestones = await safeSelect(admin, 'lore_milestones', 'id, chapter_id, text, created_at', playerId)
   if (loreMilestones.note) notes.push(loreMilestones.note)
 
+  // Append-only XP/gold ledger (migration 033): one row per award, spend,
+  // adjustment or reversal. Read as part of the export so the balances on
+  // the profile can be audited against the history that produced them.
+  const xpLedger = await safeSelect(
+    admin,
+    'xp_ledger',
+    'id, source_type, source_id, xp, gold, reason, reversal_of, reversed_by, created_at',
+    playerId,
+  )
+  if (xpLedger.note) notes.push(xpLedger.note)
+
   const payload = {
     exported_at: new Date().toISOString(),
     exported_by_household_id: profile!.household_id,
@@ -155,9 +162,10 @@ export async function GET(
     player_inventory: playerInventory.rows,
     story_progress: storyProgress.rows,
     lore_milestones: loreMilestones.rows,
+    xp_ledger: xpLedger.rows,
     meta: {
       notes: [
-        'No xp_ledger table exists in this project, so there is no separate XP history section. The child\'s XP totals are on the profile record (xp_total, xp_available, level, gold), and XP awarded per deed is on each completion row (xp_awarded).',
+        'The xp_ledger section is the append-only XP/gold history (migration 033): one row per award, spend, adjustment, or reversal. Summing it explains the xp_total / xp_available / gold balances on the profile record.',
         ...notes,
       ],
     },

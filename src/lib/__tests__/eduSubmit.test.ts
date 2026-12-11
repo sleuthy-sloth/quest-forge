@@ -19,6 +19,16 @@ vi.mock('@/lib/supabase/server', () => ({
     auth: { getUser: mockGetUser },
     from: (table: string) => {
       if (table === 'profiles') return makeChain(mockProfileSingle)
+      throw new Error(`unexpected table ${table}`)
+    },
+  })),
+}))
+
+// Migration 034: the challenge read (with the server-only correct_answer
+// column) and the completion insert both go through the admin client.
+vi.mock('@/lib/supabase/admin', () => ({
+  getAdminClient: vi.fn(() => ({
+    from: (table: string) => {
       if (table === 'edu_challenges') return makeChain(mockChallengeSingle)
       if (table === 'edu_completions') return { insert: mockInsert }
       throw new Error(`unexpected table ${table}`)
@@ -64,7 +74,7 @@ beforeEach(() => {
     data: {
       id: CHALLENGE_ID,
       xp_reward: 20,
-      content: { question: 'What is 3 × 7?', options: ['18', '21', '24', '27'], correct_answer: '21' },
+      correct_answer: '21',
     },
     error: null,
   })
@@ -163,6 +173,8 @@ describe('POST /api/edu/submit — server-side checking', () => {
     expect(json.success).toBe(true)
     expect(json.correct).toBe(true)
     expect(json.xpAwarded).toBe(20)
+    // The key is revealed only AFTER grading (034).
+    expect(json.correctAnswer).toBe('21')
 
     // Server-derived values only: score + XP come from the challenge row,
     // player + household from the authenticated session — never the client.
@@ -198,7 +210,7 @@ describe('POST /api/edu/submit — server-side checking', () => {
 
   it('returns 500 when the challenge has no answer key', async () => {
     mockChallengeSingle.mockResolvedValue({
-      data: { id: CHALLENGE_ID, xp_reward: 20, content: { question: 'Q?' } },
+      data: { id: CHALLENGE_ID, xp_reward: 20, correct_answer: null },
       error: null,
     })
 

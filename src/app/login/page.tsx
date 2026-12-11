@@ -210,29 +210,32 @@ export default function LoginPage() {
 
     setIsLoading(true)
     try {
-      // 1. Resolve username → internal email via server route (uses admin client)
-      const lookupRes = await fetch('/api/auth/lookup-username', {
+      // The sign-in happens entirely server-side now (/api/auth/login-player):
+      // the browser sends username + password and gets back session tokens
+      // only — never the internal email or the household id behind it.
+      const res = await fetch('/api/auth/login-player', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: result.data.username }),
+        body: JSON.stringify({ username: result.data.username, password: result.data.password }),
       })
 
-      if (!lookupRes.ok) {
+      if (!res.ok) {
+        // Uniform failure: unknown username, wrong password, everything.
         setServerError('Invalid username or password.')
         return
       }
 
-      const { email } = await lookupRes.json() as { email: string | null }
-      if (!email) {
-        // Uniform response: a null email means the username was not found.
+      const { session } = await res.json() as {
+        session: { access_token: string; refresh_token: string } | null
+      }
+      if (!session) {
         setServerError('Invalid username or password.')
         return
       }
 
-      // 2. Sign in with the resolved internal email
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password: result.data.password,
+      const { error } = await supabase.auth.setSession({
+        access_token: session.access_token,
+        refresh_token: session.refresh_token,
       })
 
       if (error) {

@@ -54,20 +54,6 @@ export interface QuestState {
   heal: (amount?: number) => void
 
   /**
-   * Create a household + GM profile for the current user.
-   * Safe to call from client components (uses anon key + RLS).
-   *
-   * Design notes (avoids the chicken-and-egg trap):
-   *   1. Uses .select() WITHOUT .single() — the RLS policy on
-   *      households_select uses `OR created_by = auth.uid()`
-   *      so the SELECT returns the row even before the profile
-   *      exists (see migration 008).
-   *   2. If the profile already exists for this user, returns
-   *      false (guard against double-creation).
-   */
-  createHousehold: (householdName: string, displayName: string) => Promise<boolean>
-
-  /**
    * Buy or redeem a reward. Uses the unified purchase_reward RPC.
    */
   purchaseReward: (rewardId: string) => Promise<{ success: boolean; error: string | null }>
@@ -133,69 +119,6 @@ export const useQuestStore = create<QuestState>((set, get) => ({
 
     playSfx('coin')
     if (leveledUp) playSfx('victory')
-  },
-
-  createHousehold: async (householdName, displayName) => {
-    const supabase = createClient()
-
-    // Guard: check if user already has a profile (prevents double-creation)
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) return false
-
-    const { data: existingProfile } = await supabase
-      .from('profiles')
-      .select('id')
-      .eq('id', user.id)
-      .maybeSingle()
-
-    if (existingProfile) return false
-
-    // Insert household — use .select() WITHOUT .single() to avoid the
-    // "0 rows returned" trap (migration 008's RLS fix handles this).
-    const { data: households, error: householdError } = await supabase
-      .from('households')
-      .insert({ name: householdName, created_by: user.id })
-      .select('id')
-
-    if (householdError || !households || households.length === 0) {
-      return false
-    }
-
-    const householdId = households[0].id
-
-    // Insert GM profile
-    const username = `gm_${user.email?.split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g, '_')}_${Date.now().toString(36)}`
-
-    const { error: profileError } = await supabase
-      .from('profiles')
-      .insert({
-        id: user.id,
-        household_id: householdId,
-        display_name: displayName,
-        username,
-        role: 'gm',
-      })
-
-    if (profileError) {
-      // Clean up orphan household
-      await supabase.from('households').delete().eq('id', householdId)
-      return false
-    }
-
-    // Hydrate store
-    set({
-      householdId,
-      playerId: user.id,
-      gold: 0,
-      xp: 0,
-      xpAvailable: 0,
-      level: 1,
-      health: DEFAULT_MAX_HEALTH,
-      maxHealth: DEFAULT_MAX_HEALTH,
-    })
-
-    playSfx('coin')
-    return true
   },
 
   takeDamage(amount) {
